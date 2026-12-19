@@ -32,8 +32,8 @@ const SEARCH_DEBOUNCE_MS = 500;
   selector: 'app-product-list',
   imports: [Loader, Pagination, ProductCard, ProductFilters],
   templateUrl: './product-list.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-list.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ProductList implements OnInit {
   /** Product API service used to load categories and products. */

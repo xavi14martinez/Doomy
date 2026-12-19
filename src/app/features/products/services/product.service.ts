@@ -1,5 +1,6 @@
 import { httpResource } from '@angular/common/http';
-import { Injectable, Signal, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
+import type { Signal } from '@angular/core';
 
 import { ProductDetail, ProductsResponse } from '../models/product';
 
@@ -18,7 +19,16 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
 };
 
 /** Available catalogue sorting options. */
-export type ProductSortOption = 'default' | 'price-asc' | 'price-desc' | 'title-asc' | 'title-desc';
+export type ProductSortOption =
+  | 'default'
+  | 'price-asc'
+  | 'price-desc'
+  | 'title-asc'
+  | 'title-desc'
+  | 'rating-asc'
+  | 'rating-desc'
+  | 'stock-asc'
+  | 'stock-desc';
 
 /**
  * Handles product API resources and centralizes endpoint configuration.
@@ -42,19 +52,19 @@ export class ProductService {
    * @param searchTerm Search query already processed by the debounce.
    * @param selectedCategory Currently selected category.
    * @param skip Number of products to skip.
-   * @param sortOption Active sorting option.
+   * @param sortOption Optional sorting signal.
    */
   productsResource(
     searchTerm: Signal<string>,
     selectedCategory: Signal<string>,
     skip: Signal<number>,
-    sortOption: Signal<ProductSortOption> = signal('default'),
+    sortOption?: Signal<ProductSortOption>,
   ) {
     return httpResource<ProductsResponse>(
       () => {
         const query = searchTerm().trim();
         const category = selectedCategory();
-        const sorting = sortOption();
+        const sorting = sortOption?.() ?? 'default';
 
         let url = API;
 
@@ -70,7 +80,7 @@ export class ProductService {
           url = `${API}/category/${encodeURIComponent(category)}`;
         }
 
-        // DummyJSON applies sorting on the complete filtered result set.
+        // Apply sorting to the filtered result set on the API.
         if (sorting !== 'default') {
           const [sortBy, order] = sorting.split('-');
 
