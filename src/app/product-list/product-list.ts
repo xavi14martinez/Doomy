@@ -1,28 +1,30 @@
+
 import { CurrencyPipe } from "@angular/common";
 import { httpResource } from "@angular/common/http";
-import { RouterLink } from "@angular/router";
 import {
+  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
   inject,
-  ModuleWithProviders,
-  NgModule,
   OnInit,
   signal,
-  ChangeDetectionStrategy,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { RouterLink } from "@angular/router";
 import { Subject } from "rxjs";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
-import { ProductsResponse } from "../models/product";
-import { Loader } from "../loader/loader";
 
-/** API URL for the product list */
+import { Loader } from "../loader/loader";
+import { ProductsResponse } from "../models/product";
+
+/** Base URL of the DummyJSON products API. */
 const API = "https://dummyjson.com/products";
-/** Page size for the product list */
+
+/** Number of products displayed on each page. */
 const PAGE_SIZE = 10;
-/** Empty products response */
+
+/** Default response used before the products API returns data. */
 const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
   products: [],
   total: 0,
@@ -31,7 +33,7 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
 };
 
 /**
- * Product list component
+ * Displays the product catalogue with search, category filtering and pagination.
  */
 @Component({
   selector: "app-product-list",
@@ -41,90 +43,115 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
   styleUrl: "./product-list.css",
 })
 export class ProductList implements OnInit {
-  /** Destroy ref for the component */
+  /** Component lifecycle reference used to clean up subscriptions. */
   private readonly destroyRef = inject(DestroyRef);
-  /** Search input subject */
+
+  /** Emits search input changes to apply a debounce before querying the API. */
   private readonly searchInput$ = new Subject<string>();
 
-  /** Page size for the product list */
+  /** Number of products displayed per page. */
   protected readonly pageSize = PAGE_SIZE;
-  /** Search term signal */
+
+  /** Current value entered in the search field. */
   protected readonly searchTerm = signal("");
-  /** Debounced search term signal */
+
+  /** Search term applied to the API after the debounce period. */
   protected readonly debouncedSearchTerm = signal("");
-  /** Selected category signal */
+
+  /** Currently selected product category. */
   protected readonly selectedCategory = signal("");
-  /** Skip signal */
+
+  /** Number of products to skip when requesting the current page. */
   protected readonly skip = signal(0);
-  /** Categories resource */
+
+  /** Loads the available product categories from the API. */
   protected readonly categoriesResource = httpResource<string[]>(
     () => `${API}/category-list`,
     {
       defaultValue: [],
     },
   );
-  /** Products resource */
+
+  /**
+   * Loads products according to the active search, category and pagination.
+   * The API search endpoint takes precedence over category filtering.
+   */
   protected readonly productsResource = httpResource<ProductsResponse>(
     () => {
-      const q = this.debouncedSearchTerm().trim();
+      const query = this.debouncedSearchTerm().trim();
       const category = this.selectedCategory();
-      const skip = this.skip();
 
       let url = API;
+
       const params: Record<string, string | number> = {
         limit: PAGE_SIZE,
-        skip,
+        skip: this.skip(),
       };
 
-      if (q) {
+      if (query) {
         url = `${API}/search`;
-        params["q"] = q;
+        params["q"] = query;
       } else if (category) {
         url = `${API}/category/${encodeURIComponent(category)}`;
       }
+
       return { url, params };
     },
-    { defaultValue: EMPTY_PRODUCTS_RESPONSE },
+    {
+      defaultValue: EMPTY_PRODUCTS_RESPONSE,
+    },
   );
-  /** Categories signal */
-  protected readonly categories = computed(() =>
-    this.categoriesResource.value(),
+
+  /** Available categories exposed as a signal for the template. */
+  protected readonly categories = computed(
+    () => this.categoriesResource.value(),
   );
-  /** Products signal */
+
+  /** Products returned by the current API request. */
   protected readonly products = computed(
     () => this.productsResource.value().products,
   );
-  /** Total signal */
+
+  /** Total number of products matching the current filters. */
   protected readonly total = computed(
     () => this.productsResource.value().total,
   );
-  /** Loading signal */
-  protected readonly loading = computed(() =>
-    this.productsResource.isLoading(),
+
+  /** Indicates whether the products request is in progress. */
+  protected readonly loading = computed(
+    () => this.productsResource.isLoading(),
   );
-  /** Error signal */
+
+  /** User-friendly error message when the products request fails. */
   protected readonly error = computed(() =>
     this.productsResource.status() === "error"
       ? "No se pudieron cargar los productos. Inténtalo de nuevo más tarde."
       : null,
   );
-  /** Current page signal */
+
+  /** Current page number, starting at one. */
   protected readonly currentPage = computed(
     () => Math.floor(this.skip() / this.pageSize) + 1,
   );
-  /** Total pages signal */
-  protected readonly totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.total() / this.pageSize)),
+
+  /** Total number of pages available for the current result set. */
+  protected readonly totalPages = computed(
+    () => Math.max(1, Math.ceil(this.total() / this.pageSize)),
   );
-  /** Can go previous signal */
-  protected readonly canGoPrevious = computed(() => this.skip() > 0);
-  /** Can go next signal */
+
+  /** Indicates whether navigation to the previous page is possible. */
+  protected readonly canGoPrevious = computed(
+    () => this.skip() > 0,
+  );
+
+  /** Indicates whether there are more products to load on the next page. */
   protected readonly canGoNext = computed(
     () => this.skip() + this.products().length < this.total(),
   );
 
   /**
-   * Initialize the component
+   * Initializes the search input subscription.
+   * Waits 400 ms after the last keystroke before updating the API query.
    */
   ngOnInit(): void {
     this.searchInput$
@@ -140,41 +167,42 @@ export class ProductList implements OnInit {
   }
 
   /**
-   * Handle search input event
-   * @param {Event} event - The search input event
+   * Updates the search term and emits it for debounced processing.
+   * @param event Native input event from the search field.
    */
   protected onSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
+
     this.searchTerm.set(value);
     this.searchInput$.next(value);
   }
 
   /**
-   * Handle category change event
-   * @param {Event} event - The category change event
+   * Updates the selected category and resets pagination.
+   * @param event Native change event from the category selector.
    */
   protected onCategoryChange(event: Event): void {
-    this.selectedCategory.set((event.target as HTMLSelectElement).value);
+    const category = (event.target as HTMLSelectElement).value;
+
+    this.selectedCategory.set(category);
     this.skip.set(0);
   }
 
-  /**
-   * Go to previous page
-   */
+  /** Navigates to the previous page when one is available. */
   protected goToPreviousPage(): void {
     if (!this.canGoPrevious()) {
       return;
     }
+
     this.skip.update((value) => Math.max(0, value - this.pageSize));
   }
 
-  /**
-   * Go to next page
-   */
+  /** Navigates to the next page when more products are available. */
   protected goToNextPage(): void {
     if (!this.canGoNext()) {
       return;
     }
+
     this.skip.update((value) => value + this.pageSize);
   }
 }
