@@ -1,8 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
 import { Product } from '../../models/product';
+
+/** Available product card view modes. */
+type ProductViewMode = 'list' | 'grid';
 
 /**
  * Displays an individual product in the product catalogue.
@@ -16,6 +18,9 @@ import { Product } from '../../models/product';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCard {
-  /** Product information displayed by this card. */
-  readonly product = input.required<Product>();
+  // Product displayed by the card.
+  product = input.required<Product>();
+
+  // Layout used to display the product card.
+  viewMode = input<ProductViewMode>('list');
 }

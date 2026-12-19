@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,6 +6,7 @@ import {
   DestroyRef,
   inject,
   OnInit,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -24,9 +26,15 @@ import {
 /** Delay applied after the last search input change. */
 const SEARCH_DEBOUNCE_MS = 500;
 
+/** Local storage key used to persist the catalogue view mode. */
+const VIEW_MODE_STORAGE_KEY = 'product-list-view-mode';
+
+/** Available product catalogue view modes. */
+type ProductViewMode = 'list' | 'grid';
+
 /**
  * Displays the product catalogue with search, category filtering,
- * sorting and pagination.
+ * sorting, pagination and configurable view modes.
  */
 @Component({
   selector: 'app-product-list',
@@ -42,11 +50,17 @@ export class ProductList implements OnInit {
   /** Component lifecycle reference used to clean up subscriptions. */
   private readonly destroyRef = inject(DestroyRef);
 
+  /** Platform identifier used to check whether the app runs in a browser. */
+  private readonly platformId = inject(PLATFORM_ID);
+
   /** Emits search input changes to apply a debounce before querying the API. */
   private readonly searchInput$ = new Subject<string>();
 
   /** Number of products displayed per page. */
   protected readonly pageSize = PRODUCTS_PAGE_SIZE;
+
+  /** Current catalogue view mode. */
+  protected readonly viewMode = signal<ProductViewMode>('list');
 
   /** Current value entered in the search field. */
   protected readonly searchTerm = signal('');
@@ -116,10 +130,17 @@ export class ProductList implements OnInit {
   );
 
   /**
-   * Initializes the search input subscription.
-   * Waits 500 ms after the last keystroke before updating the API query.
+   * Initializes the search subscription and restores the saved view mode.
    */
   ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const savedViewMode = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+
+      if (savedViewMode === 'list' || savedViewMode === 'grid') {
+        this.viewMode.set(savedViewMode);
+      }
+    }
+
     this.searchInput$
       .pipe(
         debounceTime(SEARCH_DEBOUNCE_MS),
@@ -130,6 +151,18 @@ export class ProductList implements OnInit {
         this.debouncedSearchTerm.set(term);
         this.skip.set(0);
       });
+  }
+
+  /**
+   * Updates the catalogue view mode and persists the preference.
+   * @param mode Selected catalogue view mode.
+   */
+  protected onViewModeChange(mode: ProductViewMode): void {
+    this.viewMode.set(mode);
+
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
+    }
   }
 
   /**

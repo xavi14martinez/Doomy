@@ -8,12 +8,71 @@
         </p>
       </div>
 
-      @if (loading() && products().length > 0) {
-      <span class="product-list__updating" role="status">
-        <span class="product-list__updating-dot"></span>
-        Actualizando
-      </span>
-      }
+      <div class="product-list__header-actions">
+        @if (loading() && products().length > 0) {
+        <span class="product-list__updating" role="status">
+          <span class="product-list__updating-dot"></span>
+          Actualizando
+        </span>
+        }
+
+        <!-- Product view mode selector. -->
+        <div class="product-list__view-toggle" aria-label="Modo de visualización">
+          <button
+            type="button"
+            class="product-list__view-button"
+            [class.product-list__view-button--active]="viewMode() === 'list'"
+            [attr.aria-pressed]="viewMode() === 'list'"
+            aria-label="Vista de lista"
+            (click)="onViewModeChange('list')"
+          >
+            <!-- List view icon. -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <circle cx="3" cy="6" r="1" />
+              <circle cx="3" cy="12" r="1" />
+              <circle cx="3" cy="18" r="1" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="product-list__view-button"
+            [class.product-list__view-button--active]="viewMode() === 'grid'"
+            [attr.aria-pressed]="viewMode() === 'grid'"
+            aria-label="Vista de cuadrícula"
+            (click)="onViewModeChange('grid')"
+          >
+            <!-- Grid view icon. -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <app-product-filters
@@ -40,12 +99,13 @@
   } @else {
   <ul
     class="product-list__items"
+    [class.product-list__items--grid]="viewMode() === 'grid'"
     [class.product-list__items--updating]="loading()"
     [attr.aria-busy]="loading()"
   >
     @for (product of products(); track product.id) {
     <li>
-      <app-product-card [product]="product" />
+      <app-product-card [product]="product" [viewMode]="viewMode()" />
     </li>
     }
   </ul>

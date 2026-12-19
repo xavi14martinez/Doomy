@@ -1,4 +1,9 @@
-<a class="product-card" [routerLink]="['/products', product().id]">
+<a
+  class="product-card"
+  [class.product-card--grid]="viewMode() === 'grid'"
+  [routerLink]="['/products', product().id]"
+>
+  <!-- Product image. -->
   <img
     class="product-card__thumb"
     [src]="product().thumbnail"
@@ -8,12 +13,14 @@
     loading="lazy"
   />
 
+  <!-- Main product information. -->
   <div class="product-card__main">
     <p class="product-card__category">{{ product().category }}</p>
     <h2 class="product-card__name">{{ product().title }}</h2>
     <p class="product-card__description">{{ product().description }}</p>
   </div>
 
+  <!-- Product price and stock information. -->
   <div class="product-card__meta">
     <span class="product-card__price"> {{ product().price | currency: 'USD' }} </span>
 

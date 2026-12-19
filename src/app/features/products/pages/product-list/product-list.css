@@ -32,6 +32,65 @@
   font-size: 0.9375rem;
 }
 
+/* View mode controls and loading indicator. */
+.product-list__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.product-list__view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid #e8ebf2;
+  border-radius: 0.625rem;
+  background: #fff;
+}
+
+.product-list__view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #596579;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.product-list__view-button:hover {
+  background: #f1f5f9;
+  color: #172033;
+}
+
+.product-list__view-button--active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.product-list__view-button--active:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.product-list__view-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.product-list__view-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
 /* Small indicator shown when refreshing an existing result set. */
 .product-list__updating {
   display: inline-flex;
@@ -53,6 +112,7 @@
 /* Product collection. */
 .product-list__items {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
   margin: 0;
   padding: 0;
@@ -62,6 +122,12 @@
 
 .product-list__items li {
   min-width: 0;
+}
+
+/* Grid view: three columns on larger screens. */
+.product-list__items--grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 /* Indicate that the current results are being refreshed. */
@@ -102,8 +168,15 @@
   }
 }
 
+/* Tablet layout. */
+@media (max-width: 900px) {
+  .product-list__items--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Mobile layout. */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .product-list {
     width: min(100% - 1.25rem, 58rem);
     padding: 2rem 0;
@@ -112,11 +185,24 @@
   .product-list__heading {
     align-items: flex-start;
   }
+
+  .product-list__header-actions {
+    gap: 0.5rem;
+  }
+
+  .product-list__updating {
+    font-size: 0;
+  }
+
+  .product-list__items--grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
-  .product-list__items {
+  .product-list__items,
+  .product-list__view-button {
     transition: none;
   }
 

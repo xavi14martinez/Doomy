@@ -1,5 +1,6 @@
 :host {
   display: block;
+  height: 100%;
 }
 
 /* Product card layout. */
@@ -9,6 +10,7 @@
   align-items: center;
   gap: 1.25rem;
   min-height: 8rem;
+  height: 100%;
   padding: 1.125rem;
   border: 1px solid #e8ebf2;
   border-radius: 1rem;
@@ -108,20 +110,65 @@
   color: #c24141;
 }
 
-/* Compact layout for mobile devices. */
+/* Grid layout. */
+.product-card--grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  min-height: 0;
+  padding: 1rem;
+}
+
+.product-card--grid .product-card__thumb {
+  width: 100%;
+  height: 11rem;
+  border-radius: 0.75rem;
+}
+
+.product-card--grid .product-card__main {
+  width: 100%;
+}
+
+.product-card--grid .product-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-card--grid .product-card__description {
+  -webkit-line-clamp: 3;
+}
+
+.product-card--grid .product-card__meta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eef0f5;
+}
+
+.product-card--grid .product-card__price {
+  font-size: 1.125rem;
+}
+
+/* Compact layout for mobile list view. */
 @media (max-width: 520px) {
-  .product-card {
+  .product-card:not(.product-card--grid) {
     grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: 0.875rem;
     padding: 0.875rem;
   }
 
-  .product-card__thumb {
+  .product-card:not(.product-card--grid) .product-card__thumb {
     width: 4.5rem;
     height: 4.5rem;
   }
 
-  .product-card__meta {
+  .product-card:not(.product-card--grid) .product-card__meta {
     grid-column: 2;
     flex-direction: row;
     align-items: center;
@@ -129,7 +176,18 @@
     min-width: 0;
   }
 
-  .product-card__price {
+  .product-card:not(.product-card--grid) .product-card__price {
     font-size: 1rem;
+  }
+
+  .product-card--grid .product-card__thumb {
+    height: 10rem;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
   }
 }
