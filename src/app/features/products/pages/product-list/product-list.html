@@ -46,31 +46,18 @@
   </ul>
   }
 
-  <!-- Pagination controls. -->
+  <!-- Pagination is handled by a reusable shared component. -->
   @if (!error() && (products().length > 0 || skip() > 0)) {
-  <nav class="product-list__pagination" aria-label="Paginación de productos">
-    <button
-      type="button"
-      class="product-list__page-btn"
-      [disabled]="!canGoPrevious() || loading()"
-      (click)="goToPreviousPage()"
-    >
-      Anterior
-    </button>
-
-    <span class="product-list__page-info" aria-live="polite">
-      Página {{ currentPage() }} de {{ totalPages() }}
-      <span class="product-list__page-meta">({{ products().length }} de {{ total() }})</span>
-    </span>
-
-    <button
-      type="button"
-      class="product-list__page-btn"
-      [disabled]="!canGoNext() || loading()"
-      (click)="goToNextPage()"
-    >
-      Siguiente
-    </button>
-  </nav>
+  <app-pagination
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    [itemCount]="products().length"
+    [totalItems]="total()"
+    [canGoPrevious]="canGoPrevious()"
+    [canGoNext]="canGoNext()"
+    [disabled]="loading()"
+    (previousPage)="goToPreviousPage()"
+    (nextPage)="goToNextPage()"
+  />
   }
 </section>

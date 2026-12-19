@@ -69,64 +69,9 @@
   min-width: 0;
 }
 
-/* Pagination controls. */
-.product-list__pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
-}
-
-.product-list__page-btn {
-  padding: 0.5rem 1rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #1e293b;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.product-list__page-btn:hover:not(:disabled) {
-  background: #f8fafc;
-}
-
-.product-list__page-btn:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.product-list__page-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.product-list__page-info {
-  color: #475569;
-  font-size: 0.875rem;
-  text-align: center;
-}
-
-.product-list__page-meta {
-  color: #94a3b8;
-}
-
 /* Keep the catalogue comfortable to use on narrow screens. */
 @media (max-width: 400px) {
   .product-list {
     padding: 1.5rem 0.875rem;
-  }
-
-  .product-list__pagination {
-    gap: 0.625rem;
-  }
-
-  .product-list__page-btn {
-    padding: 0.5rem 0.75rem;
   }
 }

@@ -1,0 +1,63 @@
+/* Main pagination layout. */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Navigation buttons. */
+.pagination__button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1e293b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Hover feedback is only shown for enabled buttons. */
+.pagination__button:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+/* Visible keyboard focus state. */
+.pagination__button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Disabled buttons communicate unavailable navigation. */
+.pagination__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Current page and total item information. */
+.pagination__info {
+  color: #475569;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Secondary information about the displayed items. */
+.pagination__meta {
+  color: #94a3b8;
+}
+
+/* Adjust spacing for narrow screens. */
+@media (max-width: 400px) {
+  .pagination {
+    gap: 0.625rem;
+  }
+
+  .pagination__button {
+    padding: 0.5rem 0.75rem;
+  }
+}

@@ -107,8 +107,9 @@ describe('ProductList', () => {
   it('should disable the previous page button on the first page', async () => {
     const fixture = await createComponent();
 
+    // Pagination buttons now belong to the extracted Pagination component.
     const previousButton: HTMLButtonElement =
-      fixture.nativeElement.querySelector('.product-list__page-btn');
+      fixture.nativeElement.querySelector('.pagination__button');
 
     expect(previousButton.disabled).toBe(true);
   });
@@ -211,8 +212,9 @@ describe('ProductList', () => {
   it('should navigate to the next page', async () => {
     const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
 
+    // Select the next button from the extracted Pagination component.
     const nextButton: HTMLButtonElement =
-      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[1];
+      fixture.nativeElement.querySelectorAll('.pagination__button')[1];
 
     expect(nextButton.disabled).toBe(false);
 
@@ -243,8 +245,9 @@ describe('ProductList', () => {
   it('should navigate back to the previous page', async () => {
     const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
 
+    // Navigate to the second page first.
     const nextButton: HTMLButtonElement =
-      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[1];
+      fixture.nativeElement.querySelectorAll('.pagination__button')[1];
 
     nextButton.click();
     fixture.detectChanges();
@@ -262,7 +265,7 @@ describe('ProductList', () => {
     fixture.detectChanges();
 
     const previousButton: HTMLButtonElement =
-      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[0];
+      fixture.nativeElement.querySelectorAll('.pagination__button')[0];
 
     expect(previousButton.disabled).toBe(false);
 

@@ -1,0 +1,25 @@
+<!-- Accessible pagination navigation shared by catalogue pages. -->
+<nav class="pagination" aria-label="Paginación">
+  <button
+    type="button"
+    class="pagination__button"
+    [disabled]="!canGoPrevious || disabled"
+    (click)="previousPage.emit()"
+  >
+    Anterior
+  </button>
+
+  <span class="pagination__info" aria-live="polite">
+    Página {{ currentPage }} de {{ totalPages }}
+    <span class="pagination__meta">({{ itemCount }} de {{ totalItems }})</span>
+  </span>
+
+  <button
+    type="button"
+    class="pagination__button"
+    [disabled]="!canGoNext || disabled"
+    (click)="nextPage.emit()"
+  >
+    Siguiente
+  </button>
+</nav>

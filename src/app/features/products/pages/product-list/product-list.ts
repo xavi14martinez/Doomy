@@ -12,6 +12,7 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
+import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { ProductCard } from '../../components/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
 import { ProductService, PRODUCTS_PAGE_SIZE } from '../../services/product.service';
@@ -24,7 +25,7 @@ const SEARCH_DEBOUNCE_MS = 500;
  */
 @Component({
   selector: 'app-product-list',
-  imports: [Loader, ProductCard, ProductFilters],
+  imports: [Loader, Pagination, ProductCard, ProductFilters],
   templateUrl: './product-list.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-list.css',
