@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Injectable, Signal } from '@angular/core';
+import { Injectable, Signal, signal } from '@angular/core';
 
 import { ProductDetail, ProductsResponse } from '../models/product';
 
@@ -17,6 +17,9 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
   limit: PRODUCTS_PAGE_SIZE,
 };
 
+/** Available catalogue sorting options. */
+export type ProductSortOption = 'default' | 'price-asc' | 'price-desc' | 'title-asc' | 'title-desc';
+
 /**
  * Handles product API resources and centralizes endpoint configuration.
  * Components consume these resources without knowing the API URL structure.
@@ -33,22 +36,25 @@ export class ProductService {
   }
 
   /**
-   * Loads products according to the active search, category and pagination.
+   * Loads products according to the active filters, sorting and pagination.
    * Search takes precedence over category filtering.
    *
    * @param searchTerm Search query already processed by the debounce.
    * @param selectedCategory Currently selected category.
    * @param skip Number of products to skip.
+   * @param sortOption Active sorting option.
    */
   productsResource(
     searchTerm: Signal<string>,
     selectedCategory: Signal<string>,
     skip: Signal<number>,
+    sortOption: Signal<ProductSortOption> = signal('default'),
   ) {
     return httpResource<ProductsResponse>(
       () => {
         const query = searchTerm().trim();
         const category = selectedCategory();
+        const sorting = sortOption();
 
         let url = API;
 
@@ -62,6 +68,14 @@ export class ProductService {
           params['q'] = query;
         } else if (category) {
           url = `${API}/category/${encodeURIComponent(category)}`;
+        }
+
+        // DummyJSON applies sorting on the complete filtered result set.
+        if (sorting !== 'default') {
+          const [sortBy, order] = sorting.split('-');
+
+          params['sortBy'] = sortBy;
+          params['order'] = order;
         }
 
         return { url, params };

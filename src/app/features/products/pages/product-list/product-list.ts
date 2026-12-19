@@ -15,13 +15,18 @@ import { Loader } from '../../../../shared/components/loader/loader';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { ProductCard } from '../../components/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
-import { ProductService, PRODUCTS_PAGE_SIZE } from '../../services/product.service';
+import {
+  ProductService,
+  ProductSortOption,
+  PRODUCTS_PAGE_SIZE,
+} from '../../services/product.service';
 
 /** Delay applied after the last search input change. */
 const SEARCH_DEBOUNCE_MS = 500;
 
 /**
- * Displays the product catalogue with search, category filtering and pagination.
+ * Displays the product catalogue with search, category filtering,
+ * sorting and pagination.
  */
 @Component({
   selector: 'app-product-list',
@@ -52,20 +57,21 @@ export class ProductList implements OnInit {
   /** Currently selected product category. */
   protected readonly selectedCategory = signal('');
 
+  /** Currently selected catalogue sorting option. */
+  protected readonly sortOption = signal<ProductSortOption>('default');
+
   /** Number of products to skip when requesting the current page. */
   protected readonly skip = signal(0);
 
   /** Loads the available product categories through the product service. */
   protected readonly categoriesResource = this.productService.categoriesResource();
 
-  /**
-   * Loads products according to the current search, category and pagination.
-   * The service handles the API endpoint and request parameters.
-   */
+  /** Loads products using the current filters, sorting and pagination. */
   protected readonly productsResource = this.productService.productsResource(
     this.debouncedSearchTerm,
     this.selectedCategory,
     this.skip,
+    this.sortOption,
   );
 
   /** Available categories exposed as a signal for the template. */
@@ -135,6 +141,15 @@ export class ProductList implements OnInit {
    */
   protected onCategoryChange(category: string): void {
     this.selectedCategory.set(category);
+    this.skip.set(0);
+  }
+
+  /**
+   * Updates the sorting option and returns to the first page.
+   * @param option Sorting option emitted by the ProductFilters component.
+   */
+  protected onSortChange(option: ProductSortOption): void {
+    this.sortOption.set(option);
     this.skip.set(0);
   }
 

@@ -16,14 +16,16 @@
       }
     </div>
 
-    <!-- Search and category filters. -->
+    <!-- Search, category and sorting controls. -->
     <app-product-filters
       [categories]="categories()"
       [searchTerm]="searchTerm()"
       [selectedCategory]="selectedCategory()"
+      [sortOption]="sortOption()"
       [disabled]="loading() && products().length === 0"
       (searchChange)="onSearchInput($event)"
       (categoryChange)="onCategoryChange($event)"
+      (sortChange)="onSortChange($event)"
     />
   </header>
 

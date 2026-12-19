@@ -1,7 +1,7 @@
-/* Search and category filters layout. */
+/* Search, category and sorting controls layout. */
 .product-list__filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid #e8ebf2;
@@ -10,9 +10,10 @@
   box-shadow: 0 3px 12px rgb(15 23 42 / 0.025);
 }
 
-/* Keep both filter controls aligned and prevent grid overflow. */
+/* Keep all filter controls aligned and prevent grid overflow. */
 .product-list__search,
-.product-list__category {
+.product-list__category,
+.product-list__sort {
   display: block;
   min-width: 0;
 }
@@ -49,7 +50,7 @@
   color: #a0a9b8;
 }
 
-/* Custom category dropdown arrow and additional right spacing. */
+/* Custom dropdown arrow and additional right spacing. */
 .product-list__category-select {
   appearance: none;
   -webkit-appearance: none;
@@ -92,11 +93,25 @@
   font-size: 0.75rem;
 }
 
-/* Responsive filters. */
+/* Responsive filter layout. */
+@media (max-width: 760px) {
+  .product-list__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-list__search {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 560px) {
   .product-list__filters {
     grid-template-columns: 1fr;
     gap: 0.875rem;
     padding: 1rem;
+  }
+
+  .product-list__search {
+    grid-column: auto;
   }
 }

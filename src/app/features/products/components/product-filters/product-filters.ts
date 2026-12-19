@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 
+import { ProductSortOption } from '../../services/product.service';
+
 /**
- * Provides the search input and category selector for the product catalogue.
- * It emits filter changes without managing API requests or application state.
+ * Provides the search, category and sorting controls for the product catalogue.
+ * It emits changes without managing API requests or application state.
  */
 @Component({
   selector: 'app-product-filters',
@@ -14,11 +16,14 @@ export class ProductFilters {
   /** Categories available in the product catalogue. */
   @Input() categories: string[] = [];
 
-  /** Current search value displayed in the input. */
+  /** Current value displayed in the search input. */
   @Input() searchTerm = '';
 
   /** Currently selected category. */
   @Input() selectedCategory = '';
+
+  /** Currently selected sorting option. */
+  @Input() sortOption: ProductSortOption = 'default';
 
   /** Disables the controls while the initial catalogue data is loading. */
   @Input() disabled = false;
@@ -29,10 +34,10 @@ export class ProductFilters {
   /** Emits the newly selected category. */
   @Output() categoryChange = new EventEmitter<string>();
 
-  /**
-   * Emits the current search value to the parent component.
-   * The parent is responsible for applying the debounce.
-   */
+  /** Emits the newly selected sorting option. */
+  @Output() sortChange = new EventEmitter<ProductSortOption>();
+
+  /** Emits the current search value to the parent component. */
   protected onSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
 
@@ -44,5 +49,12 @@ export class ProductFilters {
     const category = (event.target as HTMLSelectElement).value;
 
     this.categoryChange.emit(category);
+  }
+
+  /** Emits the selected sorting option to the parent component. */
+  protected onSortChange(event: Event): void {
+    const sortOption = (event.target as HTMLSelectElement).value as ProductSortOption;
+
+    this.sortChange.emit(sortOption);
   }
 }

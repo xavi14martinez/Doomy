@@ -1,4 +1,4 @@
-<!-- Search and category filters. -->
+<!-- Search, category and sorting controls. -->
 <div class="product-list__filters">
   <label class="product-list__search">
     <span class="product-list__search-label">Búsqueda</span>
@@ -30,5 +30,21 @@
     @if (searchTerm.trim()) {
     <span class="product-list__category-hint"> Desactivada mientras hay búsqueda activa </span>
     }
+  </label>
+
+  <label class="product-list__sort">
+    <span class="product-list__search-label">Ordenar por</span>
+    <select
+      class="product-list__category-select"
+      [value]="sortOption"
+      [disabled]="disabled"
+      (change)="onSortChange($event)"
+    >
+      <option value="default">Predeterminado</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+      <option value="title-asc">Nombre: A-Z</option>
+      <option value="title-desc">Nombre: Z-A</option>
+    </select>
   </label>
 </div>
