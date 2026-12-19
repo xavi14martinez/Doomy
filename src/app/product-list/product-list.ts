@@ -1,15 +1,25 @@
-import { CurrencyPipe } from '@angular/common';
-import { httpResource } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
-import { Component, computed, DestroyRef, inject, ModuleWithProviders, NgModule, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { ProductsResponse } from '../models/product';
-import { Loader } from '../loader/loader';
+import { CurrencyPipe } from "@angular/common";
+import { httpResource } from "@angular/common/http";
+import { RouterLink } from "@angular/router";
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  ModuleWithProviders,
+  NgModule,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy,
+} from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { Subject } from "rxjs";
+import { debounceTime, distinctUntilChanged } from "rxjs/operators";
+import { ProductsResponse } from "../models/product";
+import { Loader } from "../loader/loader";
 
 /** API URL for the product list */
-const API = 'https://dummyjson.com/products';
+const API = "https://dummyjson.com/products";
 /** Page size for the product list */
 const PAGE_SIZE = 10;
 /** Empty products response */
@@ -24,10 +34,11 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
  * Product list component
  */
 @Component({
-  selector: 'app-product-list',
+  selector: "app-product-list",
   imports: [CurrencyPipe, RouterLink, Loader],
-  templateUrl: './product-list.html',
-  styleUrl: './product-list.css',
+  templateUrl: "./product-list.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: "./product-list.css",
 })
 export class ProductList implements OnInit {
   /** Destroy ref for the component */
@@ -38,49 +49,63 @@ export class ProductList implements OnInit {
   /** Page size for the product list */
   protected readonly pageSize = PAGE_SIZE;
   /** Search term signal */
-  protected readonly searchTerm = signal('');
+  protected readonly searchTerm = signal("");
   /** Debounced search term signal */
-  protected readonly debouncedSearchTerm = signal('');
+  protected readonly debouncedSearchTerm = signal("");
   /** Selected category signal */
-  protected readonly selectedCategory = signal('');
+  protected readonly selectedCategory = signal("");
   /** Skip signal */
   protected readonly skip = signal(0);
   /** Categories resource */
-  protected readonly categoriesResource = httpResource<string[]>(() => `${API}/category-list`, {
-    defaultValue: [],
-  });
+  protected readonly categoriesResource = httpResource<string[]>(
+    () => `${API}/category-list`,
+    {
+      defaultValue: [],
+    },
+  );
   /** Products resource */
-  protected readonly productsResource = httpResource<ProductsResponse>(() => {
-    const q = this.debouncedSearchTerm().trim();
-    const category = this.selectedCategory();
-    const skip = this.skip();
+  protected readonly productsResource = httpResource<ProductsResponse>(
+    () => {
+      const q = this.debouncedSearchTerm().trim();
+      const category = this.selectedCategory();
+      const skip = this.skip();
 
-    let url = API;
-    const params: Record<string, string | number> = {
-      limit: PAGE_SIZE,
-      skip,
-    };
+      let url = API;
+      const params: Record<string, string | number> = {
+        limit: PAGE_SIZE,
+        skip,
+      };
 
-    if (q) {
-      url = `${API}/search`;
-      params['q'] = q;
-    } else if (category) {
-      url = `${API}/category/${encodeURIComponent(category)}`;
-    }
-    return { url, params };
-  }, { defaultValue: EMPTY_PRODUCTS_RESPONSE });
+      if (q) {
+        url = `${API}/search`;
+        params["q"] = q;
+      } else if (category) {
+        url = `${API}/category/${encodeURIComponent(category)}`;
+      }
+      return { url, params };
+    },
+    { defaultValue: EMPTY_PRODUCTS_RESPONSE },
+  );
   /** Categories signal */
-  protected readonly categories = computed(() => this.categoriesResource.value());
+  protected readonly categories = computed(() =>
+    this.categoriesResource.value(),
+  );
   /** Products signal */
-  protected readonly products = computed(() => this.productsResource.value().products);
+  protected readonly products = computed(
+    () => this.productsResource.value().products,
+  );
   /** Total signal */
-  protected readonly total = computed(() => this.productsResource.value().total);
+  protected readonly total = computed(
+    () => this.productsResource.value().total,
+  );
   /** Loading signal */
-  protected readonly loading = computed(() => this.productsResource.isLoading());
+  protected readonly loading = computed(() =>
+    this.productsResource.isLoading(),
+  );
   /** Error signal */
   protected readonly error = computed(() =>
-    this.productsResource.status() === 'error'
-      ? 'No se pudieron cargar los productos. Inténtalo de nuevo más tarde.'
+    this.productsResource.status() === "error"
+      ? "No se pudieron cargar los productos. Inténtalo de nuevo más tarde."
       : null,
   );
   /** Current page signal */
@@ -103,7 +128,11 @@ export class ProductList implements OnInit {
    */
   ngOnInit(): void {
     this.searchInput$
-      .pipe(debounceTime(400), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        debounceTime(400),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe((term) => {
         this.debouncedSearchTerm.set(term);
         this.skip.set(0);
