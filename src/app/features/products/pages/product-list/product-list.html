@@ -1,20 +1,22 @@
 <section class="product-list">
-  <!-- Catalogue heading and current result summary. -->
+  <!-- Catalogue heading and result count. -->
   <header class="product-list__header">
-    <h1>Productos</h1>
+    <div class="product-list__heading">
+      <div>
+        <h1>Productos</h1>
+        <p class="product-list__count">{{ total() }} productos disponibles</p>
+      </div>
 
-    @if (loading() && products().length === 0) {
-    <p class="product-list__count">Cargando catálogo…</p>
-    } @else {
-    <p class="product-list__count">
-      <strong>{{ total() }}</strong> productos @if (searchTerm().trim()) { · búsqueda
-      <code>?q={{ searchTerm().trim() }}</code> } @if (selectedCategory() && !searchTerm().trim()) {
-      · categoría <code>{{ selectedCategory() }}</code>
+      <!-- Show a subtle update indicator without hiding the current products. -->
+      @if (loading() && products().length > 0) {
+      <span class="product-list__updating" role="status" aria-live="polite">
+        <span class="product-list__updating-dot"></span>
+        Actualizando
+      </span>
       }
-    </p>
-    }
+    </div>
 
-    <!-- Dedicated component for search and category filtering. -->
+    <!-- Search and category filters. -->
     <app-product-filters
       [categories]="categories()"
       [searchTerm]="searchTerm()"
@@ -25,19 +27,19 @@
     />
   </header>
 
-  <!-- Loading, error and empty states. -->
-  @if (loading()) {
+  <!-- Only show the full loader during the initial request. -->
+  @if (loading() && products().length === 0) {
   <app-loader />
   } @else if (error()) {
   <p class="product-list__status product-list__status--error" role="alert">{{ error() }}</p>
   } @else if (products().length === 0) {
   <p class="product-list__empty" role="status">
-    @if (searchTerm().trim()) { No hay resultados para «{{ searchTerm().trim() }}». } @else { No hay
-    productos en esta página. }
+    @if (searchTerm().trim()) { No hay resultados para tu búsqueda. } @else { No hay productos
+    disponibles. }
   </p>
   } @else {
-  <!-- Each product is rendered by its dedicated component. -->
-  <ul class="product-list__items">
+  <!-- Keep the existing catalogue visible while a new request is running. -->
+  <ul class="product-list__items" [class.product-list__items--updating]="loading()">
     @for (product of products(); track product.id) {
     <li>
       <app-product-card [product]="product" />
@@ -46,7 +48,7 @@
   </ul>
   }
 
-  <!-- Pagination is handled by a reusable shared component. -->
+  <!-- Reusable pagination controls. -->
   @if (!error() && (products().length > 0 || skip() > 0)) {
   <app-pagination
     [currentPage]="currentPage()"

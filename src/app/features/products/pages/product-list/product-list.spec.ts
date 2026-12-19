@@ -133,7 +133,8 @@ describe('ProductList', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('No hay productos en esta página.');
+    // Verify the empty catalogue message displayed by the template.
+    expect(fixture.nativeElement.textContent).toContain('No hay productos disponibles.');
   });
 
   it('should search products after the debounce period', async () => {

@@ -1,8 +1,13 @@
 /* Search and category filters layout. */
 .product-list__filters {
   display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid #e8ebf2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 0.025);
 }
 
 .product-list__search,
@@ -11,53 +16,78 @@
   min-width: 0;
 }
 
-/* Labels provide a consistent hierarchy for both controls. */
+/* Filter labels. */
 .product-list__search-label {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
   color: #475569;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 650;
 }
 
 /* Shared input and select appearance. */
 .product-list__search-input,
 .product-list__category-select {
-  box-sizing: border-box;
   width: 100%;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
-  background: #fff;
-  font-size: 1rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 0.875rem;
+  border: 1px solid #dfe4ec;
+  border-radius: 0.625rem;
+  background: #f9fafc;
+  color: #172033;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Add breathing room between the category text and the dropdown arrow. */
+/* Custom dropdown arrow with consistent spacing across browsers. */
+.product-list__category-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23778198' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+.product-list__search-input::placeholder {
+  color: #a0a9b8;
 }
 
 /* Visible keyboard and pointer focus state. */
 .product-list__search-input:focus,
 .product-list__category-select:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 1px;
-  border-color: #3b82f6;
+  outline: none;
+  border-color: #6595f5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.12);
 }
 
-/* Disabled controls communicate that interaction is temporarily unavailable. */
+/* Disabled controls. */
 .product-list__search-input:disabled,
 .product-list__category-select:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-/* Explains why category selection is unavailable during a search. */
+/* Explanation displayed while search takes precedence over category. */
 .product-list__category-hint {
   display: block;
-  margin-top: 0.35rem;
-  color: #94a3b8;
+  margin-top: 0.45rem;
+  color: #929bad;
   font-size: 0.75rem;
 }
 
-/* Display both filters side by side when enough space is available. */
-@media (min-width: 640px) {
+/* Responsive filters. */
+@media (max-width: 560px) {
   .product-list__filters {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+    padding: 1rem;
   }
 }
