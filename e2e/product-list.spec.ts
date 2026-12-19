@@ -30,7 +30,10 @@ const productDetail = {
   returnPolicy: '30 days',
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+  const shouldFailProductsRequest =
+    testInfo.title === 'should display an error when the products API fails';
+
   await page.route(`${API_URL}/**`, async (route) => {
     const url = new URL(route.request().url());
     const pathname = url.pathname;
@@ -43,15 +46,20 @@ test.beforeEach(async ({ page }) => {
     }
 
     if (pathname === '/products/search') {
+      const query = url.searchParams.get('q');
+
       await route.fulfill({
         json: {
-          products: [
-            {
-              ...createProduct(1),
-              title: 'Phone Pro',
-            },
-          ],
-          total: 1,
+          products:
+            query === 'no-results'
+              ? []
+              : [
+                  {
+                    ...createProduct(1),
+                    title: 'Phone Pro',
+                  },
+                ],
+          total: query === 'no-results' ? 0 : 1,
           skip: 0,
           limit: 10,
         },
@@ -77,6 +85,17 @@ test.beforeEach(async ({ page }) => {
     }
 
     if (pathname === '/products') {
+      if (shouldFailProductsRequest) {
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            message: 'Internal Server Error',
+          }),
+        });
+        return;
+      }
+
       const skip = Number(url.searchParams.get('skip') ?? 0);
       const limit = Number(url.searchParams.get('limit') ?? 10);
 
@@ -100,7 +119,9 @@ test.beforeEach(async ({ page }) => {
 
     await route.fulfill({
       status: 404,
-      json: { message: 'Not found' },
+      json: {
+        message: 'Not found',
+      },
     });
   });
 });
@@ -109,11 +130,8 @@ test('should display the product catalogue', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Productos' })).toBeVisible();
-
   await expect(page.locator('.product-list__items > li')).toHaveCount(10);
-
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
-
   await expect(page.getByText('Página 1 de 2')).toBeVisible();
 });
 
@@ -127,8 +145,33 @@ test('should search products', async ({ page }) => {
   await searchInput.fill('phone');
 
   await expect(page.getByRole('heading', { name: 'Phone Pro' })).toBeVisible();
-
   await expect(page.locator('.product-list__items > li')).toHaveCount(1);
+});
+
+test('should display an empty state when the search returns no products', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('searchbox', { name: 'Búsqueda' }).fill('no-results');
+
+  await expect(page.getByText('No hay resultados para tu búsqueda.')).toBeVisible();
+  await expect(page.locator('.product-list__items > li')).toHaveCount(0);
+});
+
+test('should restore the catalogue when clearing the search', async ({ page }) => {
+  await page.goto('/');
+
+  const searchInput = page.getByRole('searchbox', {
+    name: 'Búsqueda',
+  });
+
+  await searchInput.fill('phone');
+
+  await expect(page.getByRole('heading', { name: 'Phone Pro' })).toBeVisible();
+
+  await searchInput.clear();
+
+  await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
+  await expect(page.locator('.product-list__items > li')).toHaveCount(10);
 });
 
 test('should filter products by category', async ({ page }) => {
@@ -137,7 +180,6 @@ test('should filter products by category', async ({ page }) => {
   await page.getByLabel('Categoría').selectOption('smartphones');
 
   await expect(page.getByRole('heading', { name: 'Smartphone Product' })).toBeVisible();
-
   await expect(page.locator('.product-list__items > li')).toHaveCount(1);
 });
 
@@ -149,7 +191,6 @@ test('should sort products by price', async ({ page }) => {
   await sortingSelect.selectOption('price-asc');
 
   await expect(sortingSelect).toHaveValue('price-asc');
-
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
 });
 
@@ -159,23 +200,43 @@ test('should navigate between catalogue pages', async ({ page }) => {
   await page.getByRole('button', { name: 'Siguiente' }).click();
 
   await expect(page.getByText('Página 2 de 2')).toBeVisible();
-
   await expect(page.getByRole('heading', { name: 'Product 11' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Anterior' }).click();
 
   await expect(page.getByText('Página 1 de 2')).toBeVisible();
-
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
 });
 
-test('should navigate to the product detail page', async ({ page }) => {
+test('should disable pagination buttons at the boundaries', async ({ page }) => {
+  await page.goto('/');
+
+  const previousButton = page.getByRole('button', { name: 'Anterior' });
+  const nextButton = page.getByRole('button', { name: 'Siguiente' });
+
+  await expect(previousButton).toBeDisabled();
+  await expect(nextButton).toBeEnabled();
+
+  await nextButton.click();
+
+  await expect(previousButton).toBeEnabled();
+  await expect(nextButton).toBeDisabled();
+});
+
+test('should display an error when the products API fails', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('alert')).toHaveText(
+    'No se pudieron cargar los productos. Inténtalo de nuevo más tarde.',
+  );
+});
+
+test('should navigate to the product detail page and return to the catalogue', async ({ page }) => {
   await page.goto('/');
 
   await page.locator('.product-card').first().click();
 
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
-
   await expect(page.getByText('Test Brand')).toBeVisible();
 
   await page.getByRole('link', { name: /Volver al listado/ }).click();

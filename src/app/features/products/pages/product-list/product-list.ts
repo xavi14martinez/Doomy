@@ -75,13 +75,19 @@ export class ProductList implements OnInit {
   );
 
   /** Available categories exposed as a signal for the template. */
-  protected readonly categories = computed(() => this.categoriesResource.value());
+  protected readonly categories = computed(() =>
+    this.categoriesResource.hasValue() ? this.categoriesResource.value() : [],
+  );
 
   /** Products returned by the current API request. */
-  protected readonly products = computed(() => this.productsResource.value().products);
+  protected readonly products = computed(() =>
+    this.productsResource.hasValue() ? this.productsResource.value().products : [],
+  );
 
   /** Total number of products matching the current filters. */
-  protected readonly total = computed(() => this.productsResource.value().total);
+  protected readonly total = computed(() =>
+    this.productsResource.hasValue() ? this.productsResource.value().total : 0,
+  );
 
   /** Indicates whether the products request is in progress. */
   protected readonly loading = computed(() => this.productsResource.isLoading());
