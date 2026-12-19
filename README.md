@@ -2,11 +2,13 @@
 
 [![CI](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml/badge.svg)](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml)
 
-A modern, responsive product catalogue application built with **Angular 22**, **TypeScript 6** and the [DummyJSON API](https://dummyjson.com/).
+A modern, responsive product catalogue built with **Angular 22**, **TypeScript 6** and the [DummyJSON API](https://dummyjson.com/).
 
-The project demonstrates modern Angular development practices, component-based architecture, reactive state management, automated testing and continuous deployment to Cloudflare Workers.
+This project showcases modern Angular development, reactive state management, component-based architecture, automated testing, accessibility validation and continuous integration.
 
 **Live demo:** https://product-list-angular.javiermartinez.workers.dev
+
+**Repository:** https://github.com/xavi14martinez/Product-List-Angular
 
 ## Features
 
@@ -15,14 +17,10 @@ The project demonstrates modern Angular development practices, component-based a
 - Browse products fetched from the DummyJSON API.
 - Search products with debounce.
 - Filter products by category.
-- Sort products by multiple fields:
-  - Price (ascending / descending).
-  - Title (ascending / descending).
-  - Rating (ascending / descending).
-  - Stock (ascending / descending).
+- Sort products by price, title, rating and stock, in ascending or descending order.
 - Paginate product results.
-- Display product information, prices, categories and stock availability.
-- Loading, empty and error states.
+- Display product images, prices, categories and stock availability.
+- Handle loading, empty and error states.
 
 ### Product details
 
@@ -30,21 +28,29 @@ The project demonstrates modern Angular development practices, component-based a
 - Interactive product image gallery.
 - Product information including brand, SKU, price and discount.
 - Rating and stock information.
-- Tags, shipping information, warranty and return policy.
+- Product tags, shipping information, warranty and return policy.
 
-## Technical highlights
+### Accessibility and user experience
 
-- **Standalone components** following modern Angular architecture.
-- **Angular Signals** and computed values for reactive state management.
-- **httpResource** for declarative HTTP data fetching.
-- **Lazy-loaded routes** to optimize the initial bundle size.
-- **Reusable components** for pagination, product cards, filters and loading states.
-- **Strict TypeScript** configuration.
-- **Vitest** for unit testing.
-- **Playwright** for end-to-end testing.
-- **ESLint** and **Prettier** for code quality and consistency.
-- **GitHub Actions** for continuous integration.
-- **Cloudflare Workers Static Assets** for deployment and hosting.
+- Semantic HTML and landmark elements.
+- Accessible colour contrast.
+- Automated accessibility checks using axe-core.
+- Responsive layout for different screen sizes.
+- Clear loading, empty and error feedback.
+
+## Architecture and technical decisions
+
+The application follows a feature-oriented structure, separating product-specific functionality from reusable shared components.
+
+Key implementation decisions:
+
+- **Standalone components:** modern Angular component architecture without NgModules.
+- **Signals:** reactive state management and derived values using computed signals.
+- **httpResource:** declarative HTTP data fetching integrated with Angular reactivity.
+- **Lazy-loaded routes:** load product detail functionality on demand.
+- **Reusable components:** shared pagination, product cards, filters and loading states.
+- **Strict TypeScript:** stronger type safety and maintainability.
+- **Separation of concerns:** UI components, data services and domain models have distinct responsibilities.
 
 ## Tech stack
 
@@ -57,6 +63,7 @@ The project demonstrates modern Angular development practices, component-based a
 | DummyJSON          | External product API                  |
 | Vitest             | Unit testing                          |
 | Playwright         | End-to-end testing                    |
+| axe-core           | Automated accessibility testing       |
 | ESLint             | Static analysis                       |
 | Prettier           | Code formatting                       |
 | GitHub Actions     | Continuous integration                |
@@ -89,10 +96,6 @@ src/
 e2e/
 └── product-list.spec.ts
 
-public/
-├── favicon.ico
-└── ...
-
 .github/
 └── workflows/
     └── ci.yml
@@ -110,7 +113,7 @@ wrangler.jsonc
 
 ### Installation
 
-Clone the repository and install the dependencies:
+Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/xavi14martinez/Product-List-Angular.git
@@ -120,21 +123,17 @@ npm ci
 
 ### Development server
 
-Start the local development server:
-
 ```bash
 npm start
 ```
 
 Open [http://localhost:4200](http://localhost:4200).
 
-The application reloads automatically when source files change.
+The development server automatically reloads when source files change.
 
 ## Quality checks and testing
 
 ### Linting
-
-Run ESLint:
 
 ```bash
 npm run lint
@@ -148,7 +147,7 @@ npm run lint:fix
 
 ### Formatting
 
-Check code formatting:
+Check formatting:
 
 ```bash
 npm run format:check
@@ -162,7 +161,7 @@ npm run format
 
 ### Unit tests
 
-Run unit tests:
+Run tests in watch mode:
 
 ```bash
 npm run test
@@ -174,7 +173,7 @@ Run tests once, without watch mode:
 npm run test:ci
 ```
 
-### End-to-end tests
+### End-to-end and accessibility tests
 
 Install the Playwright browser binaries:
 
@@ -182,13 +181,25 @@ Install the Playwright browser binaries:
 npx playwright install
 ```
 
-Run the end-to-end test suite:
+Run the complete E2E suite:
 
 ```bash
 npm run e2e
 ```
 
-Playwright starts the development server automatically and executes the tests against the application.
+The Playwright suite validates the main user flows, including:
+
+- Product catalogue rendering.
+- Product search and empty states.
+- Search reset.
+- Category filtering.
+- Product sorting.
+- Pagination and boundary conditions.
+- API error handling.
+- Product detail navigation.
+- Automated accessibility checks on catalogue and detail pages.
+
+Accessibility tests use axe-core with WCAG 2.0 and 2.1 A/AA rules and best-practice checks.
 
 ## Production build
 
@@ -206,11 +217,9 @@ dist/product_list/browser/
 
 ## Cloudflare deployment
 
-The application is configured to run on Cloudflare Workers using Static Assets and the `wrangler.jsonc` configuration file.
+The application uses Cloudflare Workers Static Assets, configured through `wrangler.jsonc`.
 
 ### Local preview
-
-Build the application and start a local Cloudflare preview:
 
 ```bash
 npm run preview
@@ -218,36 +227,40 @@ npm run preview
 
 ### Deploy
 
-Authenticate with Cloudflare if you have not already done so:
+Authenticate with Cloudflare:
 
 ```bash
 npx wrangler login
 ```
 
-Build and deploy the application:
+Build and deploy:
 
 ```bash
 npm run deploy
 ```
 
-The project can also be connected to a GitHub repository through Cloudflare's Git integration to automate deployments when changes are pushed.
-
 ## Continuous integration
 
-GitHub Actions runs the project's quality checks on repository updates.
+GitHub Actions automatically runs the quality pipeline on pushes and pull requests targeting `main`.
 
-The CI workflow includes:
+The workflow includes:
 
-- Dependency installation using `npm ci`.
-- ESLint validation.
-- Unit tests.
-- Production build.
+1. Repository checkout.
+2. Node.js setup and dependency caching.
+3. Dependency installation using `npm ci`.
+4. ESLint validation.
+5. Unit tests.
+6. Production build.
+7. Playwright browser installation.
+8. End-to-end and accessibility tests.
+
+The workflow is defined in `.github/workflows/ci.yml`.
 
 ## API
 
 Product data is provided by [DummyJSON](https://dummyjson.com/docs/products/).
 
-The application consumes the external API directly; it does not implement its own backend API.
+The frontend consumes the external API directly. This project does not implement its own backend API.
 
 ## License
 
