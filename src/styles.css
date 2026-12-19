@@ -1,11 +1,50 @@
+/* Global design tokens shared by all application components. */
+:root {
+  color-scheme: light;
+
+  --color-primary: #477ce0;
+  --color-primary-hover: #2856a8;
+  --color-primary-soft: #eff4ff;
+
+  --color-text: #172033;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #929bad;
+
+  --color-background: #f5f7fb;
+  --color-surface: #fff;
+  --color-border: #e8ebf2;
+
+  --color-success: #16835d;
+  --color-danger: #c24141;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  --shadow-card: 0 2px 8px rgb(15 23 42 / 0.025);
+  --shadow-card-hover: 0 8px 22px rgb(15 23 42 / 0.07);
+}
+
+/* Consistent box sizing across the application. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Base document appearance. */
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
   font-family:
     Inter,
     -apple-system,
@@ -15,6 +54,35 @@ body {
     Helvetica,
     Arial,
     sans-serif;
-  color: #0f172a;
-  background: #f1f5f9;
+  font-size: 16px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form controls inherit the application's typography. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Avoid unexpected image overflow. */
+img {
+  max-width: 100%;
+}
+
+/* Consistent text selection. */
+::selection {
+  background: #dce8ff;
+  color: #172033;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
