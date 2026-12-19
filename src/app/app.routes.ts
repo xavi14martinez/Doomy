@@ -4,18 +4,22 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./product-list/product-list').then((m) => m.ProductList),
+      import('./features/products/pages/product-list/product-list').then(
+        (module) => module.ProductList,
+      ),
     children: [
       {
         path: 'loader',
         loadComponent: () =>
-          import('./loader/loader').then((m) => m.Loader),
+          import('./shared/components/loader/loader').then((module) => module.Loader),
       },
-    ]
+    ],
   },
   {
     path: 'products/:id',
     loadComponent: () =>
-      import('./product-detail/product-detail').then((m) => m.ProductDetail),
-  }
+      import('./features/products/pages/product-detail/product-detail').then(
+        (module) => module.ProductDetail,
+      ),
+  },
 ];

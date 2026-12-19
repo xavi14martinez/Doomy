@@ -10,9 +10,10 @@ describe('ProductList', () => {
 
   const API = 'https://dummyjson.com/products';
   const PAGE_SIZE = 10;
+  const SEARCH_DEBOUNCE_MS = 500;
 
   /**
-   * Creates a set of mock products for API responses.
+   * Creates mock products for API responses.
    */
   function createProducts(startId: number, count: number) {
     return Array.from({ length: count }, (_, index) => {
@@ -40,6 +41,7 @@ describe('ProductList', () => {
   });
 
   afterEach(() => {
+    // Ensure that no unexpected HTTP requests remain outstanding.
     httpTesting.verify();
   });
 
@@ -90,7 +92,6 @@ describe('ProductList', () => {
     const fixture = await createComponent();
 
     const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
-
     const options = Array.from(select.options).map((option) => option.textContent?.trim() ?? '');
 
     expect(options).toContain('beauty');
@@ -143,10 +144,15 @@ describe('ProductList', () => {
 
     searchInput.value = 'phone';
     searchInput.dispatchEvent(new Event('input'));
-
-    await new Promise((resolve) => setTimeout(resolve, 450));
-
     fixture.detectChanges();
+
+    // Verify that the API is not called before the debounce period expires.
+    await new Promise((resolve) => setTimeout(resolve, SEARCH_DEBOUNCE_MS - 50));
+
+    httpTesting.expectNone((request) => request.url === `${API}/search`);
+
+    // Wait for the remaining debounce time.
+    await new Promise((resolve) => setTimeout(resolve, 100));
 
     const request = httpTesting.expectOne(
       (req) =>

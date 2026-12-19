@@ -1,33 +1,26 @@
+import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { httpResource } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs/operators';
 
-import { CurrencyPipe, DecimalPipe } from "@angular/common";
-import { httpResource } from "@angular/common/http";
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, RouterLink } from "@angular/router";
-import { map } from "rxjs/operators";
-
-import { Loader } from "../loader/loader";
-import { ProductDetail as ProductDetailModel } from "../models/product";
+import { Loader } from '../../../../shared/components/loader/loader';
+import { ProductDetail as ProductDetailModel } from '../../models/product';
 
 /** Base URL of the DummyJSON products API. */
-const API = "https://dummyjson.com/products";
+const API = 'https://dummyjson.com/products';
 
 /**
  * Displays the information of a product selected from the catalogue.
  * Retrieves the product ID from the route and loads its details from the API.
  */
 @Component({
-  selector: "app-product-detail",
+  selector: 'app-product-detail',
   imports: [RouterLink, CurrencyPipe, DecimalPipe, Loader],
-  templateUrl: "./product-detail.html",
+  templateUrl: './product-detail.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: "./product-detail.css",
+  styleUrl: './product-detail.css',
 })
 export class ProductDetail {
   /** Provides access to the parameters of the current route. */
@@ -38,7 +31,7 @@ export class ProductDetail {
    * Updates automatically when the route parameter changes.
    */
   private readonly productId = toSignal(
-    this.route.paramMap.pipe(map((params) => params.get("id"))),
+    this.route.paramMap.pipe(map((params) => params.get('id'))),
     { initialValue: null },
   );
 
@@ -72,9 +65,7 @@ export class ProductDetail {
       return null;
     }
 
-    return selectedUrl && product.images.includes(selectedUrl)
-      ? selectedUrl
-      : product.thumbnail;
+    return selectedUrl && product.images.includes(selectedUrl) ? selectedUrl : product.thumbnail;
   });
 
   /** Updates the image displayed in the product gallery. */
@@ -83,9 +74,7 @@ export class ProductDetail {
   }
 
   /** Indicates whether the product request is currently in progress. */
-  protected readonly loading = computed(() =>
-    this.productResource.isLoading(),
-  );
+  protected readonly loading = computed(() => this.productResource.isLoading());
 
   /**
    * Returns a user-friendly error message when the product cannot be displayed.
@@ -93,11 +82,11 @@ export class ProductDetail {
    */
   protected readonly error = computed(() => {
     if (!this.productId()) {
-      return "Producto no encontrado.";
+      return 'Producto no encontrado.';
     }
 
-    if (this.productResource.status() === "error") {
-      return "No se pudo cargar el producto.";
+    if (this.productResource.status() === 'error') {
+      return 'No se pudo cargar el producto.';
     }
 
     return null;

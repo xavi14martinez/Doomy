@@ -1,0 +1,113 @@
+<section class="product-detail" aria-label="Detalle del producto">
+  <!-- Navigation back to the product catalogue -->
+  <a routerLink="/" class="product-detail__back"> ← Volver al listado </a>
+
+  <!-- Loading state -->
+  @if (loading()) {
+  <app-loader></app-loader>
+
+  <!-- Error state -->
+  } @else if (error()) {
+  <p class="product-detail__status product-detail__status--error" role="alert">{{ error() }}</p>
+
+  <!-- Product information -->
+  } @else if (product(); as item) {
+  <article class="product-detail__card">
+    <!-- Interactive product image gallery -->
+    <div class="product-detail__gallery">
+      <img
+        class="product-detail__image"
+        [src]="selectedImage() ?? item.thumbnail"
+        [alt]="item.title"
+        width="320"
+        height="320"
+      />
+
+      @if (item.images.length > 1) {
+      <ul class="product-detail__thumbs" aria-label="Imágenes adicionales del producto">
+        @for (image of item.images; track image) {
+        <li>
+          <button
+            type="button"
+            class="product-detail__thumb-button"
+            [class.product-detail__thumb-button--active]="selectedImage() === image"
+            [attr.aria-label]="'Mostrar imagen ' + ($index + 1) + ' de ' + item.title"
+            [attr.aria-pressed]="selectedImage() === image"
+            (click)="selectImage(image)"
+          >
+            <img [src]="image" [alt]="''" width="72" height="72" loading="lazy" />
+          </button>
+        </li>
+        }
+      </ul>
+      }
+    </div>
+
+    <!-- Main product information -->
+    <div class="product-detail__content">
+      <p class="product-detail__category">{{ item.category }}</p>
+
+      <h1 class="product-detail__title">{{ item.title }}</h1>
+
+      <p class="product-detail__brand">{{ item.brand }} · SKU {{ item.sku }}</p>
+
+      <!-- Price and discount -->
+      <div class="product-detail__pricing">
+        <span class="product-detail__price"> {{ item.price | currency: 'USD' }} </span>
+
+        @if (item.discountPercentage > 0) {
+        <span class="product-detail__discount">
+          −{{ item.discountPercentage | number: '1.0-1' }}%
+        </span>
+        }
+      </div>
+
+      <!-- Product rating -->
+      <p class="product-detail__rating">
+        Valoración:
+        <span>{{ item.rating | number: '1.1-1' }} / 5</span>
+      </p>
+
+      <!-- Stock availability -->
+      <p
+        class="product-detail__stock"
+        [class.product-detail__stock--out]="item.stock === 0"
+        [attr.aria-label]="item.stock === 0 ? 'Producto sin stock' : 'Disponibilidad del producto'"
+      >
+        @if (item.stock === 0) { Sin stock } @else { Stock: {{ item.stock }} · {{
+        item.availabilityStatus }} }
+      </p>
+
+      <!-- Product description -->
+      <p class="product-detail__description">{{ item.description }}</p>
+
+      <!-- Product tags -->
+      @if (item.tags.length) {
+      <ul class="product-detail__tags" aria-label="Etiquetas del producto">
+        @for (tag of item.tags; track tag) {
+        <li>{{ tag }}</li>
+        }
+      </ul>
+      }
+
+      <!-- Shipping, warranty and return information -->
+      <dl class="product-detail__meta">
+        <div>
+          <dt>Envío</dt>
+          <dd>{{ item.shippingInformation }}</dd>
+        </div>
+
+        <div>
+          <dt>Garantía</dt>
+          <dd>{{ item.warrantyInformation }}</dd>
+        </div>
+
+        <div>
+          <dt>Devoluciones</dt>
+          <dd>{{ item.returnPolicy }}</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+  }
+</section>

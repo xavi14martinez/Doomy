@@ -12,15 +12,18 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { Loader } from '../loader/loader';
-import { ProductsResponse } from '../models/product';
-import { ProductCard } from './product-card/product-card';
+import { Loader } from '../../../../shared/components/loader/loader';
+import { ProductsResponse } from '../../models/product';
+import { ProductCard } from '../../components/product-card/product-card';
 
 /** Base URL of the DummyJSON products API. */
 const API = 'https://dummyjson.com/products';
 
 /** Number of products displayed on each page. */
 const PAGE_SIZE = 10;
+
+/** Delay applied after the last search input change. */
+const SEARCH_DEBOUNCE_MS = 500;
 
 /** Default response used before the products API returns data. */
 const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
@@ -134,11 +137,15 @@ export class ProductList implements OnInit {
 
   /**
    * Initializes the search input subscription.
-   * Waits 400 ms after the last keystroke before updating the API query.
+   * Waits 500 ms after the last keystroke before updating the API query.
    */
   ngOnInit(): void {
     this.searchInput$
-      .pipe(debounceTime(400), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        debounceTime(SEARCH_DEBOUNCE_MS),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe((term) => {
         this.debouncedSearchTerm.set(term);
         this.skip.set(0);
