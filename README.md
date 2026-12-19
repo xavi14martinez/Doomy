@@ -1,59 +1,130 @@
-# Product_List
+# Product List
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.27.
+[![CI](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml/badge.svg)](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml)
 
-## Development server
+A modern product catalogue application built with **Angular 22**, **TypeScript** and the [DummyJSON API](https://dummyjson.com/).
 
-To start a local development server, run:
+The project focuses on modern Angular development practices, maintainable architecture, reactive state management and automated code quality.
 
-```bash
-ng serve
+## Features
+
+### Product catalogue
+
+- Browse products retrieved from the DummyJSON API.
+- Search products with a 400 ms debounce.
+- Filter products by category.
+- Navigate through paginated results.
+- Display product prices, categories and stock availability.
+- Loading, empty and error states.
+
+### Product details
+
+- Dedicated route for each product.
+- Interactive image gallery.
+- Product information including brand, SKU, price and discount.
+- Rating and stock information.
+- Tags, shipping information, warranty and return policy.
+
+## Technical highlights
+
+- **Standalone components** using modern Angular architecture.
+- **Angular Signals** and computed values for reactive state management.
+- **httpResource** for declarative HTTP data fetching.
+- **Lazy-loaded routes** to reduce the initial application bundle.
+- **Strict TypeScript** configuration.
+- **Vitest** for unit testing.
+- **ESLint** and **Prettier** for code quality and consistency.
+- **GitHub Actions** for continuous integration.
+
+## Tech stack
+
+| Technology      | Purpose                |
+| --------------- | ---------------------- |
+| Angular 22      | Frontend framework     |
+| TypeScript      | Application language   |
+| RxJS            | Reactive programming   |
+| Angular Signals | State management       |
+| DummyJSON       | Product API            |
+| Vitest          | Unit testing           |
+| ESLint          | Static analysis        |
+| Prettier        | Code formatting        |
+| GitHub Actions  | Continuous integration |
+
+## Project structure
+
+```text
+src/
+└── app/
+    ├── loader/
+    ├── models/
+    │   └── product.ts
+    ├── product-detail/
+    │   ├── product-detail.ts
+    │   ├── product-detail.html
+    │   ├── product-detail.css
+    │   └── product-detail.spec.ts
+    ├── product-list/
+    │   ├── product-list.ts
+    │   ├── product-list.html
+    │   ├── product-list.css
+    │   └── product-list.spec.ts
+    ├── app.config.ts
+    ├── app.routes.ts
+    └── app.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js 24+
+- npm 11+
 
-```bash
-ng generate component component-name
-```
+### Installation
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Clone the repository:
 
 ```bash
-ng build
+git clone https://github.com/xavi14martinez/Product-List-Angular.git
+cd Product-List-Angular
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Install dependencies:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Start the development server:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Open `http://localhost:4200/` in your browser.
 
-## Additional Resources
+## Available scripts
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Command                | Description                        |
+| ---------------------- | ---------------------------------- |
+| `npm start`            | Start the development server       |
+| `npm run build`        | Build the application              |
+| `npm run watch`        | Build in watch mode                |
+| `npm test`             | Run tests                          |
+| `npm run test:ci`      | Run tests once, without watch mode |
+| `npm run lint`         | Run ESLint                         |
+| `npm run lint:fix`     | Automatically fix ESLint issues    |
+| `npm run format`       | Format files with Prettier         |
+| `npm run format:check` | Check code formatting              |
+
+## Testing
+
+Unit tests are implemented with Vitest.
+
+Run the test suite:
+
+```bash
+npm run test:ci
+```
+
+The project includes tests for the main product catalogue and product detail functionality.
