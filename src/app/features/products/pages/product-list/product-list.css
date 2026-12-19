@@ -64,10 +64,9 @@
   min-width: 0;
 }
 
-/* Slightly dim existing results while the next request is pending. */
+/* Indicate that the current results are being refreshed. */
 .product-list__items--updating {
   opacity: 0.65;
-  pointer-events: none;
 }
 
 /* Empty and error feedback. */
@@ -112,5 +111,16 @@
 
   .product-list__heading {
     align-items: flex-start;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .product-list__items {
+    transition: none;
+  }
+
+  .product-list__updating-dot {
+    animation: none;
   }
 }
