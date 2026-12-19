@@ -1,4 +1,3 @@
-import { httpResource } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,24 +14,10 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Loader } from '../../../../shared/components/loader/loader';
 import { ProductCard } from '../../components/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
-import { ProductsResponse } from '../../models/product';
-
-/** Base URL of the DummyJSON products API. */
-const API = 'https://dummyjson.com/products';
-
-/** Number of products displayed on each page. */
-const PAGE_SIZE = 10;
+import { ProductService, PRODUCTS_PAGE_SIZE } from '../../services/product.service';
 
 /** Delay applied after the last search input change. */
 const SEARCH_DEBOUNCE_MS = 500;
-
-/** Default response used before the products API returns data. */
-const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
-  products: [],
-  total: 0,
-  skip: 0,
-  limit: PAGE_SIZE,
-};
 
 /**
  * Displays the product catalogue with search, category filtering and pagination.
@@ -45,6 +30,9 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
   styleUrl: './product-list.css',
 })
 export class ProductList implements OnInit {
+  /** Product API service used to load categories and products. */
+  private readonly productService = inject(ProductService);
+
   /** Component lifecycle reference used to clean up subscriptions. */
   private readonly destroyRef = inject(DestroyRef);
 
@@ -52,7 +40,7 @@ export class ProductList implements OnInit {
   private readonly searchInput$ = new Subject<string>();
 
   /** Number of products displayed per page. */
-  protected readonly pageSize = PAGE_SIZE;
+  protected readonly pageSize = PRODUCTS_PAGE_SIZE;
 
   /** Current value entered in the search field. */
   protected readonly searchTerm = signal('');
@@ -66,39 +54,17 @@ export class ProductList implements OnInit {
   /** Number of products to skip when requesting the current page. */
   protected readonly skip = signal(0);
 
-  /** Loads the available product categories from the API. */
-  protected readonly categoriesResource = httpResource<string[]>(() => `${API}/category-list`, {
-    defaultValue: [],
-  });
+  /** Loads the available product categories through the product service. */
+  protected readonly categoriesResource = this.productService.categoriesResource();
 
   /**
-   * Loads products according to the active search, category and pagination.
-   * The API search endpoint takes precedence over category filtering.
+   * Loads products according to the current search, category and pagination.
+   * The service handles the API endpoint and request parameters.
    */
-  protected readonly productsResource = httpResource<ProductsResponse>(
-    () => {
-      const query = this.debouncedSearchTerm().trim();
-      const category = this.selectedCategory();
-
-      let url = API;
-
-      const params: Record<string, string | number> = {
-        limit: PAGE_SIZE,
-        skip: this.skip(),
-      };
-
-      if (query) {
-        url = `${API}/search`;
-        params['q'] = query;
-      } else if (category) {
-        url = `${API}/category/${encodeURIComponent(category)}`;
-      }
-
-      return { url, params };
-    },
-    {
-      defaultValue: EMPTY_PRODUCTS_RESPONSE,
-    },
+  protected readonly productsResource = this.productService.productsResource(
+    this.debouncedSearchTerm,
+    this.selectedCategory,
+    this.skip,
   );
 
   /** Available categories exposed as a signal for the template. */

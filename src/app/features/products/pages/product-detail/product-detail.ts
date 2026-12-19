@@ -1,19 +1,15 @@
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
-import { ProductDetail as ProductDetailModel } from '../../models/product';
-
-/** Base URL of the DummyJSON products API. */
-const API = 'https://dummyjson.com/products';
+import { ProductService } from '../../services/product.service';
 
 /**
  * Displays the information of a product selected from the catalogue.
- * Retrieves the product ID from the route and loads its details from the API.
+ * Retrieves the product ID from the route and loads its details through ProductService.
  */
 @Component({
   selector: 'app-product-detail',
@@ -25,6 +21,9 @@ const API = 'https://dummyjson.com/products';
 export class ProductDetail {
   /** Provides access to the parameters of the current route. */
   private readonly route = inject(ActivatedRoute);
+
+  /** Product API service used to retrieve product details. */
+  private readonly productService = inject(ProductService);
 
   /**
    * Converts the route product ID into a signal.
@@ -38,15 +37,8 @@ export class ProductDetail {
   /** Stores the URL of the image currently selected in the gallery. */
   protected readonly selectedImageUrl = signal<string | null>(null);
 
-  /**
-   * Loads the product details whenever the route product ID changes.
-   * Returns undefined when no product ID is available, preventing an invalid request.
-   */
-  protected readonly productResource = httpResource<ProductDetailModel>(() => {
-    const id = this.productId();
-
-    return id ? `${API}/${id}` : undefined;
-  });
+  /** Loads product details through the centralized product service. */
+  protected readonly productResource = this.productService.productResource(this.productId);
 
   /** Product data exposed to the template, or null when no data is available. */
   protected readonly product = computed(() =>
