@@ -80,6 +80,7 @@ src/
     │       ├── components/
     │       │   ├── product-card/
     │       │   └── product-filters/
+    │       ├── models/
     │       ├── pages/
     │       │   ├── product-list/
     │       │   └── product-detail/
@@ -88,7 +89,6 @@ src/
     │   └── components/
     │       ├── loader/
     │       └── pagination/
-    ├── models/
     ├── app.config.ts
     ├── app.routes.ts
     └── app.ts
@@ -248,11 +248,12 @@ The workflow includes:
 1. Repository checkout.
 2. Node.js setup and dependency caching.
 3. Dependency installation using `npm ci`.
-4. ESLint validation.
-5. Unit tests.
-6. Production build.
-7. Playwright browser installation.
-8. End-to-end and accessibility tests.
+4. Code formatting validation with Prettier.
+5. ESLint validation.
+6. Unit tests.
+7. Production build.
+8. Playwright browser installation.
+9. End-to-end and accessibility tests.
 
 The workflow is defined in `.github/workflows/ci.yml`.
 
@@ -261,7 +262,3 @@ The workflow is defined in `.github/workflows/ci.yml`.
 Product data is provided by [DummyJSON](https://dummyjson.com/docs/products/).
 
 The frontend consumes the external API directly. This project does not implement its own backend API.
-
-## License
-
-This project is available under the terms of the repository's license.
