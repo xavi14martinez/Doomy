@@ -11,7 +11,7 @@
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 1.5rem;
-  color: #4775cb;
+  color: #3563b5;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -36,7 +36,7 @@
   border: 1px solid #e8ebf2;
   border-radius: 1rem;
   background: #fff;
-  color: #778198;
+  color: #596579;
   text-align: center;
   line-height: 1.6;
 }
@@ -141,7 +141,7 @@
 
 .product-detail__brand {
   margin: 0.65rem 0 1.25rem;
-  color: #929bad;
+  color: #596579;
   font-size: 0.8125rem;
 }
 
@@ -165,7 +165,7 @@
   padding: 0.3rem 0.55rem;
   border-radius: 0.5rem;
   background: #eaf8f1;
-  color: #16835d;
+  color: #11734f;
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -174,7 +174,7 @@
 .product-detail__rating,
 .product-detail__stock {
   margin: 0 0 0.6rem;
-  color: #64748b;
+  color: #596579;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -185,7 +185,7 @@
 }
 
 .product-detail__stock {
-  color: #16835d;
+  color: #11734f;
   font-weight: 650;
 }
 
@@ -242,7 +242,7 @@
 
 .product-detail__meta dt {
   margin: 0 0 0.3rem;
-  color: #778198;
+  color: #596579;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.035em;

@@ -47,7 +47,7 @@
 
 /* Search input placeholder. */
 .product-list__search-input::placeholder {
-  color: #a0a9b8;
+  color: #596579;
 }
 
 /* Custom dropdown arrow and additional right spacing. */
@@ -89,7 +89,7 @@
 .product-list__category-hint {
   display: block;
   margin-top: 0.45rem;
-  color: #929bad;
+  color: #596579;
   font-size: 0.75rem;
 }
 

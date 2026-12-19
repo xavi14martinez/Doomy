@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const API_URL = 'https://dummyjson.com';
@@ -242,4 +243,30 @@ test('should navigate to the product detail page and return to the catalogue', a
   await page.getByRole('link', { name: /Volver al listado/ }).click();
 
   await expect(page.getByRole('heading', { name: 'Productos' })).toBeVisible();
+});
+
+test('should not have accessibility violations on the product catalogue', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('heading', { name: 'Productos' })).toBeVisible();
+
+  const accessibilityScanResults = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+    .analyze();
+
+  expect(accessibilityScanResults.violations).toEqual([]);
+});
+
+test('should not have accessibility violations on the product detail page', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('.product-card').first().click();
+
+  await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
+
+  const accessibilityScanResults = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+    .analyze();
+
+  expect(accessibilityScanResults.violations).toEqual([]);
 });
