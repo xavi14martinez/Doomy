@@ -1,25 +1,39 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import { provideHttpClient } from "@angular/common/http";
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from "@angular/common/http/testing";
-import { TestBed } from "@angular/core/testing";
-import { provideRouter } from "@angular/router";
+import { ProductList } from './product-list';
 
-import { ProductList } from "./product-list";
-
-describe("ProductList", () => {
+describe('ProductList', () => {
   let httpTesting: HttpTestingController;
+
+  const API = 'https://dummyjson.com/products';
+  const PAGE_SIZE = 10;
+
+  /**
+   * Creates a set of mock products for API responses.
+   */
+  function createProducts(startId: number, count: number) {
+    return Array.from({ length: count }, (_, index) => {
+      const id = startId + index;
+
+      return {
+        id,
+        title: `Test Product ${id}`,
+        description: `Description for product ${id}`,
+        category: 'beauty',
+        price: 19.99,
+        stock: 10,
+        thumbnail: `https://example.com/product-${id}.jpg`,
+      };
+    });
+  }
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProductList],
-      providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        provideRouter([]),
-      ],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 
     httpTesting = TestBed.inject(HttpTestingController);
@@ -32,40 +46,26 @@ describe("ProductList", () => {
   /**
    * Creates the component and resolves its initial API requests.
    */
-  async function createComponent() {
+  async function createComponent(total = 1, products = createProducts(1, 1)) {
     const fixture = TestBed.createComponent(ProductList);
 
     fixture.detectChanges();
 
-    const categoriesRequest = httpTesting.expectOne(
-      "https://dummyjson.com/products/category-list",
-    );
+    httpTesting.expectOne(`${API}/category-list`).flush(['beauty', 'fragrances']);
 
-    categoriesRequest.flush(["beauty", "fragrances"]);
-
-    const productsRequest = httpTesting.expectOne(
-      (request) =>
-        request.url === "https://dummyjson.com/products" &&
-        request.params.get("limit") === "10" &&
-        request.params.get("skip") === "0",
-    );
-
-    productsRequest.flush({
-      products: [
-        {
-          id: 1,
-          title: "Test Product",
-          description: "Test description",
-          category: "beauty",
-          price: 19.99,
-          stock: 10,
-          thumbnail: "https://example.com/product.jpg",
-        },
-      ],
-      total: 1,
-      skip: 0,
-      limit: 10,
-    });
+    httpTesting
+      .expectOne(
+        (request) =>
+          request.url === API &&
+          request.params.get('limit') === String(PAGE_SIZE) &&
+          request.params.get('skip') === '0',
+      )
+      .flush({
+        products,
+        total,
+        skip: 0,
+        limit: PAGE_SIZE,
+      });
 
     await fixture.whenStable();
     fixture.detectChanges();
@@ -73,76 +73,210 @@ describe("ProductList", () => {
     return fixture;
   }
 
-  it("should create the component", () => {
+  it('should create the component', () => {
     const fixture = TestBed.createComponent(ProductList);
 
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it("should display the products returned by the API", async () => {
+  it('should display the products returned by the API', async () => {
     const fixture = await createComponent();
 
-    expect(fixture.nativeElement.textContent).toContain("Test Product");
-    expect(fixture.nativeElement.textContent).toContain("19.99");
+    expect(fixture.nativeElement.textContent).toContain('Test Product 1');
+    expect(fixture.nativeElement.textContent).toContain('19.99');
   });
 
-  it("should display the available categories", async () => {
+  it('should display the available categories', async () => {
     const fixture = await createComponent();
 
-    const options = Array.from(
-      fixture.nativeElement.querySelectorAll("select option"),
-    ).map((option: any) => option.textContent.trim());
+    const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
 
-    expect(options).toContain("beauty");
-    expect(options).toContain("fragrances");
+    const options = Array.from(select.options).map((option) => option.textContent?.trim() ?? '');
+
+    expect(options).toContain('beauty');
+    expect(options).toContain('fragrances');
   });
 
-  it("should display the first pagination page", async () => {
+  it('should display the first pagination page', async () => {
     const fixture = await createComponent();
 
-    expect(fixture.nativeElement.textContent).toContain("Página 1 de 1");
+    expect(fixture.nativeElement.textContent).toContain('Página 1 de 1');
   });
 
-  it("should disable the previous page button on the first page", async () => {
+  it('should disable the previous page button on the first page', async () => {
     const fixture = await createComponent();
 
-    const buttons = Array.from(
-      fixture.nativeElement.querySelectorAll("button"),
-    ) as HTMLButtonElement[];
+    const previousButton: HTMLButtonElement =
+      fixture.nativeElement.querySelector('.product-list__page-btn');
 
-    const previousButton = buttons.find((button) =>
-      button.textContent.includes("Anterior"),
-    );
-
-    expect(previousButton).toBeDefined();
-    expect(previousButton?.disabled).toBe(true);
+    expect(previousButton.disabled).toBe(true);
   });
 
-  it("should display an empty state when the API returns no products", async () => {
+  it('should display an empty state when the API returns no products', async () => {
     const fixture = TestBed.createComponent(ProductList);
 
     fixture.detectChanges();
 
-    httpTesting
-      .expectOne("https://dummyjson.com/products/category-list")
-      .flush([]);
+    httpTesting.expectOne(`${API}/category-list`).flush([]);
 
     httpTesting
-      .expectOne(
-        (request) => request.url === "https://dummyjson.com/products",
-      )
+      .expectOne((request) => request.url === API)
       .flush({
         products: [],
         total: 0,
         skip: 0,
-        limit: 10,
+        limit: PAGE_SIZE,
       });
 
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain(
-      "No hay productos en esta página.",
+    expect(fixture.nativeElement.textContent).toContain('No hay productos en esta página.');
+  });
+
+  it('should search products after the debounce period', async () => {
+    const fixture = await createComponent();
+
+    const searchInput: HTMLInputElement = fixture.nativeElement.querySelector(
+      '.product-list__search-input',
     );
+
+    searchInput.value = 'phone';
+    searchInput.dispatchEvent(new Event('input'));
+
+    await new Promise((resolve) => setTimeout(resolve, 450));
+
+    fixture.detectChanges();
+
+    const request = httpTesting.expectOne(
+      (req) =>
+        req.url === `${API}/search` &&
+        req.params.get('q') === 'phone' &&
+        req.params.get('limit') === String(PAGE_SIZE) &&
+        req.params.get('skip') === '0',
+    );
+
+    request.flush({
+      products: createProducts(101, 1),
+      total: 1,
+      skip: 0,
+      limit: PAGE_SIZE,
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Test Product 101');
+  });
+
+  it('should filter products by the selected category', async () => {
+    const fixture = await createComponent();
+
+    const categorySelect: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    categorySelect.value = 'beauty';
+    categorySelect.dispatchEvent(new Event('change'));
+
+    fixture.detectChanges();
+
+    const request = httpTesting.expectOne(
+      (req) =>
+        req.url === `${API}/category/beauty` &&
+        req.params.get('limit') === String(PAGE_SIZE) &&
+        req.params.get('skip') === '0',
+    );
+
+    request.flush({
+      products: createProducts(201, 2),
+      total: 2,
+      skip: 0,
+      limit: PAGE_SIZE,
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Test Product 201');
+    expect(fixture.nativeElement.textContent).toContain('Test Product 202');
+  });
+
+  it('should navigate to the next page', async () => {
+    const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
+
+    const nextButton: HTMLButtonElement =
+      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[1];
+
+    expect(nextButton.disabled).toBe(false);
+
+    nextButton.click();
+    fixture.detectChanges();
+
+    const request = httpTesting.expectOne(
+      (req) =>
+        req.url === API &&
+        req.params.get('limit') === String(PAGE_SIZE) &&
+        req.params.get('skip') === '10',
+    );
+
+    request.flush({
+      products: createProducts(11, PAGE_SIZE),
+      total: 25,
+      skip: 10,
+      limit: PAGE_SIZE,
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Página 2 de 3');
+    expect(fixture.nativeElement.textContent).toContain('Test Product 11');
+  });
+
+  it('should navigate back to the previous page', async () => {
+    const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
+
+    const nextButton: HTMLButtonElement =
+      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[1];
+
+    nextButton.click();
+    fixture.detectChanges();
+
+    httpTesting
+      .expectOne((req) => req.url === API && req.params.get('skip') === '10')
+      .flush({
+        products: createProducts(11, PAGE_SIZE),
+        total: 25,
+        skip: 10,
+        limit: PAGE_SIZE,
+      });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const previousButton: HTMLButtonElement =
+      fixture.nativeElement.querySelectorAll('.product-list__page-btn')[0];
+
+    expect(previousButton.disabled).toBe(false);
+
+    previousButton.click();
+    fixture.detectChanges();
+
+    const request = httpTesting.expectOne(
+      (req) => req.url === API && req.params.get('skip') === '0',
+    );
+
+    request.flush({
+      products: createProducts(1, PAGE_SIZE),
+      total: 25,
+      skip: 0,
+      limit: PAGE_SIZE,
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Página 1 de 3');
   });
 });
