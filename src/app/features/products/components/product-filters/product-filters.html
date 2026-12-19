@@ -1,1 +1,57 @@
-product-filters.html
+<!-- Search, category and sorting controls. -->
+<div class="product-list__filters">
+  <!-- Product search input. -->
+  <label class="product-list__search">
+    <span class="product-list__search-label">Búsqueda</span>
+    <input
+      type="search"
+      class="product-list__search-input"
+      placeholder="Ej. phone"
+      [value]="searchTerm"
+      [disabled]="disabled"
+      (input)="onSearchInput($event)"
+    />
+  </label>
+
+  <!-- Category selector, disabled while a search is active. -->
+  <label class="product-list__category">
+    <span class="product-list__search-label">Categoría</span>
+    <select
+      class="product-list__category-select"
+      [value]="selectedCategory"
+      [disabled]="!!searchTerm.trim() || disabled"
+      (change)="onCategoryChange($event)"
+    >
+      <option value="">Todas</option>
+
+      @for (category of categories; track category) {
+      <option [value]="category">{{ category }}</option>
+      }
+    </select>
+
+    @if (searchTerm.trim()) {
+    <span class="product-list__category-hint"> Desactivada mientras hay búsqueda activa </span>
+    }
+  </label>
+
+  <!-- Product sorting selector. -->
+  <label class="product-list__sort">
+    <span class="product-list__search-label">Ordenar por</span>
+    <select
+      class="product-list__category-select"
+      [value]="sortOption"
+      [disabled]="disabled"
+      (change)="onSortChange($event)"
+    >
+      <option value="default">Predeterminado</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+      <option value="title-asc">Nombre: A-Z</option>
+      <option value="title-desc">Nombre: Z-A</option>
+      <option value="rating-asc">Valoración: menor a mayor</option>
+      <option value="rating-desc">Valoración: mayor a menor</option>
+      <option value="stock-asc">Stock: menor a mayor</option>
+      <option value="stock-desc">Stock: mayor a menor</option>
+    </select>
+  </label>
+</div>
