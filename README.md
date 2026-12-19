@@ -262,3 +262,17 @@ The workflow is defined in `.github/workflows/ci.yml`.
 Product data is provided by [DummyJSON](https://dummyjson.com/docs/products/).
 
 The frontend consumes the external API directly. This project does not implement its own backend API.
+
+## Live demo
+
+The application is deployed and available at:
+
+**[Product List – Live Demo](https://product-list-angular.javiermartinez.workers.dev/)**
+
+## Author
+
+**Javier Martínez**
+
+- **Portfolio:** [cv.javiermartinez.workers.dev](https://cv.javiermartinez.workers.dev/)
+- **GitHub:** [github.com/xavi14martinez](https://github.com/xavi14martinez)
+- **LinkedIn:** [linkedin.com/in/javiermartinezabril14](https://www.linkedin.com/in/javiermartinezabril14/)
