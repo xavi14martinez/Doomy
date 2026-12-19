@@ -13,8 +13,9 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
-import { ProductsResponse } from '../../models/product';
 import { ProductCard } from '../../components/product-card/product-card';
+import { ProductFilters } from '../../components/product-filters/product-filters';
+import { ProductsResponse } from '../../models/product';
 
 /** Base URL of the DummyJSON products API. */
 const API = 'https://dummyjson.com/products';
@@ -38,7 +39,7 @@ const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {
  */
 @Component({
   selector: 'app-product-list',
-  imports: [Loader, ProductCard],
+  imports: [Loader, ProductCard, ProductFilters],
   templateUrl: './product-list.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-list.css',
@@ -154,22 +155,18 @@ export class ProductList implements OnInit {
 
   /**
    * Updates the search term and emits it for debounced processing.
-   * @param event Native input event from the search field.
+   * @param value Search value emitted by the ProductFilters component.
    */
-  protected onSearchInput(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-
+  protected onSearchInput(value: string): void {
     this.searchTerm.set(value);
     this.searchInput$.next(value);
   }
 
   /**
    * Updates the selected category and resets pagination.
-   * @param event Native change event from the category selector.
+   * @param category Category emitted by the ProductFilters component.
    */
-  protected onCategoryChange(event: Event): void {
-    const category = (event.target as HTMLSelectElement).value;
-
+  protected onCategoryChange(category: string): void {
     this.selectedCategory.set(category);
     this.skip.set(0);
   }

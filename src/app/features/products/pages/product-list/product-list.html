@@ -14,43 +14,20 @@
     </p>
     }
 
-    <!-- Search and category filters. -->
-    <div class="product-list__filters">
-      <label class="product-list__search">
-        <span class="product-list__search-label">Búsqueda</span>
-        <input
-          type="search"
-          class="product-list__search-input"
-          placeholder="Ej. phone"
-          [disabled]="loading() && products().length === 0"
-          (input)="onSearchInput($event)"
-        />
-      </label>
-
-      <label class="product-list__category">
-        <span class="product-list__search-label">Categoría</span>
-        <select
-          class="product-list__category-select"
-          [disabled]="!!searchTerm().trim() || (loading() && products().length === 0)"
-          (change)="onCategoryChange($event)"
-        >
-          <option value="">Todas</option>
-
-          @for (category of categories(); track category) {
-          <option [value]="category">{{ category }}</option>
-          }
-        </select>
-
-        @if (searchTerm().trim()) {
-        <span class="product-list__category-hint"> Desactivada mientras hay búsqueda activa </span>
-        }
-      </label>
-    </div>
+    <!-- Dedicated component for search and category filtering. -->
+    <app-product-filters
+      [categories]="categories()"
+      [searchTerm]="searchTerm()"
+      [selectedCategory]="selectedCategory()"
+      [disabled]="loading() && products().length === 0"
+      (searchChange)="onSearchInput($event)"
+      (categoryChange)="onCategoryChange($event)"
+    />
   </header>
 
   <!-- Loading, error and empty states. -->
   @if (loading()) {
-  <app-loader></app-loader>
+  <app-loader />
   } @else if (error()) {
   <p class="product-list__status product-list__status--error" role="alert">{{ error() }}</p>
   } @else if (products().length === 0) {
@@ -83,7 +60,7 @@
 
     <span class="product-list__page-info" aria-live="polite">
       Página {{ currentPage() }} de {{ totalPages() }}
-      <span class="product-list__page-meta"> ({{ products().length }} de {{ total() }}) </span>
+      <span class="product-list__page-meta">({{ products().length }} de {{ total() }})</span>
     </span>
 
     <button

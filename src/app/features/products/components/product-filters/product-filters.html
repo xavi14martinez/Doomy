@@ -1,0 +1,34 @@
+<!-- Search and category filters. -->
+<div class="product-list__filters">
+  <label class="product-list__search">
+    <span class="product-list__search-label">Búsqueda</span>
+    <input
+      type="search"
+      class="product-list__search-input"
+      placeholder="Ej. phone"
+      [value]="searchTerm"
+      [disabled]="disabled"
+      (input)="onSearchInput($event)"
+    />
+  </label>
+
+  <label class="product-list__category">
+    <span class="product-list__search-label">Categoría</span>
+    <select
+      class="product-list__category-select"
+      [value]="selectedCategory"
+      [disabled]="!!searchTerm.trim() || disabled"
+      (change)="onCategoryChange($event)"
+    >
+      <option value="">Todas</option>
+
+      @for (category of categories; track category) {
+      <option [value]="category">{{ category }}</option>
+      }
+    </select>
+
+    @if (searchTerm.trim()) {
+    <span class="product-list__category-hint"> Desactivada mientras hay búsqueda activa </span>
+    }
+  </label>
+</div>
