@@ -34,3 +34,13 @@ pnpm-debug.log*
 # Operating systems
 .DS_Store
 Thumbs.db
+
+# Wrangler
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Cloudflare local state
+.dev.vars.*

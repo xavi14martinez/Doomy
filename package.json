@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "preview": "ng build && wrangler dev",
+    "deploy": "ng build && wrangler deploy"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -37,6 +39,7 @@
     "prettier": "^3.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "wrangler": "^4.176.0"
   }
 }
