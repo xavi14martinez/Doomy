@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "ng build && wrangler dev",
-    "deploy": "ng build && wrangler deploy"
+    "deploy": "ng build && wrangler deploy",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -32,6 +33,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "jiti": "^2.7.0",
