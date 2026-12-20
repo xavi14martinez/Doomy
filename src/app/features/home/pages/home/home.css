@@ -264,105 +264,6 @@
   color: #e8a65d;
 }
 
-.home__categories {
-  margin-top: 3.5rem;
-}
-
-.home__section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.4rem;
-}
-
-.home__section-heading h2 {
-  margin: 0.55rem 0 0;
-  color: #29233a;
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  font-weight: 850;
-  letter-spacing: -0.055em;
-}
-
-.home__section-heading > a {
-  flex: 0 0 auto;
-  color: #805bd5;
-  font-size: 0.78rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.home__category-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.home__category {
-  display: grid;
-  min-height: 9.5rem;
-  align-content: start;
-  justify-items: start;
-  gap: 0.45rem;
-  padding: 1.25rem;
-  border: 1px solid transparent;
-  border-radius: 1.15rem;
-  color: #302a40;
-  text-decoration: none;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.home__category:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgb(40 30 60 / 8%);
-}
-
-.home__category-icon {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  margin-bottom: 0.25rem;
-  border-radius: 0.8rem;
-  background: rgb(255 255 255 / 65%);
-  font-size: 1.3rem;
-}
-
-.home__category strong {
-  font-size: 0.9rem;
-}
-
-.home__category > span:last-child {
-  color: #827b8e;
-  font-size: 0.72rem;
-}
-
-.home__category--beauty {
-  background: #fff0f3;
-}
-
-.home__category--home {
-  background: #f1edff;
-}
-
-.home__category--fashion {
-  background: #fff4e5;
-}
-
-.home__category--tech {
-  background: #eaf3ff;
-}
-
-.home__category--sport {
-  background: #e9f7ef;
-}
-
-.home__category--food {
-  background: #fff5df;
-}
-
 .home__bottom {
   display: flex;
   align-items: center;
@@ -430,10 +331,6 @@
   .home__hero-art {
     min-height: 23rem;
   }
-
-  .home__category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 600px) {
@@ -500,32 +397,6 @@
     height: 5.5rem;
   }
 
-  .home__categories {
-    margin-top: 2.5rem;
-  }
-
-  .home__section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .home__category-grid {
-    gap: 0.65rem;
-  }
-
-  .home__category {
-    min-height: 8.5rem;
-    padding: 0.9rem;
-  }
-
-  .home__category strong {
-    font-size: 0.8rem;
-  }
-
-  .home__category > span:last-child {
-    font-size: 0.65rem;
-  }
-
   .home__bottom {
     align-items: flex-start;
     flex-direction: column;
@@ -535,7 +406,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home__primary-button,
-  .home__category,
   .home__bottom-link {
     transition: none;
   }
