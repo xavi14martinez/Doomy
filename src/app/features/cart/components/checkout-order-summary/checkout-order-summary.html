@@ -1,0 +1,29 @@
+<aside class="checkout-order-summary" aria-labelledby="checkout-order-summary-title">
+  <h2 id="checkout-order-summary-title">Resumen de tu compra</h2>
+
+  <ul class="checkout-order-summary__items">
+    @for (item of items(); track item.product.id) {
+    <li>
+      <span>{{ item.quantity }} × {{ item.product.title }}</span>
+      <strong>{{ item.product.price * item.quantity | currency: 'USD' }}</strong>
+    </li>
+    }
+  </ul>
+
+  <div class="checkout-order-summary__line">
+    <span>Subtotal</span>
+    <strong>{{ subtotal() | currency: 'USD' }}</strong>
+  </div>
+
+  <div class="checkout-order-summary__line">
+    <span>Envío</span>
+    <strong>Gratis</strong>
+  </div>
+
+  <div class="checkout-order-summary__total">
+    <span>Total</span>
+    <strong>{{ subtotal() | currency: 'USD' }}</strong>
+  </div>
+
+  <a class="checkout-order-summary__back-link" routerLink="/cart"> Volver al carrito </a>
+</aside>

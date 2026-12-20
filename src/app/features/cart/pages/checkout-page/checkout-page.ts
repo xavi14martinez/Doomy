@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { CartEmptyState } from '../../components/cart-empty-state/cart-empty-state';
 import { CheckoutAddressForm } from '../../components/checkout-address-form/checkout-address-form';
+import { CheckoutOrderSummary } from '../../components/checkout-order-summary/checkout-order-summary';
 import { CartService } from '../../services/cart.service';
 import type { Order, ShippingAddress } from '../../../orders/models/order';
 import { OrderService } from '../../../orders/services/order.service';
@@ -20,11 +21,11 @@ const EMPTY_ADDRESS: ShippingAddress = {
 
 /**
  * Coordinates checkout and displays the resulting order confirmation.
- * Address validation and collection are delegated to CheckoutAddressForm.
+ * Address collection and order summary presentation are delegated to child components.
  */
 @Component({
   selector: 'app-checkout-page',
-  imports: [CurrencyPipe, RouterLink, CartEmptyState, CheckoutAddressForm],
+  imports: [CurrencyPipe, RouterLink, CartEmptyState, CheckoutAddressForm, CheckoutOrderSummary],
   templateUrl: './checkout-page.html',
   styleUrl: './checkout-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

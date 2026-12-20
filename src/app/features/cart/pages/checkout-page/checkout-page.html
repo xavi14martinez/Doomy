@@ -35,35 +35,7 @@
   <div class="checkout__layout">
     <app-checkout-address-form [address]="address" (addressSubmit)="placeOrder($event)" />
 
-    <aside class="checkout__summary" aria-labelledby="checkout-summary-title">
-      <h2 id="checkout-summary-title">Resumen de tu compra</h2>
-
-      <ul class="checkout__items">
-        @for (item of items(); track item.product.id) {
-        <li>
-          <span>{{ item.quantity }} × {{ item.product.title }}</span>
-          <strong>{{ item.product.price * item.quantity | currency: 'USD' }}</strong>
-        </li>
-        }
-      </ul>
-
-      <div class="checkout__summary-line">
-        <span>Subtotal</span>
-        <strong>{{ subtotal() | currency: 'USD' }}</strong>
-      </div>
-
-      <div class="checkout__summary-line">
-        <span>Envío</span>
-        <strong>Gratis</strong>
-      </div>
-
-      <div class="checkout__summary-total">
-        <span>Total</span>
-        <strong>{{ subtotal() | currency: 'USD' }}</strong>
-      </div>
-
-      <a class="checkout__back-link" routerLink="/cart">Volver al carrito</a>
-    </aside>
+    <app-checkout-order-summary [items]="items()" [subtotal]="subtotal()" />
   </div>
   }
 </section>

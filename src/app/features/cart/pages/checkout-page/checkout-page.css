@@ -43,88 +43,6 @@
   gap: 1.5rem;
 }
 
-.checkout__summary {
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.checkout__summary h2 {
-  margin: 0 0 1.25rem;
-  color: var(--color-text);
-  font-size: 1.1rem;
-  font-weight: 750;
-}
-
-.checkout__summary {
-  position: sticky;
-  top: 1.5rem;
-}
-
-.checkout__items {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 0 0 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-  list-style: none;
-}
-
-.checkout__items li,
-.checkout__summary-line,
-.checkout__summary-total {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.85rem;
-}
-
-.checkout__items li {
-  color: var(--color-text-secondary);
-}
-
-.checkout__items strong,
-.checkout__summary-line strong,
-.checkout__summary-total strong {
-  flex-shrink: 0;
-  color: var(--color-text);
-  font-weight: 700;
-}
-
-.checkout__summary-line {
-  margin-top: 1rem;
-  color: var(--color-text-secondary);
-}
-
-.checkout__summary-total {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 1rem;
-  font-weight: 750;
-}
-
-.checkout__summary-total strong {
-  font-size: 1.15rem;
-}
-
-.checkout__back-link {
-  display: block;
-  margin-top: 1.25rem;
-  color: var(--color-primary);
-  font-size: 0.85rem;
-  font-weight: 650;
-  text-align: center;
-  text-decoration: none;
-}
-
-.checkout__back-link:hover {
-  text-decoration: underline;
-}
-
 .checkout__success {
   width: min(100%, 34rem);
   margin: 2rem auto;
@@ -195,8 +113,7 @@
   filter: brightness(0.94);
 }
 
-.checkout__primary-link:focus-visible,
-.checkout__back-link:focus-visible {
+.checkout__primary-link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -205,20 +122,12 @@
   .checkout__layout {
     grid-template-columns: 1fr;
   }
-
-  .checkout__summary {
-    position: static;
-  }
 }
 
 @media (max-width: 600px) {
   .checkout {
     width: min(100% - 1.25rem, 76rem);
     padding: 1.75rem 0 2.5rem;
-  }
-
-  .checkout__summary {
-    padding: 1.1rem;
   }
 
   .checkout__success {
