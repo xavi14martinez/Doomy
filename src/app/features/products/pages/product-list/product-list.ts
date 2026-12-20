@@ -41,7 +41,7 @@ type ProductViewMode = 'list' | 'grid';
   imports: [Loader, Pagination, ProductCard, ProductFilters],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductList implements OnInit {
   /** Product API service used to load categories and products. */

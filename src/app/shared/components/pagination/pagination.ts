@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 /**
  * Displays reusable pagination controls.
@@ -13,29 +13,29 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 })
 export class Pagination {
   /** Current page number, starting at one. */
-  @Input() currentPage = 1;
+  currentPage = input(1);
 
   /** Total number of pages available. */
-  @Input() totalPages = 1;
+  totalPages = input(1);
 
   /** Number of items displayed on the current page. */
-  @Input() itemCount = 0;
+  itemCount = input(0);
 
   /** Total number of items matching the current query. */
-  @Input() totalItems = 0;
+  totalItems = input(0);
 
   /** Indicates whether navigation to the previous page is possible. */
-  @Input() canGoPrevious = false;
+  canGoPrevious = input(false);
 
   /** Indicates whether navigation to the next page is possible. */
-  @Input() canGoNext = false;
+  canGoNext = input(false);
 
   /** Disables navigation while the parent is loading new data. */
-  @Input() disabled = false;
+  disabled = input(false);
 
   /** Emits when the user requests the previous page. */
-  @Output() previousPage = new EventEmitter<void>();
+  previousPage = output<void>();
 
   /** Emits when the user requests the next page. */
-  @Output() nextPage = new EventEmitter<void>();
+  nextPage = output<void>();
 }

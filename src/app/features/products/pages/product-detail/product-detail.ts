@@ -15,7 +15,7 @@ import { ProductService } from '../../services/product.service';
   selector: 'app-product-detail',
   imports: [RouterLink, CurrencyPipe, DecimalPipe, Loader],
   templateUrl: './product-detail.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-detail.css',
 })
 export class ProductDetail {

@@ -3,21 +3,21 @@
   <button
     type="button"
     class="pagination__button"
-    [disabled]="!canGoPrevious || disabled"
+    [disabled]="!canGoPrevious() || disabled()"
     (click)="previousPage.emit()"
   >
     Anterior
   </button>
 
   <span class="pagination__info" aria-live="polite">
-    Página {{ currentPage }} de {{ totalPages }}
-    <span class="pagination__meta">({{ itemCount }} de {{ totalItems }})</span>
+    Página {{ currentPage() }} de {{ totalPages() }}
+    <span class="pagination__meta">({{ itemCount() }} de {{ totalItems() }})</span>
   </span>
 
   <button
     type="button"
     class="pagination__button"
-    [disabled]="!canGoNext || disabled"
+    [disabled]="!canGoNext() || disabled()"
     (click)="nextPage.emit()"
   >
     Siguiente

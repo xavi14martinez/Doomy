@@ -7,13 +7,6 @@ export const routes: Routes = [
       import('./features/products/pages/product-list/product-list').then(
         (module) => module.ProductList,
       ),
-    children: [
-      {
-        path: 'loader',
-        loadComponent: () =>
-          import('./shared/components/loader/loader').then((module) => module.Loader),
-      },
-    ],
   },
   {
     path: 'products/:id',

@@ -7,8 +7,8 @@
       type="search"
       class="product-list__search-input"
       placeholder="Ej. phone"
-      [value]="searchTerm"
-      [disabled]="disabled"
+      [value]="searchTerm()"
+      [disabled]="disabled()"
       (input)="onSearchInput($event)"
     />
   </label>
@@ -18,18 +18,18 @@
     <span class="product-list__search-label">Categoría</span>
     <select
       class="product-list__category-select"
-      [value]="selectedCategory"
-      [disabled]="!!searchTerm.trim() || disabled"
+      [value]="selectedCategory()"
+      [disabled]="!!searchTerm().trim() || disabled()"
       (change)="onCategoryChange($event)"
     >
       <option value="">Todas</option>
 
-      @for (category of categories; track category) {
+      @for (category of categories(); track category) {
       <option [value]="category">{{ category }}</option>
       }
     </select>
 
-    @if (searchTerm.trim()) {
+    @if (searchTerm().trim()) {
     <span class="product-list__category-hint"> Desactivada mientras hay búsqueda activa </span>
     }
   </label>
@@ -39,8 +39,8 @@
     <span class="product-list__search-label">Ordenar por</span>
     <select
       class="product-list__category-select"
-      [value]="sortOption"
-      [disabled]="disabled"
+      [value]="sortOption()"
+      [disabled]="disabled()"
       (change)="onSortChange($event)"
     >
       <option value="default">Predeterminado</option>

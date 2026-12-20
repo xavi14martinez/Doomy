@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { ProductSortOption } from '../../services/product.service';
 
@@ -14,28 +14,28 @@ import { ProductSortOption } from '../../services/product.service';
 })
 export class ProductFilters {
   /** Categories available in the product catalogue. */
-  @Input() categories: string[] = [];
+  categories = input<string[]>([]);
 
   /** Current value displayed in the search input. */
-  @Input() searchTerm = '';
+  searchTerm = input('');
 
   /** Currently selected category. */
-  @Input() selectedCategory = '';
+  selectedCategory = input('');
 
   /** Currently selected sorting option. */
-  @Input() sortOption: ProductSortOption = 'default';
+  sortOption = input<ProductSortOption>('default');
 
   /** Disables the controls while the initial catalogue data is loading. */
-  @Input() disabled = false;
+  disabled = input(false);
 
   /** Emits the raw search value whenever the user types. */
-  @Output() searchChange = new EventEmitter<string>();
+  searchChange = output<string>();
 
   /** Emits the newly selected category. */
-  @Output() categoryChange = new EventEmitter<string>();
+  categoryChange = output<string>();
 
   /** Emits the newly selected sorting option. */
-  @Output() sortChange = new EventEmitter<ProductSortOption>();
+  sortChange = output<ProductSortOption>();
 
   /** Emits the current search value to the parent component. */
   protected onSearchInput(event: Event): void {
