@@ -1,11 +1,9 @@
-/* Main product detail layout. */
 .product-detail {
   width: min(100% - 2rem, 64rem);
   margin: 0 auto;
   padding: 2.5rem 0 3rem;
 }
 
-/* Back navigation. */
 .product-detail__back {
   display: inline-flex;
   align-items: center;
@@ -15,7 +13,6 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 0.15s ease;
 }
 
 .product-detail__back:hover {
@@ -23,13 +20,11 @@
   text-decoration: underline;
 }
 
-.product-detail__back:focus-visible,
-.product-detail__thumb-button:focus-visible {
+.product-detail__back:focus-visible {
   outline: 3px solid rgb(59 130 246 / 0.4);
   outline-offset: 3px;
 }
 
-/* Loading and error states. */
 .product-detail__status {
   margin: 0;
   padding: 2.5rem 1.5rem;
@@ -47,7 +42,6 @@
   color: #b42318;
 }
 
-/* Main product card. */
 .product-detail__card {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -59,251 +53,6 @@
   box-shadow: 0 4px 18px rgb(15 23 42 / 0.035);
 }
 
-/* Product image gallery. */
-.product-detail__gallery {
-  min-width: 0;
-}
-
-.product-detail__image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  max-height: 27rem;
-  border-radius: 1rem;
-  background: #f7f8fb;
-  object-fit: contain;
-}
-
-/* Gallery thumbnails. */
-.product-detail__thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.product-detail__thumb-button {
-  display: block;
-  padding: 0.2rem;
-  overflow: hidden;
-  border: 2px solid transparent;
-  border-radius: 0.7rem;
-  background: #f7f8fb;
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.product-detail__thumb-button:hover {
-  transform: translateY(-2px);
-}
-
-.product-detail__thumb-button--active {
-  border-color: #477ce0;
-}
-
-.product-detail__thumb-button img {
-  display: block;
-  width: 4.25rem;
-  height: 4.25rem;
-  border-radius: 0.45rem;
-  object-fit: contain;
-}
-
-/* Main product information. */
-.product-detail__content {
-  min-width: 0;
-}
-
-.product-detail__category {
-  display: inline-block;
-  margin: 0 0 0.75rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: #eff4ff;
-  color: #4569ad;
-  font-size: 0.75rem;
-  font-weight: 650;
-  text-transform: capitalize;
-}
-
-.product-detail__title {
-  margin: 0;
-  color: #172033;
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
-  font-weight: 750;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
-}
-
-.product-detail__brand {
-  margin: 0.65rem 0 1.25rem;
-  color: #596579;
-  font-size: 0.8125rem;
-}
-
-/* Price and discount information. */
-.product-detail__pricing {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.product-detail__price {
-  color: #172033;
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-
-.product-detail__discount {
-  padding: 0.3rem 0.55rem;
-  border-radius: 0.5rem;
-  background: #eaf8f1;
-  color: #11734f;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-/* Rating and stock information. */
-.product-detail__rating,
-.product-detail__stock {
-  margin: 0 0 0.6rem;
-  color: #596579;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.product-detail__rating span {
-  color: #172033;
-  font-weight: 650;
-}
-
-.product-detail__stock {
-  color: #11734f;
-  font-weight: 650;
-}
-
-.product-detail__stock--out {
-  color: #c24141;
-}
-
-/* Product purchase action and cart feedback. */
-.product-detail__purchase {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-}
-
-.product-detail__add-button {
-  padding: 0.85rem 1.25rem;
-  border: 0;
-  border-radius: 0.75rem;
-  background: var(--color-primary);
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.product-detail__add-button:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-}
-
-.product-detail__add-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.product-detail__add-button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-.product-detail__cart-feedback {
-  margin: 0;
-  color: var(--color-success);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.product-detail__cart-feedback a {
-  margin-left: 0.35rem;
-  color: var(--color-primary);
-  font-weight: 650;
-}
-
-/* Product description. */
-.product-detail__description {
-  margin: 1.5rem 0;
-  color: #475569;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-/* Product tags. */
-.product-detail__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.product-detail__tags li {
-  padding: 0.3rem 0.7rem;
-  border: 1px solid #e4eaf5;
-  border-radius: 999px;
-  background: #f7f9fd;
-  color: #52698f;
-  font-size: 0.75rem;
-  font-weight: 550;
-}
-
-/* Shipping, warranty and returns information. */
-.product-detail__meta {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 1rem;
-  border: 1px solid #e8ebf2;
-  border-radius: 0.875rem;
-  background: #fafbfc;
-}
-
-.product-detail__meta div {
-  padding: 0.75rem 0;
-}
-
-.product-detail__meta div + div {
-  border-top: 1px solid #e8ebf2;
-}
-
-.product-detail__meta dt {
-  margin: 0 0 0.3rem;
-  color: #596579;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
-.product-detail__meta dd {
-  margin: 0;
-  color: #334155;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-/* Tablet and mobile layout. */
 @media (max-width: 767px) {
   .product-detail {
     width: min(100% - 1.25rem, 64rem);
@@ -314,22 +63,5 @@
     grid-template-columns: 1fr;
     gap: 1.75rem;
     padding: 1rem;
-  }
-
-  .product-detail__image {
-    max-height: 22rem;
-  }
-
-  .product-detail__title {
-    font-size: 1.65rem;
-  }
-}
-
-/* Respect reduced-motion preferences. */
-@media (prefers-reduced-motion: reduce) {
-  .product-detail__back,
-  .product-detail__thumb-button,
-  .product-detail__add-button {
-    transition: none;
   }
 }
