@@ -7,8 +7,8 @@ import { ProductDetail, ProductsResponse } from '../models/product';
 /** Base URL of the DummyJSON products API. */
 const API = 'https://dummyjson.com/products';
 
-/** Number of products returned by each catalogue request. */
-export const PRODUCTS_PAGE_SIZE = 10;
+/** Maximum number of products returned by each catalogue request. */
+export const PRODUCTS_PAGE_SIZE = 12;
 
 /** Default response used before the products API returns data. */
 const EMPTY_PRODUCTS_RESPONSE: ProductsResponse = {

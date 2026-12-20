@@ -9,7 +9,7 @@ describe('ProductList', () => {
   let httpTesting: HttpTestingController;
 
   const API = 'https://dummyjson.com/products';
-  const PAGE_SIZE = 10;
+  const PAGE_SIZE = 12;
   const SEARCH_DEBOUNCE_MS = 500;
 
   /**
@@ -107,7 +107,7 @@ describe('ProductList', () => {
   it('should disable the previous page button on the first page', async () => {
     const fixture = await createComponent();
 
-    // Pagination buttons now belong to the extracted Pagination component.
+    // Pagination buttons belong to the extracted Pagination component.
     const previousButton: HTMLButtonElement =
       fixture.nativeElement.querySelector('.pagination__button');
 
@@ -210,10 +210,34 @@ describe('ProductList', () => {
     expect(fixture.nativeElement.textContent).toContain('Test Product 202');
   });
 
+  it('should request twelve products per page', async () => {
+    const fixture = TestBed.createComponent(ProductList);
+
+    fixture.detectChanges();
+
+    httpTesting.expectOne(`${API}/category-list`).flush(['beauty', 'fragrances']);
+
+    const request = httpTesting.expectOne(
+      (req) =>
+        req.url === API && req.params.get('limit') === '12' && req.params.get('skip') === '0',
+    );
+
+    request.flush({
+      products: createProducts(1, PAGE_SIZE),
+      total: 25,
+      skip: 0,
+      limit: PAGE_SIZE,
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Test Product 1');
+  });
+
   it('should navigate to the next page', async () => {
     const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
 
-    // Select the next button from the extracted Pagination component.
     const nextButton: HTMLButtonElement =
       fixture.nativeElement.querySelectorAll('.pagination__button')[1];
 
@@ -226,13 +250,13 @@ describe('ProductList', () => {
       (req) =>
         req.url === API &&
         req.params.get('limit') === String(PAGE_SIZE) &&
-        req.params.get('skip') === '10',
+        req.params.get('skip') === '12',
     );
 
     request.flush({
-      products: createProducts(11, PAGE_SIZE),
+      products: createProducts(13, PAGE_SIZE),
       total: 25,
-      skip: 10,
+      skip: 12,
       limit: PAGE_SIZE,
     });
 
@@ -240,7 +264,7 @@ describe('ProductList', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Página 2 de 3');
-    expect(fixture.nativeElement.textContent).toContain('Test Product 11');
+    expect(fixture.nativeElement.textContent).toContain('Test Product 13');
   });
 
   it('should navigate back to the previous page', async () => {
@@ -254,11 +278,11 @@ describe('ProductList', () => {
     fixture.detectChanges();
 
     httpTesting
-      .expectOne((req) => req.url === API && req.params.get('skip') === '10')
+      .expectOne((req) => req.url === API && req.params.get('skip') === '12')
       .flush({
-        products: createProducts(11, PAGE_SIZE),
+        products: createProducts(13, PAGE_SIZE),
         total: 25,
-        skip: 10,
+        skip: 12,
         limit: PAGE_SIZE,
       });
 

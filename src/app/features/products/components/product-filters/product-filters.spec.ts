@@ -34,6 +34,43 @@ describe('ProductFilters', () => {
     expect(options).toContain('furniture');
   });
 
+  it('should select the active category when the input is updated', () => {
+    fixture.componentRef.setInput('selectedCategory', 'beauty');
+    fixture.detectChanges();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    expect(select.value).toBe('beauty');
+  });
+
+  it('should preserve the selected category when options load asynchronously', () => {
+    fixture.componentRef.setInput('categories', []);
+    fixture.componentRef.setInput('selectedCategory', 'beauty');
+    fixture.detectChanges();
+
+    fixture.componentRef.setInput('categories', ['beauty', 'fragrances']);
+    fixture.detectChanges();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    expect(select.value).toBe('beauty');
+  });
+
+  it('should select all categories when no category is active', () => {
+    fixture.componentRef.setInput('selectedCategory', '');
+    fixture.detectChanges();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    expect(select.value).toBe('');
+  });
+
   it('should emit the search value when the user types', () => {
     const searchChangeSpy = vi.spyOn(component.searchChange, 'emit');
     const input: HTMLInputElement = fixture.nativeElement.querySelector(
