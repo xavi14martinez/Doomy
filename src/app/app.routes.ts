@@ -15,4 +15,8 @@ export const routes: Routes = [
         (module) => module.ProductDetail,
       ),
   },
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];
