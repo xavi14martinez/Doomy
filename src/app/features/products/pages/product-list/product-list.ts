@@ -18,6 +18,10 @@ import { Pagination } from '../../../../shared/components/pagination/pagination'
 import { ProductCard } from '../../components/product-card/product-card';
 import { ProductFilters } from '../../components/product-filters/product-filters';
 import {
+  ProductViewMode,
+  ProductViewToggle,
+} from '../../components/product-view-toggle/product-view-toggle';
+import {
   ProductService,
   ProductSortOption,
   PRODUCTS_PAGE_SIZE,
@@ -29,16 +33,13 @@ const SEARCH_DEBOUNCE_MS = 500;
 /** Local storage key used to persist the catalogue view mode. */
 const VIEW_MODE_STORAGE_KEY = 'product-list-view-mode';
 
-/** Available product catalogue view modes. */
-type ProductViewMode = 'list' | 'grid';
-
 /**
  * Displays the product catalogue with search, category filtering,
  * sorting, pagination and configurable view modes.
  */
 @Component({
   selector: 'app-product-list',
-  imports: [Loader, Pagination, ProductCard, ProductFilters],
+  imports: [Loader, Pagination, ProductCard, ProductFilters, ProductViewToggle],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

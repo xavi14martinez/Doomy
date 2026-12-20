@@ -18,13 +18,6 @@ describe('StoreLayout', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should display the Doomy brand in the footer', () => {
-    const fixture = TestBed.createComponent(StoreLayout);
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent).toContain('doomy');
-  });
-
   it('should display the demo notice in Spanish', () => {
     const fixture = TestBed.createComponent(StoreLayout);
     fixture.detectChanges();
@@ -40,10 +33,18 @@ describe('StoreLayout', () => {
     expect(fixture.nativeElement.querySelector('router-outlet')).not.toBeNull();
   });
 
-  it('should render the footer', () => {
+  it('should render the shared store header', () => {
     const fixture = TestBed.createComponent(StoreLayout);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('footer')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-store-header')).not.toBeNull();
+  });
+
+  it('should render the shared store footer', () => {
+    const fixture = TestBed.createComponent(StoreLayout);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-store-footer')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('doomy');
   });
 });

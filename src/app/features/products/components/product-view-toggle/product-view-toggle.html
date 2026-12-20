@@ -1,0 +1,55 @@
+<div class="product-view-toggle" role="group" aria-label="Modo de visualización">
+  <button
+    type="button"
+    class="product-view-toggle__button"
+    [class.product-view-toggle__button--active]="viewMode() === 'list'"
+    [attr.aria-pressed]="viewMode() === 'list'"
+    aria-label="Vista de lista"
+    (click)="viewModeChange.emit('list')"
+  >
+    <!-- List view icon. -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="8" y1="6" x2="21" y2="6" />
+      <line x1="8" y1="12" x2="21" y2="12" />
+      <line x1="8" y1="18" x2="21" y2="18" />
+      <circle cx="3" cy="6" r="1" />
+      <circle cx="3" cy="12" r="1" />
+      <circle cx="3" cy="18" r="1" />
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="product-view-toggle__button"
+    [class.product-view-toggle__button--active]="viewMode() === 'grid'"
+    [attr.aria-pressed]="viewMode() === 'grid'"
+    aria-label="Vista de cuadrícula"
+    (click)="viewModeChange.emit('grid')"
+  >
+    <!-- Grid view icon. -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  </button>
+</div>

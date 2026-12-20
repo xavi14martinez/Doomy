@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { AccountButton } from '../../features/account/components/account-button/account-button';
 import { AccountSidebar } from '../../features/account/components/account-sidebar/account-sidebar';
@@ -12,7 +13,7 @@ import { CartService } from '../../features/cart/services/cart.service';
 @Component({
   selector: 'app-store-header',
   standalone: true,
-  imports: [AccountButton, AccountSidebar, CartButton],
+  imports: [RouterLink, AccountButton, AccountSidebar, CartButton],
   templateUrl: './store-header.html',
   styleUrl: './store-header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

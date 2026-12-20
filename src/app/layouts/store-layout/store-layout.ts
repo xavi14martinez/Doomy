@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { AlertMessage } from '../../shared/components/alert-message/alert-message';
+import { StoreFooter } from '../store-footer/store-footer';
 import { StoreHeader } from '../store-header/store-header';
 
 /**
@@ -10,7 +11,7 @@ import { StoreHeader } from '../store-header/store-header';
 @Component({
   selector: 'app-store-layout',
   standalone: true,
-  imports: [RouterOutlet, AlertMessage, StoreHeader],
+  imports: [RouterOutlet, AlertMessage, StoreHeader, StoreFooter],
   templateUrl: './store-layout.html',
   styleUrl: './store-layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
