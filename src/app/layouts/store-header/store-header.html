@@ -50,13 +50,12 @@
 
   <nav class="store-header__categories" aria-label="Categorías de productos">
     <div class="store-header__categories-inner">
-      @for (category of categories; track category.slug) {
+      @for (category of categories(); track category.slug) {
       <a
         class="store-header__category"
         [routerLink]="['/catalog']"
         [queryParams]="{ category: category.slug }"
       >
-        <span aria-hidden="true">{{ category.icon }}</span>
         {{ category.label }}
       </a>
       }

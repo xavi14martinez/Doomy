@@ -15,7 +15,13 @@ describe('ProductFilters', () => {
     component = fixture.componentInstance;
 
     // Provide representative catalogue data for the component tests.
-    fixture.componentRef.setInput('categories', ['beauty', 'fragrances', 'furniture']);
+    fixture.componentRef.setInput('categories', [
+      'beauty',
+      'fragrances',
+      'furniture',
+      'home-decoration',
+    ]);
+
     fixture.detectChanges();
   });
 
@@ -23,15 +29,30 @@ describe('ProductFilters', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the available categories', () => {
+  it('should display the available categories with Spanish labels', () => {
     const select: HTMLSelectElement = fixture.nativeElement.querySelector(
       '.product-list__category-select',
     );
-    const options = Array.from(select.options).map((option) => option.textContent?.trim() ?? '');
 
-    expect(options).toContain('beauty');
-    expect(options).toContain('fragrances');
-    expect(options).toContain('furniture');
+    const options = Array.from(select.options);
+
+    expect(options.map((option) => option.textContent?.trim())).toEqual([
+      'Todas las categorías',
+      'Belleza',
+      'Perfumes',
+      'Muebles',
+      'Decoración del hogar',
+    ]);
+  });
+
+  it('should preserve the original category slugs as option values', () => {
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    const values = Array.from(select.options).map((option) => option.value);
+
+    expect(values).toEqual(['', 'beauty', 'fragrances', 'furniture', 'home-decoration']);
   });
 
   it('should select the active category when the input is updated', () => {
@@ -83,16 +104,16 @@ describe('ProductFilters', () => {
     expect(searchChangeSpy).toHaveBeenCalledWith('phone');
   });
 
-  it('should emit the selected category', () => {
+  it('should emit the original category slug when a category is selected', () => {
     const categoryChangeSpy = vi.spyOn(component.categoryChange, 'emit');
     const select: HTMLSelectElement = fixture.nativeElement.querySelector(
       '.product-list__category-select',
     );
 
-    select.value = 'beauty';
+    select.value = 'home-decoration';
     select.dispatchEvent(new Event('change'));
 
-    expect(categoryChangeSpy).toHaveBeenCalledWith('beauty');
+    expect(categoryChangeSpy).toHaveBeenCalledWith('home-decoration');
   });
 
   it('should display the current search value', () => {
@@ -118,18 +139,35 @@ describe('ProductFilters', () => {
     expect(fixture.nativeElement.textContent).toContain('Desactivada mientras hay búsqueda activa');
   });
 
-  it('should disable both controls when the component is disabled', () => {
+  it('should disable the search and category controls when the component is disabled', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
 
     const input: HTMLInputElement = fixture.nativeElement.querySelector(
       '.product-list__search-input',
     );
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+
+    const selects: NodeListOf<HTMLSelectElement> = fixture.nativeElement.querySelectorAll(
       '.product-list__category-select',
     );
 
     expect(input.disabled).toBe(true);
-    expect(select.disabled).toBe(true);
+    expect(selects[0].disabled).toBe(true);
+    expect(selects[1].disabled).toBe(true);
+  });
+
+  it('should emit the selected sorting option', () => {
+    const sortChangeSpy = vi.spyOn(component.sortChange, 'emit');
+
+    const selects: NodeListOf<HTMLSelectElement> = fixture.nativeElement.querySelectorAll(
+      '.product-list__category-select',
+    );
+
+    const sortSelect = selects[1];
+
+    sortSelect.value = 'price-asc';
+    sortSelect.dispatchEvent(new Event('change'));
+
+    expect(sortChangeSpy).toHaveBeenCalledWith('price-asc');
   });
 });

@@ -1,15 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AccountSidebar } from '../../features/account/components/account-sidebar/account-sidebar';
 import { CartService } from '../../features/cart/services/cart.service';
-
-/** Categories displayed in the main marketplace navigation. */
-interface StoreCategory {
-  label: string;
-  slug: string;
-  icon: string;
-}
+import { getCategoryLabel } from '../../features/products/utils/category-labels';
+import { ProductService } from '../../features/products/services/product.service';
 
 /**
  * Provides the sticky marketplace navigation and cart counter.
@@ -25,6 +20,7 @@ interface StoreCategory {
 })
 export class StoreHeader {
   private readonly cartService = inject(CartService);
+  private readonly productService = inject(ProductService);
 
   /** Number of units currently in the cart. */
   protected readonly cartItemCount = this.cartService.itemCount;
@@ -32,17 +28,18 @@ export class StoreHeader {
   /** Controls the visibility of the simulated account sidebar. */
   protected readonly accountOpen = signal(false);
 
-  /** Main product categories available in the marketplace. */
-  protected readonly categories: StoreCategory[] = [
-    { label: 'Belleza', slug: 'beauty', icon: '✳' },
-    { label: 'Hogar', slug: 'home-decoration', icon: '⌂' },
-    { label: 'Moda', slug: 'mens-shirts', icon: '◇' },
-    { label: 'Tecnología', slug: 'smartphones', icon: '▣' },
-    { label: 'Accesorios', slug: 'womens-bags', icon: '◈' },
-    { label: 'Deporte', slug: 'sports-accessories', icon: '◎' },
-    { label: 'Alimentación', slug: 'groceries', icon: '✿' },
-    { label: 'Vehículos', slug: 'vehicle', icon: '↗' },
-  ];
+  /** Loads the same category source used by the product catalogue. */
+  private readonly categoriesResource = this.productService.categoriesResource();
+
+  /** Categories prepared for display while preserving their API slugs. */
+  protected readonly categories = computed(() =>
+    this.categoriesResource.hasValue()
+      ? this.categoriesResource.value().map((slug) => ({
+          slug,
+          label: getCategoryLabel(slug),
+        }))
+      : [],
+  );
 
   /** Opens the account sidebar. */
   protected openAccount(): void {

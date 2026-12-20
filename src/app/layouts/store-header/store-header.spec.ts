@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
@@ -5,11 +7,38 @@ import { CartService } from '../../features/cart/services/cart.service';
 import type { Product } from '../../features/products/models/product';
 import { StoreHeader } from './store-header';
 
+const CATEGORY_SLUGS = [
+  'beauty',
+  'fragrances',
+  'furniture',
+  'groceries',
+  'home-decoration',
+  'kitchen-accessories',
+  'laptops',
+  'mens-shirts',
+  'mens-shoes',
+  'mens-watches',
+  'mobile-accessories',
+  'motorcycle',
+  'skin-care',
+  'smartphones',
+  'sports-accessories',
+  'sunglasses',
+  'tablets',
+  'tops',
+  'vehicle',
+  'womens-bags',
+  'womens-dresses',
+  'womens-jewellery',
+  'womens-shoes',
+  'womens-watches',
+];
+
 describe('StoreHeader', () => {
   let fixture: ComponentFixture<StoreHeader>;
   let cartService: CartService;
+  let httpTestingController: HttpTestingController;
 
-  /** Creates a product fixture for cart-related tests. */
   function createProduct(): Product {
     return {
       id: 1,
@@ -27,15 +56,28 @@ describe('StoreHeader', () => {
 
     await TestBed.configureTestingModule({
       imports: [StoreHeader],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     cartService = TestBed.inject(CartService);
+    httpTestingController = TestBed.inject(HttpTestingController);
+
     fixture = TestBed.createComponent(StoreHeader);
+    fixture.detectChanges();
+
+    const categoriesRequest = httpTestingController.expectOne(
+      'https://dummyjson.com/products/category-list',
+    );
+
+    categoriesRequest.flush(CATEGORY_SLUGS);
+
+    // Wait for httpResource and its dependent computed view to stabilize.
+    await fixture.whenStable();
     fixture.detectChanges();
   });
 
   afterEach(() => {
+    httpTestingController.verify();
     localStorage.clear();
   });
 
@@ -51,21 +93,42 @@ describe('StoreHeader', () => {
     expect(fixture.nativeElement.querySelector('.store-header__navigation')).toBeNull();
   });
 
-  it('should display the marketplace category links', () => {
-    const categories = fixture.nativeElement.querySelectorAll('.store-header__category');
+  it('should display all categories returned by the API', () => {
+    const categories = fixture.nativeElement.querySelectorAll(
+      '.store-header__category:not(.store-header__category--all)',
+    );
 
-    expect(categories.length).toBe(9);
-    expect(fixture.nativeElement.textContent).toContain('Belleza');
-    expect(fixture.nativeElement.textContent).toContain('Hogar');
-    expect(fixture.nativeElement.textContent).toContain('Tecnología');
+    expect(categories.length).toBe(CATEGORY_SLUGS.length);
   });
 
-  it('should link category navigation to the catalogue with a category parameter', () => {
+  it('should display translated category labels', () => {
+    const navigationText = fixture.nativeElement.querySelector(
+      '.store-header__categories',
+    ).textContent;
+
+    expect(navigationText).toContain('Belleza');
+    expect(navigationText).toContain('Alimentación');
+    expect(navigationText).toContain('Decoración del hogar');
+    expect(navigationText).toContain('Teléfonos móviles');
+    expect(navigationText).toContain('Joyería de mujer');
+  });
+
+  it('should link categories to the catalogue using their original API slugs', () => {
     const categoryLink: HTMLAnchorElement =
       fixture.nativeElement.querySelector('.store-header__category');
 
     expect(categoryLink.getAttribute('href')).toContain('/catalog');
     expect(categoryLink.getAttribute('href')).toContain('category=beauty');
+  });
+
+  it('should display the link to the complete catalogue', () => {
+    const allCategoriesLink: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      '.store-header__category--all',
+    );
+
+    expect(allCategoriesLink).not.toBeNull();
+    expect(allCategoriesLink.getAttribute('href')).toBe('/catalog');
+    expect(allCategoriesLink.textContent).toContain('Ver todo');
   });
 
   it('should provide a cart link', () => {

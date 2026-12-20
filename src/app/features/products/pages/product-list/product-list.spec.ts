@@ -12,9 +12,8 @@ describe('ProductList', () => {
   const PAGE_SIZE = 12;
   const SEARCH_DEBOUNCE_MS = 500;
 
-  /**
-   * Creates mock products for API responses.
-   */
+  const CATEGORIES = ['beauty', 'fragrances'];
+
   function createProducts(startId: number, count: number) {
     return Array.from({ length: count }, (_, index) => {
       const id = startId + index;
@@ -41,7 +40,6 @@ describe('ProductList', () => {
   });
 
   afterEach(() => {
-    // Ensure that no unexpected HTTP requests remain outstanding.
     httpTesting.verify();
   });
 
@@ -53,7 +51,7 @@ describe('ProductList', () => {
 
     fixture.detectChanges();
 
-    httpTesting.expectOne(`${API}/category-list`).flush(['beauty', 'fragrances']);
+    httpTesting.expectOne(`${API}/category-list`).flush(CATEGORIES);
 
     httpTesting
       .expectOne(
@@ -88,14 +86,32 @@ describe('ProductList', () => {
     expect(fixture.nativeElement.textContent).toContain('19.99');
   });
 
-  it('should display the available categories', async () => {
+  it('should display the available categories with Spanish labels', async () => {
     const fixture = await createComponent();
 
-    const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
     const options = Array.from(select.options).map((option) => option.textContent?.trim() ?? '');
 
-    expect(options).toContain('beauty');
-    expect(options).toContain('fragrances');
+    expect(options).toContain('Belleza');
+    expect(options).toContain('Perfumes');
+    expect(options).not.toContain('beauty');
+    expect(options).not.toContain('fragrances');
+  });
+
+  it('should preserve the original category slugs in the selector values', async () => {
+    const fixture = await createComponent();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.product-list__category-select',
+    );
+
+    const values = Array.from(select.options).map((option) => option.value);
+
+    expect(values).toContain('beauty');
+    expect(values).toContain('fragrances');
   });
 
   it('should display the first pagination page', async () => {
@@ -107,7 +123,6 @@ describe('ProductList', () => {
   it('should disable the previous page button on the first page', async () => {
     const fixture = await createComponent();
 
-    // Pagination buttons belong to the extracted Pagination component.
     const previousButton: HTMLButtonElement =
       fixture.nativeElement.querySelector('.pagination__button');
 
@@ -133,7 +148,6 @@ describe('ProductList', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    // Verify the empty catalogue message displayed by the template.
     expect(fixture.nativeElement.textContent).toContain('No hay productos disponibles.');
   });
 
@@ -148,12 +162,10 @@ describe('ProductList', () => {
     searchInput.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    // Verify that the API is not called before the debounce period expires.
     await new Promise((resolve) => setTimeout(resolve, SEARCH_DEBOUNCE_MS - 50));
 
     httpTesting.expectNone((request) => request.url === `${API}/search`);
 
-    // Wait for the remaining debounce time.
     await new Promise((resolve) => setTimeout(resolve, 100));
 
     const request = httpTesting.expectOne(
@@ -186,7 +198,6 @@ describe('ProductList', () => {
 
     categorySelect.value = 'beauty';
     categorySelect.dispatchEvent(new Event('change'));
-
     fixture.detectChanges();
 
     const request = httpTesting.expectOne(
@@ -215,7 +226,7 @@ describe('ProductList', () => {
 
     fixture.detectChanges();
 
-    httpTesting.expectOne(`${API}/category-list`).flush(['beauty', 'fragrances']);
+    httpTesting.expectOne(`${API}/category-list`).flush(CATEGORIES);
 
     const request = httpTesting.expectOne(
       (req) =>
@@ -270,7 +281,6 @@ describe('ProductList', () => {
   it('should navigate back to the previous page', async () => {
     const fixture = await createComponent(25, createProducts(1, PAGE_SIZE));
 
-    // Navigate to the second page first.
     const nextButton: HTMLButtonElement =
       fixture.nativeElement.querySelectorAll('.pagination__button')[1];
 

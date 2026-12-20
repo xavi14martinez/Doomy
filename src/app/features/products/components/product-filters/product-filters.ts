@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
+import { getCategoryLabel } from '../../utils/category-labels';
 import { ProductSortOption } from '../../services/product.service';
 
 /**
@@ -31,11 +32,16 @@ export class ProductFilters {
   /** Emits the raw search value whenever the user types. */
   searchChange = output<string>();
 
-  /** Emits the newly selected category. */
+  /** Emits the newly selected category slug. */
   categoryChange = output<string>();
 
   /** Emits the newly selected sorting option. */
   sortChange = output<ProductSortOption>();
+
+  /** Returns the Spanish display label without changing the category slug. */
+  protected getCategoryLabel(slug: string): string {
+    return getCategoryLabel(slug);
+  }
 
   /** Emits the current search value to the parent component. */
   protected onSearchInput(event: Event): void {
@@ -44,14 +50,14 @@ export class ProductFilters {
     this.searchChange.emit(value);
   }
 
-  /** Emits the selected category to the parent component. */
+  /** Emits the selected category slug to the parent component. */
   protected onCategoryChange(event: Event): void {
     const category = (event.target as HTMLSelectElement).value;
 
     this.categoryChange.emit(category);
   }
 
-  /** Emits the selected sorting option to the parent component. */
+  /** Emits the selected sorting option. */
   protected onSortChange(event: Event): void {
     const sortOption = (event.target as HTMLSelectElement).value as ProductSortOption;
 

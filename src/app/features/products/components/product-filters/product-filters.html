@@ -21,11 +21,11 @@
       [disabled]="!!searchTerm().trim() || disabled()"
       (change)="onCategoryChange($event)"
     >
-      <option value="" [selected]="!selectedCategory()">Todas</option>
+      <option value="" [selected]="!selectedCategory()">Todas las categorías</option>
 
       @for (category of categories(); track category) {
       <option [value]="category" [selected]="category === selectedCategory()">
-        {{ category }}
+        {{ getCategoryLabel(category) }}
       </option>
       }
     </select>
