@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Displays a loading indicator.
@@ -9,4 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './loader.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Loader {}
+export class Loader {
+  /** Message displayed alongside the loading indicator. */
+  message = input<string>('Cargando...');
+}

@@ -1,4 +1,4 @@
-<div class="loader" role="status" aria-live="polite" aria-label="Cargando productos">
+<div class="loader" role="status" aria-live="polite" [attr.aria-label]="message()">
   <span class="loader__spinner" aria-hidden="true"></span>
-  <span class="loader__text">Cargando productos...</span>
+  <span class="loader__text">{{ message() }}</span>
 </div>
