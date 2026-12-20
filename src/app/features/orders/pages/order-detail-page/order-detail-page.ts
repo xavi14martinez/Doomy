@@ -6,6 +6,7 @@ import { map } from 'rxjs/operators';
 
 import { OrderInvoiceService } from '../../services/order-invoice.service';
 import { OrderService } from '../../services/order.service';
+import { getOrderStatusLabel } from '../../utils/order-status';
 
 /**
  * Displays the full information of a selected order.
@@ -39,12 +40,8 @@ export class OrderDetailPage {
     return id ? (this.orderService.getOrderById(id) ?? null) : null;
   });
 
-  /** Human-readable labels for simulated order statuses. */
-  protected readonly statusLabels: Record<string, string> = {
-    processing: 'En preparación',
-    shipped: 'Enviado',
-    delivered: 'Entregado',
-  };
+  /** Resolves the localized label for an order status. */
+  protected readonly getStatusLabel = getOrderStatusLabel;
 
   /** Downloads the invoice associated with the displayed order. */
   protected downloadInvoice(): void {

@@ -15,7 +15,7 @@
       [class.order-detail__status--shipped]="currentOrder.status === 'shipped'"
       [class.order-detail__status--delivered]="currentOrder.status === 'delivered'"
     >
-      {{ statusLabels[currentOrder.status] }}
+      {{ getStatusLabel(currentOrder.status) }}
     </span>
   </header>
 

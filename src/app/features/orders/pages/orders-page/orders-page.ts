@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { OrderCard } from '../../components/order-card/order-card';
 import { OrderService } from '../../services/order.service';
+import { getOrderStatusLabel } from '../../utils/order-status';
 
 /**
  * Displays the customer's order history.
@@ -23,10 +24,6 @@ export class OrdersPage {
   /** Orders are exposed as a reactive read-only signal. */
   protected readonly orders = this.orderService.orders;
 
-  /** Human-readable labels for simulated order statuses. */
-  protected readonly statusLabels: Record<string, string> = {
-    processing: 'En preparación',
-    shipped: 'Enviado',
-    delivered: 'Entregado',
-  };
+  /** Resolves the localized label for an order status. */
+  protected readonly getStatusLabel = getOrderStatusLabel;
 }

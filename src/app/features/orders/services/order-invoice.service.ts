@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { jsPDF } from 'jspdf';
 
 import type { Order } from '../models/order';
+import { getOrderStatusLabel } from '../utils/order-status';
 
 /**
  * Generates downloadable PDF documents for marketplace orders.
@@ -82,7 +83,7 @@ export class OrderInvoiceService {
 
     currentY += 7;
 
-    document.text(`Estado: ${this.getStatusLabel(order.status)}`, margin, currentY);
+    document.text(`Estado: ${getOrderStatusLabel(order.status)}`, margin, currentY);
 
     currentY += 14;
 
@@ -211,16 +212,5 @@ export class OrderInvoiceService {
   /** Formats a monetary amount using the marketplace currency. */
   private formatCurrency(value: number): string {
     return this.currencyFormatter.format(value);
-  }
-
-  /** Converts internal order statuses into readable Spanish labels. */
-  private getStatusLabel(status: Order['status']): string {
-    const labels: Record<Order['status'], string> = {
-      processing: 'En preparación',
-      shipped: 'Enviado',
-      delivered: 'Entregado',
-    };
-
-    return labels[status];
   }
 }
