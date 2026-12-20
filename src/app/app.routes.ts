@@ -43,6 +43,20 @@ export const routes: Routes = [
             (module) => module.CheckoutPage,
           ),
       },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./features/orders/pages/orders-page/orders-page').then(
+            (module) => module.OrdersPage,
+          ),
+      },
+      {
+        path: 'orders/:id',
+        loadComponent: () =>
+          import('./features/orders/pages/order-detail-page/order-detail-page').then(
+            (module) => module.OrderDetailPage,
+          ),
+      },
     ],
   },
   {

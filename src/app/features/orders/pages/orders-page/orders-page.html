@@ -1,0 +1,76 @@
+<section class="orders-page">
+  <header class="orders-page__header">
+    <div>
+      <span class="orders-page__eyebrow">TU CUENTA DOOMY</span>
+      <h1>Mis pedidos</h1>
+      <p>Consulta tus compras y accede a sus facturas.</p>
+    </div>
+
+    @if (orders().length > 0) {
+    <span class="orders-page__count">
+      {{ orders().length }} {{ orders().length === 1 ? 'pedido' : 'pedidos' }}
+    </span>
+    }
+  </header>
+
+  @if (orders().length === 0) {
+  <div class="orders-page__empty">
+    <h2>Todavía no tienes pedidos</h2>
+    <p>Cuando realices tu primera compra, podrás consultar aquí todos sus detalles.</p>
+    <a routerLink="/catalog">Explorar catálogo</a>
+  </div>
+  } @else {
+  <div class="orders-page__list">
+    @for (order of orders(); track order.id) {
+    <article class="order-card">
+      <div class="order-card__header">
+        <div>
+          <span class="order-card__label">Pedido</span>
+          <h2>{{ order.id }}</h2>
+        </div>
+
+        <span class="order-card__status"> {{ statusLabels[order.status] }} </span>
+      </div>
+
+      <div class="order-card__details">
+        <div>
+          <span>Fecha del pedido</span>
+          <strong>{{ order.createdAt | date: 'dd/MM/yyyy' }}</strong>
+        </div>
+
+        <div>
+          <span>Productos</span>
+          <strong>
+            {{ order.items.length }} {{ order.items.length === 1 ? 'producto' : 'productos' }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Total</span>
+          <strong>{{ order.total | currency: 'USD' }}</strong>
+        </div>
+      </div>
+
+      <div class="order-card__products">
+        @for (item of order.items; track item.product.id) {
+        <div class="order-card__product">
+          <img [src]="item.product.thumbnail" [alt]="item.product.title" loading="lazy" />
+
+          <div>
+            <strong>{{ item.product.title }}</strong>
+            <span>Cantidad: {{ item.quantity }}</span>
+          </div>
+        </div>
+        }
+      </div>
+
+      <div class="order-card__footer">
+        <span> {{ order.address.city }}, {{ order.address.province }} </span>
+
+        <a [routerLink]="['/orders', order.id]"> Ver pedido → </a>
+      </div>
+    </article>
+    }
+  </div>
+  }
+</section>
