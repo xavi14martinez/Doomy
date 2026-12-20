@@ -23,7 +23,7 @@
     >
       <option value="" [selected]="!selectedCategory()">Todas las categorías</option>
 
-      @for (category of categories(); track category) {
+      @for (category of sortedCategories(); track category) {
       <option [value]="category" [selected]="category === selectedCategory()">
         {{ getCategoryLabel(category) }}
       </option>

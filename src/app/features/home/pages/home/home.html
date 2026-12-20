@@ -57,84 +57,13 @@
     </div>
   </div>
 
-  <section class="home__categories" aria-labelledby="home-categories-title">
-    <div class="home__section-heading">
-      <div>
-        <span class="home__section-eyebrow">UN MUNDO DE POSIBILIDADES</span>
-        <h2 id="home-categories-title">¿Qué te apetece descubrir?</h2>
-      </div>
-      <a routerLink="/catalog">Ver todos los productos <span aria-hidden="true">→</span></a>
-    </div>
-
-    <div class="home__category-grid">
-      <a
-        class="home__category home__category--beauty"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'beauty' }"
-      >
-        <span class="home__category-icon">✳</span>
-        <strong>Belleza</strong>
-        <span>Pequeños cuidados</span>
-      </a>
-
-      <a
-        class="home__category home__category--home"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'home-decoration' }"
-      >
-        <span class="home__category-icon">⌂</span>
-        <strong>Hogar</strong>
-        <span>Ideas para tu espacio</span>
-      </a>
-
-      <a
-        class="home__category home__category--fashion"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'mens-shirts' }"
-      >
-        <span class="home__category-icon">◇</span>
-        <strong>Moda</strong>
-        <span>Tu propio estilo</span>
-      </a>
-
-      <a
-        class="home__category home__category--tech"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'smartphones' }"
-      >
-        <span class="home__category-icon">▣</span>
-        <strong>Tecnología</strong>
-        <span>Para estar conectado</span>
-      </a>
-
-      <a
-        class="home__category home__category--sport"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'sports-accessories' }"
-      >
-        <span class="home__category-icon">◎</span>
-        <strong>Deporte</strong>
-        <span>Muévete a tu manera</span>
-      </a>
-
-      <a
-        class="home__category home__category--food"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: 'groceries' }"
-      >
-        <span class="home__category-icon">✿</span>
-        <strong>Alimentación</strong>
-        <span>Para cada día</span>
-      </a>
-    </div>
-  </section>
-
   <section class="home__bottom">
     <div>
       <span class="home__section-eyebrow">TU PRÓXIMO DESCUBRIMIENTO</span>
       <h2>Siempre hay algo nuevo por encontrar.</h2>
-      <p>Explora todas las categorías y déjate sorprender por lo que tenemos preparado.</p>
+      <p>Explora el catálogo y déjate sorprender por lo que tenemos preparado.</p>
     </div>
+
     <a routerLink="/catalog" class="home__bottom-link">
       Explorar Doomy <span aria-hidden="true">→</span>
     </a>

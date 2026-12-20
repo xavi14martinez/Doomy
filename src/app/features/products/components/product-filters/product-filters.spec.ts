@@ -14,7 +14,7 @@ describe('ProductFilters', () => {
     fixture = TestBed.createComponent(ProductFilters);
     component = fixture.componentInstance;
 
-    // Provide representative catalogue data for the component tests.
+    // Provide deliberately unsorted categories to verify alphabetical ordering.
     fixture.componentRef.setInput('categories', [
       'beauty',
       'fragrances',
@@ -29,7 +29,7 @@ describe('ProductFilters', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the available categories with Spanish labels', () => {
+  it('should display category labels in Spanish alphabetical order', () => {
     const select: HTMLSelectElement = fixture.nativeElement.querySelector(
       '.product-list__category-select',
     );
@@ -39,9 +39,9 @@ describe('ProductFilters', () => {
     expect(options.map((option) => option.textContent?.trim())).toEqual([
       'Todas las categorías',
       'Belleza',
-      'Perfumes',
-      'Muebles',
       'Decoración del hogar',
+      'Muebles',
+      'Perfumes',
     ]);
   });
 
@@ -52,7 +52,7 @@ describe('ProductFilters', () => {
 
     const values = Array.from(select.options).map((option) => option.value);
 
-    expect(values).toEqual(['', 'beauty', 'fragrances', 'furniture', 'home-decoration']);
+    expect(values).toEqual(['', 'beauty', 'home-decoration', 'furniture', 'fragrances']);
   });
 
   it('should select the active category when the input is updated', () => {
@@ -163,10 +163,8 @@ describe('ProductFilters', () => {
       '.product-list__category-select',
     );
 
-    const sortSelect = selects[1];
-
-    sortSelect.value = 'price-asc';
-    sortSelect.dispatchEvent(new Event('change'));
+    selects[1].value = 'price-asc';
+    selects[1].dispatchEvent(new Event('change'));
 
     expect(sortChangeSpy).toHaveBeenCalledWith('price-asc');
   });

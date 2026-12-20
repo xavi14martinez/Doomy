@@ -43,30 +43,12 @@ describe('Home', () => {
     expect(primaryLink.getAttribute('href')).toBe('/catalog');
   });
 
-  it('should display different marketplace categories', () => {
+  it('should not display category cards on the home page', () => {
     const fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
 
-    const categories = fixture.nativeElement.querySelectorAll('.home__category');
-
-    expect(categories.length).toBe(6);
-    expect(fixture.nativeElement.textContent).toContain('Belleza');
-    expect(fixture.nativeElement.textContent).toContain('Hogar');
-    expect(fixture.nativeElement.textContent).toContain('Moda');
-    expect(fixture.nativeElement.textContent).toContain('Tecnología');
-    expect(fixture.nativeElement.textContent).toContain('Deporte');
-    expect(fixture.nativeElement.textContent).toContain('Alimentación');
-  });
-
-  it('should navigate category cards to the catalogue with the matching category', () => {
-    const fixture = TestBed.createComponent(Home);
-    fixture.detectChanges();
-
-    const beautyLink: HTMLAnchorElement =
-      fixture.nativeElement.querySelector('.home__category--beauty');
-
-    expect(beautyLink.getAttribute('href')).toContain('/catalog');
-    expect(beautyLink.getAttribute('href')).toContain('category=beauty');
+    expect(fixture.nativeElement.querySelector('.home__categories')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.home__category-grid')).toBeNull();
   });
 
   it('should provide a link to browse the full catalogue', () => {

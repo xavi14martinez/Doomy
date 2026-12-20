@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
-import { getCategoryLabel } from '../../utils/category-labels';
 import { ProductSortOption } from '../../services/product.service';
+import { getCategoryLabel } from '../../utils/category-labels';
 
 /**
  * Provides the search, category and sorting controls for the product catalogue.
@@ -38,6 +38,15 @@ export class ProductFilters {
   /** Emits the newly selected sorting option. */
   sortChange = output<ProductSortOption>();
 
+  /** Sorts categories alphabetically using their Spanish display labels. */
+  protected sortedCategories = computed(() =>
+    [...this.categories()].sort((first, second) =>
+      getCategoryLabel(first).localeCompare(getCategoryLabel(second), 'es', {
+        sensitivity: 'base',
+      }),
+    ),
+  );
+
   /** Returns the Spanish display label without changing the category slug. */
   protected getCategoryLabel(slug: string): string {
     return getCategoryLabel(slug);
@@ -46,21 +55,18 @@ export class ProductFilters {
   /** Emits the current search value to the parent component. */
   protected onSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
-
     this.searchChange.emit(value);
   }
 
   /** Emits the selected category slug to the parent component. */
   protected onCategoryChange(event: Event): void {
     const category = (event.target as HTMLSelectElement).value;
-
     this.categoryChange.emit(category);
   }
 
   /** Emits the selected sorting option. */
   protected onSortChange(event: Event): void {
     const sortOption = (event.target as HTMLSelectElement).value as ProductSortOption;
-
     this.sortChange.emit(sortOption);
   }
 }

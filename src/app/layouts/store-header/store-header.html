@@ -7,21 +7,6 @@
       </a>
 
       <div class="store-header__actions">
-        <button
-          class="store-header__account"
-          type="button"
-          aria-label="Abrir mi cuenta"
-          [attr.aria-expanded]="accountOpen()"
-          (click)="openAccount()"
-        >
-          <span class="store-header__avatar">A</span>
-          <span class="store-header__account-copy">
-            <span class="store-header__account-greeting">Hola, Alex</span>
-            <strong>Mi cuenta</strong>
-          </span>
-          <span class="store-header__chevron" aria-hidden="true">⌄</span>
-        </button>
-
         <a
           class="store-header__cart"
           routerLink="/cart"
@@ -39,32 +24,31 @@
             <circle cx="10" cy="20" r="1.3" fill="currentColor" />
             <circle cx="18" cy="20" r="1.3" fill="currentColor" />
           </svg>
+
           <span>Carrito</span>
+
           @if (cartItemCount() > 0) {
           <span class="store-header__cart-count">{{ cartItemCount() }}</span>
           }
         </a>
+
+        <button
+          class="store-header__account"
+          type="button"
+          aria-label="Abrir mi cuenta"
+          [attr.aria-expanded]="accountOpen()"
+          (click)="openAccount()"
+        >
+          <span class="store-header__avatar">A</span>
+          <span class="store-header__account-copy">
+            <span class="store-header__account-greeting">Hola, Alex</span>
+            <strong>Mi cuenta</strong>
+          </span>
+          <span class="store-header__chevron" aria-hidden="true">⌄</span>
+        </button>
       </div>
     </div>
   </div>
-
-  <nav class="store-header__categories" aria-label="Categorías de productos">
-    <div class="store-header__categories-inner">
-      @for (category of categories(); track category.slug) {
-      <a
-        class="store-header__category"
-        [routerLink]="['/catalog']"
-        [queryParams]="{ category: category.slug }"
-      >
-        {{ category.label }}
-      </a>
-      }
-
-      <a class="store-header__category store-header__category--all" routerLink="/catalog">
-        Ver todo <span aria-hidden="true">→</span>
-      </a>
-    </div>
-  </nav>
 </header>
 
 <app-account-sidebar [open]="accountOpen()" (closed)="closeAccount()" />
