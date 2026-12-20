@@ -25,75 +25,12 @@
     <section class="shopping-cart__items-section" aria-label="Productos del carrito">
       <ul class="shopping-cart__items">
         @for (item of items(); track item.product.id) {
-        <li class="shopping-cart__item">
-          <a
-            class="shopping-cart__image-link"
-            [routerLink]="['/products', item.product.id]"
-            [attr.aria-label]="'Ver ' + item.product.title"
-          >
-            <img
-              class="shopping-cart__image"
-              [src]="item.product.thumbnail"
-              [alt]="item.product.title"
-              width="112"
-              height="112"
-            />
-          </a>
-
-          <div class="shopping-cart__details">
-            <p class="shopping-cart__category">{{ item.product.category }}</p>
-            <h2 class="shopping-cart__product-name">
-              <a [routerLink]="['/products', item.product.id]"> {{ item.product.title }} </a>
-            </h2>
-            <p class="shopping-cart__unit-price">
-              {{ item.product.price | currency: 'USD' }} / unidad
-            </p>
-
-            <div class="shopping-cart__actions">
-              <div
-                class="shopping-cart__quantity"
-                [attr.aria-label]="'Cantidad de ' + item.product.title"
-              >
-                <button
-                  type="button"
-                  class="shopping-cart__quantity-button"
-                  [attr.aria-label]="'Reducir cantidad de ' + item.product.title"
-                  [disabled]="item.quantity <= 1"
-                  (click)="decreaseQuantity(item)"
-                >
-                  −
-                </button>
-
-                <span class="shopping-cart__quantity-value" aria-live="polite">
-                  {{ item.quantity }}
-                </span>
-
-                <button
-                  type="button"
-                  class="shopping-cart__quantity-button shopping-cart__quantity-button--increase"
-                  [attr.aria-label]="'Aumentar cantidad de ' + item.product.title"
-                  [disabled]="item.quantity >= item.product.stock"
-                  (click)="increaseQuantity(item)"
-                >
-                  +
-                </button>
-              </div>
-
-              <button
-                type="button"
-                class="shopping-cart__remove"
-                [attr.aria-label]="'Eliminar ' + item.product.title"
-                (click)="removeItem(item.product.id)"
-              >
-                Eliminar
-              </button>
-            </div>
-          </div>
-
-          <strong class="shopping-cart__line-total">
-            {{ item.product.price * item.quantity | currency: 'USD' }}
-          </strong>
-        </li>
+        <app-cart-item
+          [item]="item"
+          (decrease)="decreaseQuantity($event)"
+          (increase)="increaseQuantity($event)"
+          (remove)="removeItem($event)"
+        />
         }
       </ul>
     </section>

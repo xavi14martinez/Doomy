@@ -1,18 +1,18 @@
-import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import type { CartItem } from '../../models/cart-item';
+import { CartItemComponent } from '../../components/cart-item/cart-item';
 import { CartSummary } from '../../components/cart-summary/cart-summary';
 import { CartService } from '../../services/cart.service';
 
 /**
- * Displays the shopping cart and handles product quantity and removal actions.
+ * Displays the shopping cart and coordinates product quantity and removal actions.
  * Cart state and persistence are delegated to CartService.
  */
 @Component({
   selector: 'app-shopping-cart-page',
-  imports: [CurrencyPipe, RouterLink, CartSummary],
+  imports: [RouterLink, CartItemComponent, CartSummary],
   templateUrl: './shopping-cart-page.html',
   styleUrl: './shopping-cart-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

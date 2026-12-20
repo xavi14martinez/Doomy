@@ -54,8 +54,8 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Test Smartphone');
-    expect(fixture.nativeElement.querySelectorAll('.shopping-cart__item')).toHaveLength(1);
-    expect(fixture.nativeElement.querySelector('.shopping-cart__line-total').textContent).toContain(
+    expect(fixture.nativeElement.querySelectorAll('app-cart-item')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('.cart-item__line-total').textContent).toContain(
       '999.98',
     );
   });
@@ -65,7 +65,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     const increaseButton: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.shopping-cart__quantity-button--increase',
+      '.cart-item__quantity-button--increase',
     );
 
     increaseButton.click();
@@ -79,7 +79,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     const decreaseButton: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.shopping-cart__quantity-button:not(.shopping-cart__quantity-button--increase)',
+      '.cart-item__quantity-button:not(.cart-item__quantity-button--increase)',
     );
 
     decreaseButton.click();
@@ -93,7 +93,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     const decreaseButton: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.shopping-cart__quantity-button:not(.shopping-cart__quantity-button--increase)',
+      '.cart-item__quantity-button:not(.cart-item__quantity-button--increase)',
     );
 
     expect(decreaseButton.disabled).toBe(true);
@@ -105,7 +105,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     const removeButton: HTMLButtonElement =
-      fixture.nativeElement.querySelector('.shopping-cart__remove');
+      fixture.nativeElement.querySelector('.cart-item__remove');
 
     removeButton.click();
     fixture.detectChanges();
@@ -134,7 +134,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     const increaseButton: HTMLButtonElement = fixture.nativeElement.querySelector(
-      '.shopping-cart__quantity-button--increase',
+      '.cart-item__quantity-button--increase',
     );
 
     expect(increaseButton.disabled).toBe(true);
