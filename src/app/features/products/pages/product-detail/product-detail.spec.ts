@@ -211,7 +211,7 @@ describe('ProductDetail', () => {
     const backLink = element.querySelector('.product-detail__back') as HTMLAnchorElement;
 
     expect(backLink).toBeTruthy();
-    expect(backLink.textContent).toContain('Volver al listado');
-    expect(backLink.getAttribute('href')).toBe('/');
+    expect(backLink.textContent).toContain('Volver al catálogo');
+    expect(backLink.getAttribute('href')).toBe('/catalog');
   });
 });

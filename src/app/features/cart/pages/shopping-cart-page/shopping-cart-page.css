@@ -1,7 +1,7 @@
 .shopping-cart {
-  width: min(100% - 2rem, 76rem);
+  width: min(100% - 3rem, 76rem);
   margin: 0 auto;
-  padding: 2.5rem 0 3rem;
+  padding: 2.5rem 0 3.5rem;
 }
 
 .shopping-cart__header {
@@ -14,23 +14,24 @@
 
 .shopping-cart__eyebrow {
   margin: 0 0 0.4rem;
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
+  color: #477ce0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .shopping-cart__header h1 {
   margin: 0;
-  font-size: clamp(1.7rem, 4vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  color: #172033;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
 }
 
 .shopping-cart__count {
   margin: 0.4rem 0 0;
-  color: var(--color-text-secondary);
+  color: #7a8497;
   font-size: 0.875rem;
 }
 
@@ -39,7 +40,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-danger);
+  color: #c24141;
   font-size: 0.85rem;
   font-weight: 650;
   cursor: pointer;
@@ -52,7 +53,7 @@
 
 .shopping-cart__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 19rem;
+  grid-template-columns: minmax(0, 1fr) 21rem;
   align-items: start;
   gap: 1.5rem;
 }
@@ -70,11 +71,19 @@
   grid-template-columns: 7rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.25rem;
-  padding: 1.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  padding: 1.35rem;
+  border: 1px solid #e8ebf2;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 3%);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.shopping-cart__item:hover {
+  border-color: #d5def0;
+  box-shadow: 0 8px 22px rgb(15 23 42 / 5%);
 }
 
 .shopping-cart__image-link {
@@ -83,8 +92,8 @@
   height: 7rem;
   place-items: center;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-background);
+  border-radius: 0.75rem;
+  background: #f5f7fb;
 }
 
 .shopping-cart__image {
@@ -99,30 +108,33 @@
 
 .shopping-cart__category {
   margin: 0 0 0.35rem;
-  color: var(--color-text-muted);
-  font-size: 0.72rem;
+  color: #8a94a6;
+  font-size: 0.7rem;
+  font-weight: 650;
   text-transform: capitalize;
 }
 
 .shopping-cart__product-name {
   margin: 0;
+  color: #172033;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
 .shopping-cart__product-name a {
-  color: var(--color-text);
+  color: inherit;
   text-decoration: none;
 }
 
 .shopping-cart__product-name a:hover {
-  color: var(--color-primary);
+  color: #477ce0;
 }
 
 .shopping-cart__unit-price {
-  margin: 0.4rem 0 0.75rem;
-  color: var(--color-text-secondary);
-  font-size: 0.85rem;
+  margin: 0.45rem 0 0.85rem;
+  color: #7a8497;
+  font-size: 0.82rem;
 }
 
 .shopping-cart__actions {
@@ -135,23 +147,32 @@
 .shopping-cart__quantity {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   padding: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid #e8ebf2;
+  border-radius: 0.65rem;
+  background: #fff;
 }
 
 .shopping-cart__quantity-button {
   display: grid;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.8rem;
+  height: 1.8rem;
   place-items: center;
   border: 0;
-  border-radius: 0.35rem;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-size: 1.1rem;
+  border-radius: 0.4rem;
+  background: #f5f7fb;
+  color: #344054;
+  font-size: 1.05rem;
   cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.shopping-cart__quantity-button:hover:not(:disabled) {
+  background: #eaf1ff;
+  color: #477ce0;
 }
 
 .shopping-cart__quantity-button:disabled {
@@ -161,55 +182,73 @@
 
 .shopping-cart__quantity-value {
   min-width: 1rem;
+  color: #344054;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 750;
   text-align: center;
 }
 
 .shopping-cart__line-total {
   align-self: start;
+  color: #172033;
   font-size: 1rem;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 .shopping-cart__empty {
   display: grid;
   justify-items: center;
   padding: 4rem 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  border: 1px solid #e8ebf2;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 3%);
   text-align: center;
 }
 
 .shopping-cart__empty-icon {
-  margin-bottom: 1rem;
-  font-size: 2.5rem;
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  border-radius: 1.25rem;
+  background: #eff4ff;
+  color: #477ce0;
+  font-size: 2rem;
 }
 
 .shopping-cart__empty h2 {
   margin: 0;
-  font-size: 1.25rem;
+  color: #172033;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .shopping-cart__empty p {
   margin: 0.6rem 0 1.5rem;
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  color: #7a8497;
+  font-size: 0.88rem;
 }
 
 .shopping-cart__catalogue-link {
-  padding: 0.75rem 1.1rem;
-  border-radius: var(--radius-md);
-  background: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.7rem;
+  background: #477ce0;
   color: white;
-  font-size: 0.875rem;
-  font-weight: 650;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-decoration: none;
+  transition: background 150ms ease;
 }
 
 .shopping-cart__catalogue-link:hover {
-  background: var(--color-primary-hover);
+  background: #2856a8;
 }
 
 .shopping-cart__catalogue-link:focus-visible,
@@ -218,7 +257,7 @@
 .shopping-cart__quantity-button:focus-visible,
 .shopping-cart__clear:focus-visible,
 .shopping-cart__remove:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid #477ce0;
   outline-offset: 3px;
 }
 
@@ -228,10 +267,10 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .shopping-cart {
     width: min(100% - 1.25rem, 76rem);
-    padding-top: 1.75rem;
+    padding: 1.75rem 0 2.5rem;
   }
 
   .shopping-cart__item {

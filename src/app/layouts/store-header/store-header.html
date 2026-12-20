@@ -1,38 +1,50 @@
 <header class="store-header">
-  <!-- Marketplace brand and home navigation. -->
-  <a class="store-header__brand" routerLink="/" aria-label="TechMarket - Home">
-    <span class="store-header__brand-name">TechMarket</span>
-    <span class="store-header__brand-tagline">Technology for everyone</span>
-  </a>
-
-  <!-- Primary marketplace navigation. -->
-  <nav class="store-header__navigation" aria-label="Main navigation">
-    <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-      Catálogo
+  <div class="store-header__inner">
+    <a class="store-header__brand" routerLink="/" aria-label="TechMarket - Inicio">
+      <span class="store-header__brand-mark">T</span>
+      <span class="store-header__brand-copy">
+        <span class="store-header__brand-name">TechMarket</span>
+        <span class="store-header__brand-tagline">Technology for everyone</span>
+      </span>
     </a>
 
-    <a class="store-header__cart-link" routerLink="/cart" routerLinkActive="is-active">
-      Carrito @if (cartItemCount() > 0) {
+    <nav class="store-header__navigation" aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+        Inicio
+      </a>
+
+      <a routerLink="/catalog" routerLinkActive="is-active"> Catálogo </a>
+    </nav>
+
+    <a
+      class="store-header__cart-link"
+      routerLink="/cart"
+      routerLinkActive="is-active"
+      aria-label="Ir al carrito"
+    >
+      <svg
+        class="store-header__cart-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="9" cy="21" r="1" />
+        <circle cx="20" cy="21" r="1" />
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      </svg>
+
+      <span class="store-header__cart-label">Carrito</span>
+
+      @if (cartItemCount() > 0) {
       <span class="store-header__cart-count" aria-label="Unidades en el carrito">
         {{ cartItemCount() }}
       </span>
       }
     </a>
-  </nav>
-
-  <!-- Search submission is delegated to the parent component. -->
-  <form class="store-header__search" role="search" (submit)="onSearchSubmit($event)">
-    <label class="store-header__search-label" for="store-search">Buscar productos</label>
-
-    <input
-      id="store-search"
-      type="search"
-      placeholder="Buscar productos..."
-      autocomplete="off"
-      [value]="searchTerm()"
-      (input)="onSearchInput($event)"
-    />
-
-    <button type="submit" aria-label="Enviar búsqueda de productos">Buscar</button>
-  </form>
+  </div>
 </header>

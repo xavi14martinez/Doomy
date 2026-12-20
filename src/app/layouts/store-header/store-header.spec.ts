@@ -50,22 +50,29 @@ describe('StoreHeader', () => {
     expect(brand.textContent).toContain('TechMarket');
   });
 
-  it('should display the catalog navigation link', () => {
-    const navigationLink = fixture.nativeElement.querySelector(
+  it('should provide a home navigation link', () => {
+    const homeLink: HTMLAnchorElement = fixture.nativeElement.querySelector(
       '.store-header__navigation a:first-child',
     );
 
-    expect(navigationLink).not.toBeNull();
-    expect(navigationLink.getAttribute('href')).toBe('/');
+    expect(homeLink.getAttribute('href')).toBe('/');
   });
 
-  it('should provide a link to the shopping cart', () => {
+  it('should provide a catalogue navigation link', () => {
+    const catalogLink: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      '.store-header__navigation a:nth-child(2)',
+    );
+
+    expect(catalogLink.getAttribute('href')).toBe('/catalog');
+  });
+
+  it('should provide a cart icon link', () => {
     const cartLink: HTMLAnchorElement = fixture.nativeElement.querySelector(
       '.store-header__cart-link',
     );
 
-    expect(cartLink).not.toBeNull();
     expect(cartLink.getAttribute('href')).toBe('/cart');
+    expect(cartLink.querySelector('svg')).not.toBeNull();
   });
 
   it('should display the cart item count when the cart is not empty', () => {
@@ -82,48 +89,7 @@ describe('StoreHeader', () => {
     expect(fixture.nativeElement.querySelector('.store-header__cart-count')).toBeNull();
   });
 
-  it('should display the product search form', () => {
-    const searchForm = fixture.nativeElement.querySelector('.store-header__search');
-    const searchInput = fixture.nativeElement.querySelector('#store-search');
-
-    expect(searchForm).not.toBeNull();
-    expect(searchInput).not.toBeNull();
-    expect(searchInput.getAttribute('type')).toBe('search');
-  });
-
-  it('should update the search term when the user types', () => {
-    const searchInput: HTMLInputElement = fixture.nativeElement.querySelector('#store-search');
-
-    searchInput.value = 'laptop';
-    searchInput.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance['searchTerm']()).toBe('laptop');
-  });
-
-  it('should emit the search term when the form is submitted', () => {
-    const searchInput: HTMLInputElement = fixture.nativeElement.querySelector('#store-search');
-    const searchForm: HTMLFormElement =
-      fixture.nativeElement.querySelector('.store-header__search');
-
-    const searchSpy = vi.spyOn(fixture.componentInstance.searchSubmitted, 'emit');
-
-    searchInput.value = '  gaming laptop  ';
-    searchInput.dispatchEvent(new Event('input'));
-    searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-
-    expect(searchSpy).toHaveBeenCalledOnce();
-    expect(searchSpy).toHaveBeenCalledWith('gaming laptop');
-  });
-
-  it('should not emit an empty search term', () => {
-    const searchForm: HTMLFormElement =
-      fixture.nativeElement.querySelector('.store-header__search');
-
-    const searchSpy = vi.spyOn(fixture.componentInstance.searchSubmitted, 'emit');
-
-    searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-
-    expect(searchSpy).not.toHaveBeenCalled();
+  it('should not render a global search form', () => {
+    expect(fixture.nativeElement.querySelector('.store-header__search')).toBeNull();
   });
 });

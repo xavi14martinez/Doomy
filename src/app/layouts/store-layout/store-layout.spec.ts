@@ -1,8 +1,6 @@
-import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { provideRouter } from '@angular/router';
 
-import { StoreHeader } from '../store-header/store-header';
 import { StoreLayout } from './store-layout';
 
 describe('StoreLayout', () => {
@@ -26,7 +24,6 @@ describe('StoreLayout', () => {
 
     fixture.detectChanges();
 
-    // The brand link also contains the store tagline.
     expect(fixture.nativeElement.textContent).toContain('TechMarket');
   });
 
@@ -60,21 +57,5 @@ describe('StoreLayout', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('footer')).not.toBeNull();
-  });
-
-  it('should navigate to the catalogue when a search is submitted', () => {
-    const fixture = TestBed.createComponent(StoreLayout);
-    const router = TestBed.inject(Router);
-    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
-
-    fixture.detectChanges();
-
-    const header = fixture.debugElement.query(By.directive(StoreHeader));
-
-    header.componentInstance.searchSubmitted.emit('gaming laptop');
-
-    expect(navigateSpy).toHaveBeenCalledWith(['/'], {
-      queryParams: { search: 'gaming laptop' },
-    });
   });
 });

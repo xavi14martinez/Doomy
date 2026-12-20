@@ -43,6 +43,6 @@ describe('CartSummary', () => {
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cart-summary__continue');
 
     expect(link).not.toBeNull();
-    expect(link.getAttribute('href')).toBe('/');
+    expect(link.getAttribute('href')).toBe('/catalog');
   });
 });
