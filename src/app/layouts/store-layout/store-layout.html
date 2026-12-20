@@ -1,0 +1,23 @@
+<div class="store-layout">
+  <!-- Shared marketplace header and global product search. -->
+  <app-store-header (searchSubmitted)="onSearchSubmitted($event)" />
+
+  <!-- Global notice clarifying that all marketplace operations are simulated. -->
+  <div class="store-layout__notice">
+    <app-alert-message type="info" title="Demo marketplace">
+      This platform is a demonstration environment. Purchases, orders and payments are simulated. No
+      real transactions are performed.
+    </app-alert-message>
+  </div>
+
+  <!-- Renders the page associated with the currently active route. -->
+  <main class="store-layout__content">
+    <router-outlet />
+  </main>
+
+  <!-- Shared footer identifying the project as a demonstration. -->
+  <footer class="store-footer">
+    <p>TechMarket · Demo project</p>
+    <p>No real transactions or payments.</p>
+  </footer>
+</div>

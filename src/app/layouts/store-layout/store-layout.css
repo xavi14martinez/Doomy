@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.store-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Cabecera y navegación compartidas por todas las páginas. */
+.store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem 5%;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.store-header__brand {
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.store-header__navigation {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.store-header__navigation a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Identifica visualmente la sección correspondiente a la ruta activa. */
+.store-header__navigation a:hover,
+.store-header__navigation a.is-active {
+  color: var(--color-primary);
+}
+
+/* Mantiene el aviso alineado con el contenido principal. */
+.store-layout__notice {
+  width: min(1200px, 90%);
+  margin: 1.5rem auto 0;
+}
+
+/* Permite que el contenido ocupe el espacio disponible antes del footer. */
+.store-layout__content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Pie de página compartido. */
+.store-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 5%;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.store-footer p {
+  margin: 0;
+}
+
+/* Adapta la cabecera y el pie a pantallas estrechas. */
+@media (max-width: 600px) {
+  .store-header,
+  .store-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

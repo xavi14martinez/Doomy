@@ -10,8 +10,8 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
-
+import { debounceTime, distinctUntilChanged, map, Subject } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 import { Loader } from '../../../../shared/components/loader/loader';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { ProductCard } from '../../components/product-card/product-card';
@@ -54,6 +54,9 @@ export class ProductList implements OnInit {
 
   /** Emits search input changes to apply a debounce before querying the API. */
   private readonly searchInput$ = new Subject<string>();
+
+  /** Current route used to synchronize catalogue searches with the URL. */
+  private readonly route = inject(ActivatedRoute);
 
   /** Number of products displayed per page. */
   protected readonly pageSize = PRODUCTS_PAGE_SIZE;
@@ -148,6 +151,19 @@ export class ProductList implements OnInit {
       )
       .subscribe((term) => {
         this.debouncedSearchTerm.set(term);
+        this.skip.set(0);
+      });
+
+    // Synchronizes searches submitted from the global header with catalogue filters.
+    this.route.queryParamMap
+      .pipe(
+        map((params) => params.get('search')?.trim() ?? ''),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((searchTerm) => {
+        this.searchTerm.set(searchTerm);
+        this.debouncedSearchTerm.set(searchTerm);
         this.skip.set(0);
       });
   }

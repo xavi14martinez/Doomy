@@ -1,0 +1,28 @@
+@if (isVisible()) {
+<div
+  class="alert"
+  [class.alert--info]="type() === 'info'"
+  [class.alert--success]="type() === 'success'"
+  [class.alert--warning]="type() === 'warning'"
+  [class.alert--error]="type() === 'error'"
+  [attr.role]="type() === 'error' || type() === 'warning' ? 'alert' : 'status'"
+  [attr.aria-live]="type() === 'error' || type() === 'warning' ? 'assertive' : 'polite'"
+>
+  <div class="alert__content">
+    @if (title()) {
+    <strong class="alert__title">{{ title() }}</strong>
+    }
+
+    <!-- Permite insertar contenido personalizado desde el componente padre. -->
+    <div class="alert__message">
+      <ng-content />
+    </div>
+  </div>
+
+  @if (dismissible()) {
+  <button class="alert__close" type="button" aria-label="Cerrar aviso" (click)="close()">
+    &times;
+  </button>
+  }
+</div>
+}

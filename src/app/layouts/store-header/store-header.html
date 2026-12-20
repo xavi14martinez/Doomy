@@ -1,0 +1,30 @@
+<header class="store-header">
+  <!-- Marketplace brand and home navigation. -->
+  <a class="store-header__brand" routerLink="/" aria-label="TechMarket - Home">
+    <span class="store-header__brand-name">TechMarket</span>
+    <span class="store-header__brand-tagline">Technology for everyone</span>
+  </a>
+
+  <!-- Primary marketplace navigation. -->
+  <nav class="store-header__navigation" aria-label="Main navigation">
+    <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+      Catalog
+    </a>
+  </nav>
+
+  <!-- Search submission is delegated to the parent component. -->
+  <form class="store-header__search" role="search" (submit)="onSearchSubmit($event)">
+    <label class="store-header__search-label" for="store-search"> Search products </label>
+
+    <input
+      id="store-search"
+      type="search"
+      placeholder="Search products..."
+      autocomplete="off"
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+    />
+
+    <button type="submit" aria-label="Submit product search">Search</button>
+  </form>
+</header>

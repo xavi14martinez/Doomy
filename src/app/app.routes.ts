@@ -1,19 +1,30 @@
 import { Routes } from '@angular/router';
 
+/**
+ * Defines the public marketplace routes.
+ * StoreLayout provides the shared interface for all public pages.
+ */
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./features/products/pages/product-list/product-list').then(
-        (module) => module.ProductList,
-      ),
-  },
-  {
-    path: 'products/:id',
-    loadComponent: () =>
-      import('./features/products/pages/product-detail/product-detail').then(
-        (module) => module.ProductDetail,
-      ),
+      import('./layouts/store-layout/store-layout').then((module) => module.StoreLayout),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/products/pages/product-list/product-list').then(
+            (module) => module.ProductList,
+          ),
+      },
+      {
+        path: 'products/:id',
+        loadComponent: () =>
+          import('./features/products/pages/product-detail/product-detail').then(
+            (module) => module.ProductDetail,
+          ),
+      },
+    ],
   },
   {
     path: '**',
