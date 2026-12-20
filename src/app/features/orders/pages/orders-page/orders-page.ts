@@ -1,16 +1,17 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { OrderCard } from '../../components/order-card/order-card';
 import { OrderService } from '../../services/order.service';
 
 /**
  * Displays the customer's order history.
- * Orders are loaded from the persistent OrderService state.
+ * The page handles the collection and empty state while OrderCard
+ * is responsible for presenting each individual order.
  */
 @Component({
   selector: 'app-orders-page',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [OrderCard, RouterLink],
   templateUrl: './orders-page.html',
   styleUrl: './orders-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

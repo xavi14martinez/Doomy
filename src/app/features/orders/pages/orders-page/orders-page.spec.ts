@@ -66,16 +66,8 @@ describe('OrdersPage', () => {
     expect(link.getAttribute('href')).toBe('/catalog');
   });
 
-  it('should display the customers orders and their products', () => {
-    orderService.createOrder(
-      [
-        {
-          product: createProduct(),
-          quantity: 2,
-        },
-      ],
-      address,
-    );
+  it('should display the customers orders through order cards', () => {
+    orderService.createOrder([{ product: createProduct(), quantity: 2 }], address);
 
     fixture.detectChanges();
 
@@ -85,18 +77,11 @@ describe('OrdersPage', () => {
     expect(content).toContain('Test Smartphone');
     expect(content).toContain('DMY-');
     expect(content).toContain('Cantidad: 2');
+    expect(fixture.nativeElement.querySelectorAll('app-order-card')).toHaveLength(1);
   });
 
   it('should display the order status and delivery location', () => {
-    orderService.createOrder(
-      [
-        {
-          product: createProduct(),
-          quantity: 1,
-        },
-      ],
-      address,
-    );
+    orderService.createOrder([{ product: createProduct(), quantity: 1 }], address);
 
     fixture.detectChanges();
 
@@ -107,15 +92,7 @@ describe('OrdersPage', () => {
   });
 
   it('should link each order to its detail page', () => {
-    const order = orderService.createOrder(
-      [
-        {
-          product: createProduct(),
-          quantity: 1,
-        },
-      ],
-      address,
-    );
+    const order = orderService.createOrder([{ product: createProduct(), quantity: 1 }], address);
 
     fixture.detectChanges();
 
@@ -126,23 +103,12 @@ describe('OrdersPage', () => {
   });
 
   it('should display the number of saved orders', () => {
-    orderService.createOrder(
-      [
-        {
-          product: createProduct(),
-          quantity: 1,
-        },
-      ],
-      address,
-    );
+    orderService.createOrder([{ product: createProduct(), quantity: 1 }], address);
 
     orderService.createOrder(
       [
         {
-          product: createProduct({
-            id: 2,
-            title: 'Test Laptop',
-          }),
+          product: createProduct({ id: 2, title: 'Test Laptop' }),
           quantity: 1,
         },
       ],
@@ -152,6 +118,6 @@ describe('OrdersPage', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('2 pedidos');
-    expect(fixture.nativeElement.querySelectorAll('.order-card')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('app-order-card')).toHaveLength(2);
   });
 });
