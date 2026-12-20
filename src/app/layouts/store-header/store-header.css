@@ -29,6 +29,11 @@
   text-decoration: none;
 }
 
+.store-header__brand:focus-visible {
+  outline: 3px solid #c6b3ff;
+  outline-offset: 3px;
+}
+
 .store-header__brand-mark {
   display: grid;
   width: 2.65rem;
@@ -59,133 +64,9 @@
   gap: 0.85rem;
 }
 
-.store-header__account {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.35rem 0.55rem;
-  border: 0;
-  border-radius: 0.85rem;
-  background: transparent;
-  color: #29243b;
-  text-align: left;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.store-header__account:hover {
-  background: #f7f4ff;
-}
-
-.store-header__avatar {
-  display: grid;
-  width: 2.55rem;
-  height: 2.55rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: #eee8ff;
-  color: #7654d8;
-  font-weight: 800;
-}
-
-.store-header__account-copy {
-  display: grid;
-  gap: 0.12rem;
-}
-
-.store-header__account-greeting {
-  color: #9993a8;
-  font-size: 0.68rem;
-}
-
-.store-header__account-copy strong {
-  font-size: 0.8rem;
-}
-
-.store-header__chevron {
-  margin-left: 0.25rem;
-  color: #9993a8;
-}
-
-.store-header__cart {
-  position: relative;
-  display: inline-flex;
-  min-height: 2.8rem;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 0.95rem;
-  border: 1px solid #e9e4f2;
-  border-radius: 0.85rem;
-  background: white;
-  color: #383247;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: 150ms ease;
-}
-
-.store-header__cart:hover,
-.store-header__cart--active {
-  border-color: #d7cafa;
-  background: #f8f5ff;
-  color: #7654d8;
-}
-
-.store-header__cart svg {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.store-header__cart-count {
-  display: grid;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  place-items: center;
-  padding: 0 0.25rem;
-  border-radius: 50%;
-  background: #7654d8;
-  color: white;
-  font-size: 0.68rem;
-}
-
-.store-header a:focus-visible,
-.store-header button:focus-visible {
-  outline: 3px solid #c6b3ff;
-  outline-offset: 3px;
-}
-
 @media (max-width: 600px) {
   .store-header__top-inner {
     width: calc(100% - 1.25rem);
     min-height: 4.35rem;
-  }
-
-  .store-header__account-copy,
-  .store-header__chevron,
-  .store-header__cart > span:not(.store-header__cart-count) {
-    display: none;
-  }
-
-  .store-header__account {
-    padding: 0.2rem;
-  }
-
-  .store-header__avatar {
-    width: 2.35rem;
-    height: 2.35rem;
-  }
-
-  .store-header__cart {
-    width: 2.65rem;
-    min-height: 2.65rem;
-    justify-content: center;
-    padding: 0.5rem;
-  }
-
-  .store-header__cart-count {
-    position: absolute;
-    top: -0.35rem;
-    right: -0.35rem;
   }
 }

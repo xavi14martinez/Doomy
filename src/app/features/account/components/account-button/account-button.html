@@ -1,0 +1,16 @@
+<button
+  class="store-header__account"
+  type="button"
+  aria-label="Abrir mi cuenta"
+  [attr.aria-expanded]="expanded()"
+  (click)="openAccount()"
+>
+  <span class="store-header__avatar">A</span>
+
+  <span class="store-header__account-copy">
+    <span class="store-header__account-greeting">Hola, Alex</span>
+    <strong>Mi cuenta</strong>
+  </span>
+
+  <span class="store-header__chevron" aria-hidden="true">⌄</span>
+</button>

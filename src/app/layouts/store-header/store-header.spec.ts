@@ -51,6 +51,13 @@ describe('StoreHeader', () => {
     expect(fixture.nativeElement.querySelector('.store-header__category')).toBeNull();
   });
 
+  it('should render the account button before the cart button', () => {
+    const actions: HTMLElement = fixture.nativeElement.querySelector('.store-header__actions');
+
+    expect(actions.children[0].tagName.toLowerCase()).toBe('app-account-button');
+    expect(actions.children[1].tagName.toLowerCase()).toBe('app-cart-button');
+  });
+
   it('should provide a cart link', () => {
     const cartLink: HTMLAnchorElement = fixture.nativeElement.querySelector('.store-header__cart');
 

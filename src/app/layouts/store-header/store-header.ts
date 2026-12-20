@@ -1,17 +1,18 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { AccountButton } from '../../features/account/components/account-button/account-button';
 import { AccountSidebar } from '../../features/account/components/account-sidebar/account-sidebar';
+import { CartButton } from '../../features/cart/components/cart-button/cart-button';
 import { CartService } from '../../features/cart/services/cart.service';
 
 /**
- * Provides the sticky marketplace header and cart counter.
- * Account panel visibility is delegated to the account feature.
+ * Composes the shared marketplace header.
+ * Feature-specific controls manage their own presentation and behavior.
  */
 @Component({
   selector: 'app-store-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, AccountSidebar],
+  imports: [AccountButton, AccountSidebar, CartButton],
   templateUrl: './store-header.html',
   styleUrl: './store-header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
