@@ -60,6 +60,7 @@
         {{ category.label }}
       </a>
       }
+
       <a class="store-header__category store-header__category--all" routerLink="/catalog">
         Ver todo <span aria-hidden="true">→</span>
       </a>
@@ -67,72 +68,4 @@
   </nav>
 </header>
 
-@if (accountOpen()) {
-<div class="account-overlay" (click)="closeAccount()">
-  <aside
-    class="account-sidebar"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Mi cuenta"
-    (click)="$event.stopPropagation()"
-  >
-    <div class="account-sidebar__header">
-      <div>
-        <span class="account-sidebar__eyebrow">TU ESPACIO DOOMY</span>
-        <h2>Mi cuenta</h2>
-      </div>
-      <button
-        class="account-sidebar__close"
-        type="button"
-        aria-label="Cerrar menú de cuenta"
-        (click)="closeAccount()"
-      >
-        ×
-      </button>
-    </div>
-
-    <div class="account-sidebar__profile">
-      <span class="account-sidebar__avatar">A</span>
-      <div>
-        <strong>Alex Morgan</strong>
-        <span>alex.morgan@example.com</span>
-      </div>
-      <span class="account-sidebar__demo">DEMO</span>
-    </div>
-
-    <nav class="account-sidebar__navigation" aria-label="Opciones de cuenta">
-      <a routerLink="/orders" (click)="closeAccount()">
-        <span class="account-sidebar__item-icon">▤</span>
-        <span>
-          <strong>Mis pedidos</strong>
-          <small>Consulta tus compras</small>
-        </span>
-        <span class="account-sidebar__arrow">→</span>
-      </a>
-
-      <a routerLink="/profile" (click)="closeAccount()">
-        <span class="account-sidebar__item-icon">♙</span>
-        <span>
-          <strong>Mi perfil</strong>
-          <small>Tus datos personales</small>
-        </span>
-        <span class="account-sidebar__arrow">→</span>
-      </a>
-
-      <a routerLink="/settings" (click)="closeAccount()">
-        <span class="account-sidebar__item-icon">⚙</span>
-        <span>
-          <strong>Configuración</strong>
-          <small>Preferencias de tu cuenta</small>
-        </span>
-        <span class="account-sidebar__arrow">→</span>
-      </a>
-    </nav>
-
-    <div class="account-sidebar__footer">
-      <span>Estás utilizando una cuenta de demostración.</span>
-      <a routerLink="/catalog" (click)="closeAccount()">Seguir explorando Doomy</a>
-    </div>
-  </aside>
-</div>
-}
+<app-account-sidebar [open]="accountOpen()" (closed)="closeAccount()" />

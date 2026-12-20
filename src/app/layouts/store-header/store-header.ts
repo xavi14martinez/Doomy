@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { AccountSidebar } from '../../features/account/components/account-sidebar/account-sidebar';
 import { CartService } from '../../features/cart/services/cart.service';
 
 /** Categories displayed in the main marketplace navigation. */
@@ -11,13 +12,13 @@ interface StoreCategory {
 }
 
 /**
- * Provides the sticky marketplace navigation, account sidebar and cart counter.
- * The account is intentionally simulated because this project has no backend auth.
+ * Provides the sticky marketplace navigation and cart counter.
+ * Account panel visibility is delegated to the account feature.
  */
 @Component({
   selector: 'app-store-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, AccountSidebar],
   templateUrl: './store-header.html',
   styleUrl: './store-header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

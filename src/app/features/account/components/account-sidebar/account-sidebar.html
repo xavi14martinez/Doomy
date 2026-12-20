@@ -1,0 +1,72 @@
+@if (open()) {
+<div class="account-overlay" role="presentation" (click)="close()">
+  <aside
+    class="account-sidebar"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mi cuenta"
+    (click)="stopPropagation($event)"
+  >
+    <div class="account-sidebar__header">
+      <div>
+        <span class="account-sidebar__eyebrow">TU ESPACIO DOOMY</span>
+        <h2>Mi cuenta</h2>
+      </div>
+
+      <button
+        class="account-sidebar__close"
+        type="button"
+        aria-label="Cerrar menú de cuenta"
+        (click)="close()"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="account-sidebar__profile">
+      <span class="account-sidebar__avatar">A</span>
+
+      <div>
+        <strong>Alex Morgan</strong>
+        <span>alex.morgan@example.com</span>
+      </div>
+
+      <span class="account-sidebar__demo">DEMO</span>
+    </div>
+
+    <nav class="account-sidebar__navigation" aria-label="Opciones de cuenta">
+      <a routerLink="/orders" (click)="close()">
+        <span class="account-sidebar__item-icon" aria-hidden="true">▤</span>
+        <span>
+          <strong>Mis pedidos</strong>
+          <small>Consulta tus compras</small>
+        </span>
+        <span class="account-sidebar__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a routerLink="/profile" (click)="close()">
+        <span class="account-sidebar__item-icon" aria-hidden="true">♙</span>
+        <span>
+          <strong>Mi perfil</strong>
+          <small>Tus datos personales</small>
+        </span>
+        <span class="account-sidebar__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a routerLink="/settings" (click)="close()">
+        <span class="account-sidebar__item-icon" aria-hidden="true">⚙</span>
+        <span>
+          <strong>Configuración</strong>
+          <small>Preferencias de tu cuenta</small>
+        </span>
+        <span class="account-sidebar__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <div class="account-sidebar__footer">
+      <span>Estás utilizando una cuenta de demostración.</span>
+      <a routerLink="/catalog" (click)="close()">Seguir explorando Doomy</a>
+    </div>
+  </aside>
+</div>
+}

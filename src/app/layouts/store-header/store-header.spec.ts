@@ -94,22 +94,14 @@ describe('StoreHeader', () => {
     accountButton.click();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.account-sidebar')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('app-account-sidebar .account-sidebar'),
+    ).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Alex Morgan');
+    expect(accountButton.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('should display the account navigation options', () => {
-    fixture.nativeElement.querySelector('.store-header__account').click();
-    fixture.detectChanges();
-
-    const links = fixture.nativeElement.querySelectorAll('.account-sidebar__navigation a');
-
-    expect(links.length).toBe(3);
-    expect(fixture.nativeElement.textContent).toContain('Mis pedidos');
-    expect(fixture.nativeElement.textContent).toContain('Configuración');
-  });
-
-  it('should close the account sidebar using its close button', () => {
+  it('should close the account sidebar when the child component emits closed', () => {
     fixture.nativeElement.querySelector('.store-header__account').click();
     fixture.detectChanges();
 
@@ -117,6 +109,9 @@ describe('StoreHeader', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.account-sidebar')).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.store-header__account').getAttribute('aria-expanded'),
+    ).toBe('false');
   });
 
   it('should not render a global search form', () => {
