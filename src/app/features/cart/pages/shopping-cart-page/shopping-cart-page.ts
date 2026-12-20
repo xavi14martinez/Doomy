@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
-import type { CartItem } from '../../models/cart-item';
+import { CartEmptyState } from '../../components/cart-empty-state/cart-empty-state';
 import { CartItemComponent } from '../../components/cart-item/cart-item';
 import { CartSummary } from '../../components/cart-summary/cart-summary';
+import type { CartItem } from '../../models/cart-item';
 import { CartService } from '../../services/cart.service';
 
 /**
@@ -12,7 +12,7 @@ import { CartService } from '../../services/cart.service';
  */
 @Component({
   selector: 'app-shopping-cart-page',
-  imports: [RouterLink, CartItemComponent, CartSummary],
+  imports: [CartEmptyState, CartItemComponent, CartSummary],
   templateUrl: './shopping-cart-page.html',
   styleUrl: './shopping-cart-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

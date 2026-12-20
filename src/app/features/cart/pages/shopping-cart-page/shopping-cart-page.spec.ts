@@ -44,9 +44,9 @@ describe('ShoppingCartPage', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should display the empty cart state', () => {
+  it('should render the empty cart component when the cart has no items', () => {
+    expect(fixture.nativeElement.querySelector('app-cart-empty-state')).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Tu carrito está vacío');
-    expect(fixture.nativeElement.querySelector('.shopping-cart__catalogue-link')).not.toBeNull();
   });
 
   it('should display cart items and their line totals', () => {
@@ -55,6 +55,7 @@ describe('ShoppingCartPage', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Test Smartphone');
     expect(fixture.nativeElement.querySelectorAll('app-cart-item')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('app-cart-empty-state')).toBeNull();
     expect(fixture.nativeElement.querySelector('.cart-item__line-total').textContent).toContain(
       '999.98',
     );
@@ -111,7 +112,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     expect(cartService.items()).toEqual([]);
-    expect(fixture.nativeElement.textContent).toContain('Tu carrito está vacío');
+    expect(fixture.nativeElement.querySelector('app-cart-empty-state')).not.toBeNull();
   });
 
   it('should clear all cart items', () => {
@@ -126,7 +127,7 @@ describe('ShoppingCartPage', () => {
     fixture.detectChanges();
 
     expect(cartService.items()).toEqual([]);
-    expect(fixture.nativeElement.textContent).toContain('Tu carrito está vacío');
+    expect(fixture.nativeElement.querySelector('app-cart-empty-state')).not.toBeNull();
   });
 
   it('should disable the increase button when the product stock is reached', () => {

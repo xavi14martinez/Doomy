@@ -14,12 +14,7 @@
   </header>
 
   @if (items().length === 0) {
-  <div class="shopping-cart__empty" role="status">
-    <div class="shopping-cart__empty-icon" aria-hidden="true">🛒</div>
-    <h2>Tu carrito está vacío</h2>
-    <p>Cuando añadas productos, aparecerán aquí.</p>
-    <a routerLink="/catalog" class="shopping-cart__catalogue-link">Explorar productos</a>
-  </div>
+  <app-cart-empty-state />
   } @else {
   <div class="shopping-cart__layout">
     <section class="shopping-cart__items-section" aria-label="Productos del carrito">
