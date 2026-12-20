@@ -1,4 +1,3 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -6,16 +5,18 @@ import { map } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
 import { CartService } from '../../../cart/services/cart.service';
-import type { Product } from '../../models/product';
+import { ProductGallery } from '../../components/product-gallery/product-gallery';
+import { ProductInformation } from '../../components/product-information/product-information';
+import type { ProductDetail as ProductDetailModel } from '../../models/product';
 import { ProductService } from '../../services/product.service';
 
 /**
  * Displays the information of a product selected from the catalogue.
- * Retrieves product details and provides an action to add it to the cart.
+ * Coordinates product data, the image gallery and shopping cart actions.
  */
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, CurrencyPipe, DecimalPipe, Loader],
+  imports: [RouterLink, Loader, ProductGallery, ProductInformation],
   templateUrl: './product-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-detail.css',
@@ -93,7 +94,7 @@ export class ProductDetail {
    * Adds one unit of the selected product to the shopping cart.
    * @param product Product selected by the customer.
    */
-  protected addToCart(product: Product): void {
+  protected addToCart(product: ProductDetailModel): void {
     if (product.stock <= 0) {
       return;
     }
