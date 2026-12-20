@@ -46,12 +46,12 @@ describe('ProductService sorting by rating and stock', () => {
     TestBed.tick();
 
     const request = httpTesting.expectOne(
-      (req) =>
-        req.url === API &&
-        req.params.get('sortBy') === sortBy &&
-        req.params.get('order') === order &&
-        req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
+      (req) => req.url === API && req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
     );
+
+    // Verify the sorting parameters explicitly.
+    expect(request.request.params.get('sortBy')).toBe(sortBy);
+    expect(request.request.params.get('order')).toBe(order);
 
     request.flush({
       products: [],

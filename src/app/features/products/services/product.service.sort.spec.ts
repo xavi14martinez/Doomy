@@ -70,12 +70,11 @@ describe('ProductService sorting', () => {
     TestBed.tick();
 
     const request = httpTesting.expectOne(
-      (req) =>
-        req.url === API &&
-        req.params.get('sortBy') === 'price' &&
-        req.params.get('order') === 'asc' &&
-        req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
+      (req) => req.url === API && req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
     );
+
+    expect(request.request.params.get('sortBy')).toBe('price');
+    expect(request.request.params.get('order')).toBe('asc');
 
     request.flush({
       products: [],
@@ -92,12 +91,11 @@ describe('ProductService sorting', () => {
     TestBed.tick();
 
     const request = httpTesting.expectOne(
-      (req) =>
-        req.url === API &&
-        req.params.get('sortBy') === 'price' &&
-        req.params.get('order') === 'desc' &&
-        req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
+      (req) => req.url === API && req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
     );
+
+    expect(request.request.params.get('sortBy')).toBe('price');
+    expect(request.request.params.get('order')).toBe('desc');
 
     request.flush({
       products: [],
@@ -114,12 +112,11 @@ describe('ProductService sorting', () => {
     TestBed.tick();
 
     const request = httpTesting.expectOne(
-      (req) =>
-        req.url === API &&
-        req.params.get('sortBy') === 'title' &&
-        req.params.get('order') === 'asc' &&
-        req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
+      (req) => req.url === API && req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
     );
+
+    expect(request.request.params.get('sortBy')).toBe('title');
+    expect(request.request.params.get('order')).toBe('asc');
 
     request.flush({
       products: [],
@@ -136,12 +133,11 @@ describe('ProductService sorting', () => {
     TestBed.tick();
 
     const request = httpTesting.expectOne(
-      (req) =>
-        req.url === API &&
-        req.params.get('sortBy') === 'title' &&
-        req.params.get('order') === 'desc' &&
-        req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
+      (req) => req.url === API && req.params.get('limit') === String(PRODUCTS_PAGE_SIZE),
     );
+
+    expect(request.request.params.get('sortBy')).toBe('title');
+    expect(request.request.params.get('order')).toBe('desc');
 
     request.flush({
       products: [],
