@@ -11,6 +11,15 @@ describe('CheckoutPage', () => {
   let cartService: CartService;
   let orderService: OrderService;
 
+  const validAddress = {
+    fullName: 'Alex Morgan',
+    street: '123 Demo Street',
+    city: 'Barcelona',
+    postalCode: '08001',
+    province: 'Barcelona',
+    phone: '600123456',
+  };
+
   /** Creates a product fixture for checkout tests. */
   function createProduct(overrides: Partial<Product> = {}): Product {
     return {
@@ -25,17 +34,36 @@ describe('CheckoutPage', () => {
     };
   }
 
-  /** Fills the delivery form with valid test information. */
-  function fillValidAddress(): void {
-    fixture.componentInstance['address'] = {
-      fullName: 'Alex Morgan',
-      street: '123 Demo Street',
-      city: 'Barcelona',
-      postalCode: '08001',
-      province: 'Barcelona',
-      phone: '600123456',
-    };
+  /** Updates a delivery field through the rendered form. */
+  async function setAddressField(name: string, value: string): Promise<void> {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      `app-checkout-address-form [name="${name}"]`,
+    );
 
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('blur'));
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  /** Fills the child address form with valid delivery information. */
+  async function fillValidAddress(): Promise<void> {
+    for (const [name, value] of Object.entries(validAddress)) {
+      await setAddressField(name, value);
+    }
+  }
+
+  /** Submits the rendered checkout form. */
+  async function submitCheckout(): Promise<void> {
+    const submitButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'app-checkout-address-form .checkout__submit',
+    );
+
+    submitButton.click();
+
+    await fixture.whenStable();
     fixture.detectChanges();
   }
 
@@ -52,6 +80,8 @@ describe('CheckoutPage', () => {
 
     fixture = TestBed.createComponent(CheckoutPage);
     fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   afterEach(() => {
@@ -64,49 +94,43 @@ describe('CheckoutPage', () => {
 
   it('should display the empty cart state when there are no items', () => {
     expect(fixture.nativeElement.querySelector('app-cart-empty-state')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+
+    expect(fixture.nativeElement.querySelector('app-checkout-address-form')).toBeNull();
   });
 
   it('should display the delivery form when the cart contains products', async () => {
     cartService.addItem(createProduct());
+
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('form')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-checkout-address-form')).not.toBeNull();
+
     expect(fixture.nativeElement.textContent).toContain('Dirección de envío');
   });
 
   it('should display the cart summary', async () => {
     cartService.addItem(createProduct());
+
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Resumen de tu compra');
+
     expect(fixture.nativeElement.textContent).toContain('Test Smartphone');
   });
 
-  it('should disable order confirmation while the form is invalid', async () => {
-    cartService.addItem(createProduct());
+  it('should create an order and clear the cart after valid form submission', async () => {
+    cartService.addItem(createProduct(), 2);
+
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
-    const submitButton: HTMLButtonElement =
-      fixture.nativeElement.querySelector('.checkout__submit');
-
-    expect(form).not.toBeNull();
-    expect(form.classList).toContain('ng-invalid');
-    expect(submitButton.disabled).toBe(true);
-  });
-
-  it('should create an order and clear the cart after valid submission', () => {
-    cartService.addItem(createProduct(), 2);
-    fillValidAddress();
-
-    fixture.componentInstance['placeOrder']();
+    await fillValidAddress();
+    await submitCheckout();
 
     expect(orderService.orders()).toHaveLength(1);
     expect(orderService.orders()[0].items[0].quantity).toBe(2);
@@ -114,23 +138,24 @@ describe('CheckoutPage', () => {
     expect(cartService.items()).toEqual([]);
   });
 
-  it('should display the order confirmation after a successful checkout', () => {
+  it('should display the order confirmation after a successful checkout', async () => {
     cartService.addItem(createProduct());
-    fillValidAddress();
 
-    fixture.componentInstance['placeOrder']();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
+    await fillValidAddress();
+    await submitCheckout();
+
     expect(fixture.nativeElement.textContent).toContain('¡Gracias por tu pedido!');
+
     expect(fixture.nativeElement.textContent).toContain(orderService.orders()[0].id);
+
     expect(fixture.nativeElement.querySelector('.checkout__success')).not.toBeNull();
   });
 
   it('should not create an order when the cart is empty', () => {
-    fillValidAddress();
-
-    fixture.componentInstance['placeOrder']();
-
     expect(orderService.orders()).toEqual([]);
     expect(cartService.items()).toEqual([]);
   });

@@ -1,9 +1,9 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { CartEmptyState } from '../../components/cart-empty-state/cart-empty-state';
+import { CheckoutAddressForm } from '../../components/checkout-address-form/checkout-address-form';
 import { CartService } from '../../services/cart.service';
 import type { Order, ShippingAddress } from '../../../orders/models/order';
 import { OrderService } from '../../../orders/services/order.service';
@@ -19,12 +19,12 @@ const EMPTY_ADDRESS: ShippingAddress = {
 };
 
 /**
- * Collects delivery information and creates a simulated order.
- * No payment provider or real transaction is involved.
+ * Coordinates checkout and displays the resulting order confirmation.
+ * Address validation and collection are delegated to CheckoutAddressForm.
  */
 @Component({
   selector: 'app-checkout-page',
-  imports: [CurrencyPipe, FormsModule, RouterLink, CartEmptyState],
+  imports: [CurrencyPipe, RouterLink, CartEmptyState, CheckoutAddressForm],
   templateUrl: './checkout-page.html',
   styleUrl: './checkout-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,18 +42,19 @@ export class CheckoutPage {
   /** Current cart subtotal. */
   protected readonly subtotal = this.cartService.subtotal;
 
-  /** Delivery details entered by the customer. */
-  protected address: ShippingAddress = { ...EMPTY_ADDRESS };
+  /** Delivery details supplied by the address form. */
+  protected readonly address: ShippingAddress = { ...EMPTY_ADDRESS };
 
   /** Order created after a successful checkout submission. */
   protected readonly createdOrder = signal<Order | null>(null);
 
   /**
-   * Creates an order from the current cart and clears the cart after success.
-   * The created order remains visible as a confirmation on this page.
+   * Creates an order from the current cart and clears it after success.
+   *
+   * @param address Validated delivery address.
    */
-  protected placeOrder(): void {
-    const order = this.orderService.createOrder(this.items(), this.address);
+  protected placeOrder(address: ShippingAddress): void {
+    const order = this.orderService.createOrder(this.items(), address);
 
     if (!order) {
       return;
