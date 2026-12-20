@@ -36,6 +36,13 @@ export const routes: Routes = [
             (module) => module.ShoppingCartPage,
           ),
       },
+      {
+        path: 'checkout',
+        loadComponent: () =>
+          import('./features/cart/pages/checkout-page/checkout-page').then(
+            (module) => module.CheckoutPage,
+          ),
+      },
     ],
   },
   {

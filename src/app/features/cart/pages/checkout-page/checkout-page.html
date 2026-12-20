@@ -1,0 +1,159 @@
+<section class="checkout" aria-labelledby="checkout-title">
+  @if (createdOrder(); as order) {
+  <div class="checkout__success" role="status">
+    <span class="checkout__success-icon" aria-hidden="true">✓</span>
+    <p class="checkout__eyebrow">COMPRA COMPLETADA</p>
+    <h1 id="checkout-title">¡Gracias por tu pedido!</h1>
+    <p class="checkout__success-description">Tu pedido se ha registrado correctamente en Doomy.</p>
+
+    <div class="checkout__order-reference">
+      <span>Número de pedido</span>
+      <strong>{{ order.id }}</strong>
+    </div>
+
+    <div class="checkout__success-total">
+      <span>Total del pedido</span>
+      <strong>{{ order.total | currency: 'USD' }}</strong>
+    </div>
+
+    <a class="checkout__primary-link" routerLink="/catalog">Seguir comprando</a>
+  </div>
+  } @else if (items().length === 0) {
+  <header class="checkout__header">
+    <p class="checkout__eyebrow">TU COMPRA</p>
+    <h1 id="checkout-title">Finalizar compra</h1>
+  </header>
+
+  <app-cart-empty-state />
+  } @else {
+  <header class="checkout__header">
+    <p class="checkout__eyebrow">ÚLTIMO PASO</p>
+    <h1 id="checkout-title">Finalizar compra</h1>
+    <p>Indica dónde quieres recibir tu pedido.</p>
+  </header>
+
+  <div class="checkout__layout">
+    <form #checkoutForm="ngForm" class="checkout__form" (ngSubmit)="placeOrder()">
+      <section class="checkout__section" aria-labelledby="shipping-title">
+        <h2 id="shipping-title">Dirección de envío</h2>
+
+        <div class="checkout__fields">
+          <label class="checkout__field checkout__field--full">
+            <span>Nombre completo</span>
+            <input
+              type="text"
+              name="fullName"
+              [(ngModel)]="address.fullName"
+              autocomplete="name"
+              required
+              minlength="3"
+              placeholder="Alex Morgan"
+            />
+          </label>
+
+          <label class="checkout__field checkout__field--full">
+            <span>Dirección</span>
+            <input
+              type="text"
+              name="street"
+              [(ngModel)]="address.street"
+              autocomplete="street-address"
+              required
+              placeholder="Calle, número, piso..."
+            />
+          </label>
+
+          <label class="checkout__field">
+            <span>Ciudad</span>
+            <input
+              type="text"
+              name="city"
+              [(ngModel)]="address.city"
+              autocomplete="address-level2"
+              required
+              placeholder="Barcelona"
+            />
+          </label>
+
+          <label class="checkout__field">
+            <span>Código postal</span>
+            <input
+              type="text"
+              name="postalCode"
+              [(ngModel)]="address.postalCode"
+              autocomplete="postal-code"
+              required
+              pattern="[0-9]{5}"
+              maxlength="5"
+              placeholder="08001"
+            />
+          </label>
+
+          <label class="checkout__field">
+            <span>Provincia</span>
+            <input
+              type="text"
+              name="province"
+              [(ngModel)]="address.province"
+              autocomplete="address-level1"
+              required
+              placeholder="Barcelona"
+            />
+          </label>
+
+          <label class="checkout__field">
+            <span>Teléfono</span>
+            <input
+              type="tel"
+              name="phone"
+              [(ngModel)]="address.phone"
+              autocomplete="tel"
+              required
+              pattern="[0-9 +()-]{9,16}"
+              placeholder="600 123 456"
+            />
+          </label>
+        </div>
+      </section>
+
+      <p class="checkout__demo-note">
+        Esta es una compra de demostración. No se realizará ningún cobro.
+      </p>
+
+      <button class="checkout__submit" type="submit" [disabled]="checkoutForm.invalid">
+        Confirmar pedido
+      </button>
+    </form>
+
+    <aside class="checkout__summary" aria-labelledby="checkout-summary-title">
+      <h2 id="checkout-summary-title">Resumen de tu compra</h2>
+
+      <ul class="checkout__items">
+        @for (item of items(); track item.product.id) {
+        <li>
+          <span>{{ item.quantity }} × {{ item.product.title }}</span>
+          <strong>{{ item.product.price * item.quantity | currency: 'USD' }}</strong>
+        </li>
+        }
+      </ul>
+
+      <div class="checkout__summary-line">
+        <span>Subtotal</span>
+        <strong>{{ subtotal() | currency: 'USD' }}</strong>
+      </div>
+
+      <div class="checkout__summary-line">
+        <span>Envío</span>
+        <strong>Gratis</strong>
+      </div>
+
+      <div class="checkout__summary-total">
+        <span>Total</span>
+        <strong>{{ subtotal() | currency: 'USD' }}</strong>
+      </div>
+
+      <a class="checkout__back-link" routerLink="/cart">Volver al carrito</a>
+    </aside>
+  </div>
+  }
+</section>

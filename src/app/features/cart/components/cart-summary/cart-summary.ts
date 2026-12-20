@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Displays the cart totals and a navigation link back to the catalogue.
+ * Displays the cart totals and navigation actions.
  * Shipping is free in this demonstration marketplace.
  */
 @Component({

@@ -39,6 +39,14 @@ describe('CartSummary', () => {
     expect(fixture.nativeElement.textContent).toContain('Gratis');
   });
 
+  it('should provide a link to the checkout page', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cart-summary__checkout');
+
+    expect(link).not.toBeNull();
+    expect(link.getAttribute('href')).toBe('/checkout');
+    expect(link.textContent).toContain('Finalizar compra');
+  });
+
   it('should provide a link back to the catalogue', () => {
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.cart-summary__continue');
 
