@@ -42,6 +42,9 @@
 }
 
 .store-header__navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--color-text-secondary);
   font-size: 0.9rem;
   font-weight: 500;
@@ -52,6 +55,20 @@
 .store-header__navigation a:hover,
 .store-header__navigation a.is-active {
   color: var(--color-primary);
+}
+
+.store-header__cart-count {
+  display: inline-grid;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1;
 }
 
 /* Search controls share a single visual group. */

@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { CartService } from '../../features/cart/services/cart.service';
+
 /**
- * Provides the shared marketplace header, including primary navigation
- * and a search field that delegates search handling to its parent.
+ * Provides the shared marketplace header, including navigation,
+ * a reactive cart item counter and product search.
  */
 @Component({
   selector: 'app-store-header',
@@ -14,11 +16,17 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoreHeader {
+  /** Shared cart state used to display the current number of units. */
+  private readonly cartService = inject(CartService);
+
   /** Emits the submitted search term to the parent component. */
   readonly searchSubmitted = output<string>();
 
   /** Stores the current value entered in the search field. */
   protected readonly searchTerm = signal('');
+
+  /** Total number of units currently in the shopping cart. */
+  protected readonly cartItemCount = this.cartService.itemCount;
 
   /**
    * Updates the search field value.

@@ -24,6 +24,13 @@ export const routes: Routes = [
             (module) => module.ProductDetail,
           ),
       },
+      {
+        path: 'cart',
+        loadComponent: () =>
+          import('./features/cart/pages/shopping-cart-page/shopping-cart-page').then(
+            (module) => module.ShoppingCartPage,
+          ),
+      },
     ],
   },
   {

@@ -8,23 +8,31 @@
   <!-- Primary marketplace navigation. -->
   <nav class="store-header__navigation" aria-label="Main navigation">
     <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-      Catalog
+      Catálogo
+    </a>
+
+    <a class="store-header__cart-link" routerLink="/cart" routerLinkActive="is-active">
+      Carrito @if (cartItemCount() > 0) {
+      <span class="store-header__cart-count" aria-label="Unidades en el carrito">
+        {{ cartItemCount() }}
+      </span>
+      }
     </a>
   </nav>
 
   <!-- Search submission is delegated to the parent component. -->
   <form class="store-header__search" role="search" (submit)="onSearchSubmit($event)">
-    <label class="store-header__search-label" for="store-search"> Search products </label>
+    <label class="store-header__search-label" for="store-search">Buscar productos</label>
 
     <input
       id="store-search"
       type="search"
-      placeholder="Search products..."
+      placeholder="Buscar productos..."
       autocomplete="off"
       [value]="searchTerm()"
       (input)="onSearchInput($event)"
     />
 
-    <button type="submit" aria-label="Submit product search">Search</button>
+    <button type="submit" aria-label="Enviar búsqueda de productos">Buscar</button>
   </form>
 </header>

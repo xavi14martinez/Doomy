@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { CartService } from '../../../cart/services/cart.service';
 import { ProductDetail } from './product-detail';
 
 describe('ProductDetail', () => {
@@ -11,6 +12,7 @@ describe('ProductDetail', () => {
 
   let httpTesting: HttpTestingController;
   let harness: RouterTestingHarness;
+  let cartService: CartService;
 
   const mockProduct = {
     id: 1,
@@ -33,6 +35,8 @@ describe('ProductDetail', () => {
   };
 
   beforeEach(async () => {
+    localStorage.clear();
+
     await TestBed.configureTestingModule({
       imports: [ProductDetail],
       providers: [
@@ -46,16 +50,18 @@ describe('ProductDetail', () => {
     }).compileComponents();
 
     httpTesting = TestBed.inject(HttpTestingController);
+    cartService = TestBed.inject(CartService);
   });
 
   afterEach(() => {
     httpTesting.verify();
+    localStorage.clear();
   });
 
   /**
    * Navigates to the product detail route and resolves its API request.
    */
-  async function createComponent() {
+  async function createComponent(): Promise<HTMLElement> {
     harness = await RouterTestingHarness.create('/products/1');
 
     const request = httpTesting.expectOne(`${API}/1`);
@@ -80,7 +86,6 @@ describe('ProductDetail', () => {
     const element = await createComponent();
 
     expect(element.querySelector('.product-detail__price')?.textContent).toContain('19.99');
-
     expect(element.querySelector('.product-detail__discount')?.textContent).toContain('10');
   });
 
@@ -88,7 +93,6 @@ describe('ProductDetail', () => {
     const element = await createComponent();
 
     expect(element.querySelector('.product-detail__rating')?.textContent).toContain('4.5');
-
     expect(element.querySelector('.product-detail__stock')?.textContent).toContain('Stock: 10');
   });
 
@@ -143,6 +147,22 @@ describe('ProductDetail', () => {
     expect(thumbnails[1].getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('should add the product to the cart', async () => {
+    const element = await createComponent();
+
+    const addButton: HTMLButtonElement = element.querySelector(
+      '.product-detail__add-button',
+    ) as HTMLButtonElement;
+
+    addButton.click();
+    harness.detectChanges();
+
+    expect(cartService.items()).toHaveLength(1);
+    expect(cartService.items()[0].product.id).toBe(mockProduct.id);
+    expect(cartService.items()[0].quantity).toBe(1);
+    expect(element.textContent).toContain('se ha añadido al carrito');
+  });
+
   it('should display an error when the API request fails', async () => {
     harness = await RouterTestingHarness.create('/products/1');
 
@@ -173,7 +193,6 @@ describe('ProductDetail', () => {
     const element = harness.routeNativeElement as HTMLElement;
 
     expect(element.textContent).toContain('Producto no encontrado.');
-
     httpTesting.expectNone((request) => request.url.startsWith(API));
   });
 

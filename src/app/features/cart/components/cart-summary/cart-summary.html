@@ -1,0 +1,28 @@
+<aside class="cart-summary" aria-labelledby="cart-summary-title">
+  <h2 id="cart-summary-title" class="cart-summary__title">Resumen del pedido</h2>
+
+  <p class="cart-summary__count">
+    {{ itemCount() }} {{ itemCount() === 1 ? 'artículo' : 'artículos' }}
+  </p>
+
+  <dl class="cart-summary__breakdown">
+    <div>
+      <dt>Subtotal</dt>
+      <dd class="cart-summary__subtotal">{{ subtotal() | currency: 'USD' }}</dd>
+    </div>
+
+    <div>
+      <dt>Envío</dt>
+      <dd>Gratis</dd>
+    </div>
+  </dl>
+
+  <p class="cart-summary__note">Los importes y las condiciones de envío son demostrativos.</p>
+
+  <div class="cart-summary__total">
+    <span>Total estimado</span>
+    <strong>{{ subtotal() | currency: 'USD' }}</strong>
+  </div>
+
+  <a class="cart-summary__continue" routerLink="/">Seguir comprando</a>
+</aside>
