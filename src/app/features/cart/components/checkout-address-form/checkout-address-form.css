@@ -1,8 +1,10 @@
 :host {
   display: block;
+  min-width: 0;
 }
 
-.address-form {
+/* Main address form card. */
+.checkout__form {
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--color-border);
@@ -11,32 +13,36 @@
   box-shadow: var(--shadow-card);
 }
 
-.address-form__section h2 {
+/* Address section heading. */
+.checkout__section h2 {
   margin: 0 0 1.5rem;
   color: var(--color-text);
   font-size: 1.1rem;
   font-weight: 750;
 }
 
-.address-form__fields {
+/* Two-column layout for the delivery address fields. */
+.checkout__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
 }
 
-.address-form__field {
+.checkout__field {
   display: grid;
+  min-width: 0;
   gap: 0.45rem;
   color: var(--color-text-secondary);
   font-size: 0.85rem;
   font-weight: 650;
 }
 
-.address-form__field--full {
+/* Fields such as the full name and street use the entire row. */
+.checkout__field--full {
   grid-column: 1 / -1;
 }
 
-.address-form__field input {
+.checkout__field input {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -53,27 +59,29 @@
     box-shadow 150ms ease;
 }
 
-.address-form__field input::placeholder {
+.checkout__field input::placeholder {
   color: var(--color-text-muted);
 }
 
-.address-form__field input:focus {
+.checkout__field input:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
-.address-form__field input.ng-invalid.ng-touched {
+.checkout__field input.ng-invalid.ng-touched {
   border-color: #c24141;
 }
 
-.address-form__demo-note {
+/* Demo purchase disclaimer. */
+.checkout__demo-note {
   margin: 1.5rem 0;
   color: var(--color-text-muted);
   font-size: 0.78rem;
   line-height: 1.5;
 }
 
-.address-form__submit {
+/* Full-width order confirmation action. */
+.checkout__submit {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -92,30 +100,31 @@
     filter 150ms ease;
 }
 
-.address-form__submit:hover:not(:disabled) {
+.checkout__submit:hover:not(:disabled) {
   filter: brightness(0.94);
 }
 
-.address-form__submit:disabled {
+.checkout__submit:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.address-form__submit:focus-visible {
+.checkout__submit:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
+/* Stack the form fields on narrow screens. */
 @media (max-width: 600px) {
-  .address-form {
+  .checkout__form {
     padding: 1.1rem;
   }
 
-  .address-form__fields {
+  .checkout__fields {
     grid-template-columns: 1fr;
   }
 
-  .address-form__field--full {
+  .checkout__field--full {
     grid-column: auto;
   }
 }
