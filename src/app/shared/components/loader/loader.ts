@@ -1,12 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
- * Loa component to show a loading indicator
+ * Displays a loading indicator.
  */
 @Component({
   selector: 'app-loader',
   templateUrl: './loader.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './loader.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Loader {}

@@ -10,8 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
 import { Loader } from '../../../../shared/components/loader/loader';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
