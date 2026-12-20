@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Displays the marketplace landing page.
- * Provides an introduction and clear entry points to the catalogue.
+ * Displays the Doomy marketplace landing page.
+ * The page introduces the general-purpose store and highlights product categories.
  */
 @Component({
   selector: 'app-home',

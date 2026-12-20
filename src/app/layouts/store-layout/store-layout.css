@@ -11,7 +11,7 @@
 
 .store-layout__notice {
   width: min(100% - 3rem, 76rem);
-  margin: 1.25rem auto 0;
+  margin: 1rem auto 0;
 }
 
 .store-layout__content {
@@ -21,7 +21,7 @@
 
 .store-footer {
   margin-top: auto;
-  border-top: 1px solid #e9edf4;
+  border-top: 1px solid #eeeaf5;
   background: white;
 }
 
@@ -41,25 +41,30 @@
 }
 
 .store-footer__brand strong {
-  color: #344054;
-  font-size: 0.85rem;
-  font-weight: 800;
+  color: #302744;
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+
+.store-footer__brand strong span {
+  color: #805bd5;
 }
 
 .store-footer__brand span,
 .store-footer__inner p {
   margin: 0;
-  color: #98a2b3;
-  font-size: 0.72rem;
+  color: #9993a8;
+  font-size: 0.7rem;
 }
 
 @media (max-width: 600px) {
   .store-layout__notice {
-    width: min(100% - 1.25rem, 76rem);
+    width: calc(100% - 1.25rem);
   }
 
   .store-footer__inner {
-    width: min(100% - 1.25rem, 76rem);
+    width: calc(100% - 1.25rem);
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;

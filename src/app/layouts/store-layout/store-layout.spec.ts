@@ -13,47 +13,35 @@ describe('StoreLayout', () => {
 
   it('should create the component', () => {
     const fixture = TestBed.createComponent(StoreLayout);
-
     fixture.detectChanges();
 
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should display the store brand', () => {
+  it('should display the Doomy brand in the footer', () => {
     const fixture = TestBed.createComponent(StoreLayout);
-
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('TechMarket');
+    expect(fixture.nativeElement.textContent).toContain('doomy');
   });
 
-  it('should display the main navigation', () => {
+  it('should display the demo notice in Spanish', () => {
     const fixture = TestBed.createComponent(StoreLayout);
-
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('nav')).not.toBeNull();
-  });
-
-  it('should display the demo notice', () => {
-    const fixture = TestBed.createComponent(StoreLayout);
-
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent.toLowerCase()).toContain('demo');
+    expect(fixture.nativeElement.textContent).toContain('Tienda de demostración');
+    expect(fixture.nativeElement.textContent).toContain('No se realizan transacciones reales');
   });
 
   it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(StoreLayout);
-
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('router-outlet')).not.toBeNull();
   });
 
-  it('should display the footer', () => {
+  it('should render the footer', () => {
     const fixture = TestBed.createComponent(StoreLayout);
-
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('footer')).not.toBeNull();

@@ -1,10 +1,18 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { CartService } from '../../features/cart/services/cart.service';
 
+/** Categories displayed in the main marketplace navigation. */
+interface StoreCategory {
+  label: string;
+  slug: string;
+  icon: string;
+}
+
 /**
- * Provides the shared marketplace header and reactive cart counter.
+ * Provides the sticky marketplace navigation, account sidebar and cart counter.
+ * The account is intentionally simulated because this project has no backend auth.
  */
 @Component({
   selector: 'app-store-header',
@@ -15,9 +23,33 @@ import { CartService } from '../../features/cart/services/cart.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoreHeader {
-  /** Shared cart state used to display the current number of units. */
   private readonly cartService = inject(CartService);
 
-  /** Total number of units currently in the shopping cart. */
+  /** Number of units currently in the cart. */
   protected readonly cartItemCount = this.cartService.itemCount;
+
+  /** Controls the visibility of the simulated account sidebar. */
+  protected readonly accountOpen = signal(false);
+
+  /** Main product categories available in the marketplace. */
+  protected readonly categories: StoreCategory[] = [
+    { label: 'Belleza', slug: 'beauty', icon: '✳' },
+    { label: 'Hogar', slug: 'home-decoration', icon: '⌂' },
+    { label: 'Moda', slug: 'mens-shirts', icon: '◇' },
+    { label: 'Tecnología', slug: 'smartphones', icon: '▣' },
+    { label: 'Accesorios', slug: 'womens-bags', icon: '◈' },
+    { label: 'Deporte', slug: 'sports-accessories', icon: '◎' },
+    { label: 'Alimentación', slug: 'groceries', icon: '✿' },
+    { label: 'Vehículos', slug: 'vehicle', icon: '↗' },
+  ];
+
+  /** Opens the account sidebar. */
+  protected openAccount(): void {
+    this.accountOpen.set(true);
+  }
+
+  /** Closes the account sidebar. */
+  protected closeAccount(): void {
+    this.accountOpen.set(false);
+  }
 }

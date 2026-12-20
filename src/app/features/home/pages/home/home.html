@@ -3,129 +3,140 @@
     <div class="home__hero-content">
       <span class="home__eyebrow">
         <span class="home__eyebrow-dot"></span>
-        TU TIENDA DE TECNOLOGÍA
+        DESCUBRE DOOMY
       </span>
 
       <h1>
-        La tecnología que buscas.
-        <span>Al mejor precio.</span>
+        Las cosas que te gustan.
+        <span>En un mismo lugar.</span>
       </h1>
 
       <p class="home__description">
-        Descubre dispositivos, accesorios y productos tecnológicos seleccionados para acompañarte en
-        tu día a día.
+        Encuentra eso que llevas tiempo buscando, descubre algo nuevo y disfruta explorando. Tu
+        próximo favorito está más cerca de lo que piensas.
       </p>
 
-      <div class="home__actions">
-        <a class="home__primary-button" routerLink="/catalog">
-          Explorar catálogo
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <a class="home__secondary-button" routerLink="/catalog"> Ver productos </a>
-      </div>
+      <a class="home__primary-button" routerLink="/catalog">
+        Explorar productos
+        <span aria-hidden="true">→</span>
+      </a>
 
       <div class="home__trust">
-        <div class="home__trust-item">
-          <span class="home__trust-icon">✓</span>
-          <span>Compra sencilla</span>
-        </div>
-
-        <div class="home__trust-item">
-          <span class="home__trust-icon">✓</span>
-          <span>Productos seleccionados</span>
-        </div>
-
-        <div class="home__trust-item">
-          <span class="home__trust-icon">✓</span>
-          <span>Experiencia segura</span>
-        </div>
+        <span><span aria-hidden="true">✓</span> Un catálogo para todos</span>
+        <span><span aria-hidden="true">✓</span> Descubre nuevas ideas</span>
       </div>
     </div>
 
-    <div class="home__hero-visual" aria-hidden="true">
-      <div class="home__visual-glow"></div>
+    <div class="home__hero-art" aria-hidden="true">
+      <div class="home__art-circle home__art-circle--back"></div>
+      <div class="home__art-circle home__art-circle--front"></div>
 
-      <div class="home__visual-card home__visual-card--back">
-        <span class="home__visual-label">TECHMARKET</span>
-        <span class="home__visual-decoration">✳</span>
+      <div class="home__art-card home__art-card--purple">
+        <span>PARA TI</span>
+        <strong>✳</strong>
       </div>
 
-      <div class="home__visual-card home__visual-card--main">
-        <div class="home__visual-top">
-          <span>NEW COLLECTION</span>
-          <span class="home__visual-status"></span>
-        </div>
+      <div class="home__art-card home__art-card--yellow">
+        <span>NEW</span>
+        <strong>✦</strong>
+      </div>
 
-        <div class="home__device">
-          <div class="home__device-screen">
-            <div class="home__device-camera"></div>
-            <div class="home__device-wallpaper">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
+      <div class="home__art-card home__art-card--main">
+        <div class="home__art-product">
+          <span class="home__art-product-shape"></span>
+          <span class="home__art-product-detail"></span>
         </div>
-
-        <div class="home__visual-bottom">
-          <div>
-            <strong>Discover more.</strong>
-            <span>Technology for everyone.</span>
-          </div>
-          <span class="home__visual-arrow">↗</span>
+        <div class="home__art-caption">
+          <span>Algo especial</span>
+          <strong>Te está esperando.</strong>
         </div>
       </div>
 
-      <div class="home__floating-note">
-        <span class="home__floating-icon">✦</span>
-        <div>
-          <strong>Encuentra lo que necesitas</strong>
-          <span>Todo en un mismo lugar</span>
-        </div>
-      </div>
+      <span class="home__art-spark home__art-spark--one">✳</span>
+      <span class="home__art-spark home__art-spark--two">✦</span>
     </div>
   </div>
 
-  <section class="home__benefits" aria-label="Ventajas de TechMarket">
-    <article class="home__benefit">
-      <span class="home__benefit-icon">⌕</span>
+  <section class="home__categories" aria-labelledby="home-categories-title">
+    <div class="home__section-heading">
       <div>
-        <h2>Descubre</h2>
-        <p>Explora un catálogo variado de tecnología.</p>
+        <span class="home__section-eyebrow">UN MUNDO DE POSIBILIDADES</span>
+        <h2 id="home-categories-title">¿Qué te apetece descubrir?</h2>
       </div>
-    </article>
-
-    <article class="home__benefit">
-      <span class="home__benefit-icon">◇</span>
-      <div>
-        <h2>Compara</h2>
-        <p>Encuentra el producto que mejor encaja contigo.</p>
-      </div>
-    </article>
-
-    <article class="home__benefit">
-      <span class="home__benefit-icon">↗</span>
-      <div>
-        <h2>Compra</h2>
-        <p>Simula tu compra de forma sencilla y rápida.</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="home__discover">
-    <div>
-      <span class="home__section-eyebrow">EMPIEZA A EXPLORAR</span>
-      <h2>Todo lo que necesitas, a un clic.</h2>
-      <p>
-        Navega por nuestro catálogo, descubre nuevos productos y encuentra tu próximo dispositivo
-        favorito.
-      </p>
+      <a routerLink="/catalog">Ver todos los productos <span aria-hidden="true">→</span></a>
     </div>
 
-    <a routerLink="/catalog" class="home__discover-link">
-      Ir al catálogo
-      <span aria-hidden="true">→</span>
+    <div class="home__category-grid">
+      <a
+        class="home__category home__category--beauty"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'beauty' }"
+      >
+        <span class="home__category-icon">✳</span>
+        <strong>Belleza</strong>
+        <span>Pequeños cuidados</span>
+      </a>
+
+      <a
+        class="home__category home__category--home"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'home-decoration' }"
+      >
+        <span class="home__category-icon">⌂</span>
+        <strong>Hogar</strong>
+        <span>Ideas para tu espacio</span>
+      </a>
+
+      <a
+        class="home__category home__category--fashion"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'mens-shirts' }"
+      >
+        <span class="home__category-icon">◇</span>
+        <strong>Moda</strong>
+        <span>Tu propio estilo</span>
+      </a>
+
+      <a
+        class="home__category home__category--tech"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'smartphones' }"
+      >
+        <span class="home__category-icon">▣</span>
+        <strong>Tecnología</strong>
+        <span>Para estar conectado</span>
+      </a>
+
+      <a
+        class="home__category home__category--sport"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'sports-accessories' }"
+      >
+        <span class="home__category-icon">◎</span>
+        <strong>Deporte</strong>
+        <span>Muévete a tu manera</span>
+      </a>
+
+      <a
+        class="home__category home__category--food"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: 'groceries' }"
+      >
+        <span class="home__category-icon">✿</span>
+        <strong>Alimentación</strong>
+        <span>Para cada día</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="home__bottom">
+    <div>
+      <span class="home__section-eyebrow">TU PRÓXIMO DESCUBRIMIENTO</span>
+      <h2>Siempre hay algo nuevo por encontrar.</h2>
+      <p>Explora todas las categorías y déjate sorprender por lo que tenemos preparado.</p>
+    </div>
+    <a routerLink="/catalog" class="home__bottom-link">
+      Explorar Doomy <span aria-hidden="true">→</span>
     </a>
   </section>
 </section>

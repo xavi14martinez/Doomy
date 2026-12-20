@@ -1,50 +1,138 @@
 <header class="store-header">
-  <div class="store-header__inner">
-    <a class="store-header__brand" routerLink="/" aria-label="TechMarket - Inicio">
-      <span class="store-header__brand-mark">T</span>
-      <span class="store-header__brand-copy">
-        <span class="store-header__brand-name">TechMarket</span>
-        <span class="store-header__brand-tagline">Technology for everyone</span>
-      </span>
-    </a>
-
-    <nav class="store-header__navigation" aria-label="Navegación principal">
-      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-        Inicio
+  <div class="store-header__top">
+    <div class="store-header__top-inner">
+      <a class="store-header__brand" routerLink="/" aria-label="Doomy, inicio">
+        <span class="store-header__brand-mark">d</span>
+        <span class="store-header__brand-name">doomy<span>.</span></span>
       </a>
 
-      <a routerLink="/catalog" routerLinkActive="is-active"> Catálogo </a>
+      <div class="store-header__actions">
+        <button
+          class="store-header__account"
+          type="button"
+          aria-label="Abrir mi cuenta"
+          [attr.aria-expanded]="accountOpen()"
+          (click)="openAccount()"
+        >
+          <span class="store-header__avatar">A</span>
+          <span class="store-header__account-copy">
+            <span class="store-header__account-greeting">Hola, Alex</span>
+            <strong>Mi cuenta</strong>
+          </span>
+          <span class="store-header__chevron" aria-hidden="true">⌄</span>
+        </button>
+
+        <a
+          class="store-header__cart"
+          routerLink="/cart"
+          routerLinkActive="store-header__cart--active"
+          aria-label="Ir al carrito"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="20" r="1.3" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.3" fill="currentColor" />
+          </svg>
+          <span>Carrito</span>
+          @if (cartItemCount() > 0) {
+          <span class="store-header__cart-count">{{ cartItemCount() }}</span>
+          }
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="store-header__categories" aria-label="Categorías de productos">
+    <div class="store-header__categories-inner">
+      @for (category of categories; track category.slug) {
+      <a
+        class="store-header__category"
+        [routerLink]="['/catalog']"
+        [queryParams]="{ category: category.slug }"
+      >
+        <span aria-hidden="true">{{ category.icon }}</span>
+        {{ category.label }}
+      </a>
+      }
+      <a class="store-header__category store-header__category--all" routerLink="/catalog">
+        Ver todo <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+@if (accountOpen()) {
+<div class="account-overlay" (click)="closeAccount()">
+  <aside
+    class="account-sidebar"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mi cuenta"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="account-sidebar__header">
+      <div>
+        <span class="account-sidebar__eyebrow">TU ESPACIO DOOMY</span>
+        <h2>Mi cuenta</h2>
+      </div>
+      <button
+        class="account-sidebar__close"
+        type="button"
+        aria-label="Cerrar menú de cuenta"
+        (click)="closeAccount()"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="account-sidebar__profile">
+      <span class="account-sidebar__avatar">A</span>
+      <div>
+        <strong>Alex Morgan</strong>
+        <span>alex.morgan@example.com</span>
+      </div>
+      <span class="account-sidebar__demo">DEMO</span>
+    </div>
+
+    <nav class="account-sidebar__navigation" aria-label="Opciones de cuenta">
+      <a routerLink="/orders" (click)="closeAccount()">
+        <span class="account-sidebar__item-icon">▤</span>
+        <span>
+          <strong>Mis pedidos</strong>
+          <small>Consulta tus compras</small>
+        </span>
+        <span class="account-sidebar__arrow">→</span>
+      </a>
+
+      <a routerLink="/profile" (click)="closeAccount()">
+        <span class="account-sidebar__item-icon">♙</span>
+        <span>
+          <strong>Mi perfil</strong>
+          <small>Tus datos personales</small>
+        </span>
+        <span class="account-sidebar__arrow">→</span>
+      </a>
+
+      <a routerLink="/settings" (click)="closeAccount()">
+        <span class="account-sidebar__item-icon">⚙</span>
+        <span>
+          <strong>Configuración</strong>
+          <small>Preferencias de tu cuenta</small>
+        </span>
+        <span class="account-sidebar__arrow">→</span>
+      </a>
     </nav>
 
-    <a
-      class="store-header__cart-link"
-      routerLink="/cart"
-      routerLinkActive="is-active"
-      aria-label="Ir al carrito"
-    >
-      <svg
-        class="store-header__cart-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="9" cy="21" r="1" />
-        <circle cx="20" cy="21" r="1" />
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-      </svg>
-
-      <span class="store-header__cart-label">Carrito</span>
-
-      @if (cartItemCount() > 0) {
-      <span class="store-header__cart-count" aria-label="Unidades en el carrito">
-        {{ cartItemCount() }}
-      </span>
-      }
-    </a>
-  </div>
-</header>
+    <div class="account-sidebar__footer">
+      <span>Estás utilizando una cuenta de demostración.</span>
+      <a routerLink="/catalog" (click)="closeAccount()">Seguir explorando Doomy</a>
+    </div>
+  </aside>
+</div>
+}
