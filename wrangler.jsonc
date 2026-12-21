@@ -1,11 +1,11 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "product-list-angular",
+  "name": "doomy",
   "compatibility_date": "2026-12-19",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
-    "directory": "./dist/product_list/browser",
+    "directory": "./dist/doomy/browser",
     "not_found_handling": "single-page-application",
   },
 }
