@@ -54,8 +54,8 @@ describe('StoreHeader', () => {
   it('should render the account button before the cart button', () => {
     const actions: HTMLElement = fixture.nativeElement.querySelector('.store-header__actions');
 
-    expect(actions.children[0].tagName.toLowerCase()).toBe('app-account-button');
-    expect(actions.children[1].tagName.toLowerCase()).toBe('app-cart-button');
+    expect(actions.children[0].tagName.toLowerCase()).toBe('app-cart-button');
+    expect(actions.children[1].tagName.toLowerCase()).toBe('app-account-button');
   });
 
   it('should provide a cart link', () => {
@@ -77,17 +77,20 @@ describe('StoreHeader', () => {
     expect(fixture.nativeElement.querySelector('.store-header__cart-count')).toBeNull();
   });
 
-  it('should open the simulated account sidebar', () => {
+  it('should open the account sidebar with the current customer information', () => {
     const accountButton: HTMLButtonElement =
       fixture.nativeElement.querySelector('.store-header__account');
 
     accountButton.click();
     fixture.detectChanges();
 
-    expect(
-      fixture.nativeElement.querySelector('app-account-sidebar .account-sidebar'),
-    ).not.toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('Alex Morgan');
+    const sidebar: HTMLElement = fixture.nativeElement.querySelector(
+      'app-account-sidebar .account-sidebar',
+    );
+
+    expect(sidebar).not.toBeNull();
+    expect(sidebar.textContent).toContain('Lucas Fernández Vidal');
+    expect(sidebar.textContent).toContain('lucas.fernandez@example.com');
     expect(accountButton.getAttribute('aria-expanded')).toBe('true');
   });
 

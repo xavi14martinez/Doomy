@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { PLATFORM_ID } from '@angular/core';
 
-import { EMPTY_USER_PROFILE, type UserProfile } from '../models/user-profile';
+import { DEMO_USER_PROFILE, type UserProfile } from '../models/user-profile';
 import { ProfileService } from './profile.service';
 
 describe('ProfileService', () => {
@@ -32,12 +32,17 @@ describe('ProfileService', () => {
     service = TestBed.inject(ProfileService);
   });
 
+  afterEach(() => {
+    localStorage.clear();
+    TestBed.resetTestingModule();
+  });
+
   it('should create the service', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should initialize with an empty profile', () => {
-    expect(service.profile()).toEqual(EMPTY_USER_PROFILE);
+  it('should initialize with the demo customer profile', () => {
+    expect(service.profile()).toEqual(DEMO_USER_PROFILE);
   });
 
   it('should update the customer profile', () => {
@@ -71,7 +76,7 @@ describe('ProfileService', () => {
     expect(restoredService.profile()).toEqual(profile);
   });
 
-  it('should ignore malformed profile data', () => {
+  it('should fall back to the demo profile when stored data is malformed', () => {
     localStorage.setItem('doomy-profile', JSON.stringify({ firstName: 123 }));
 
     TestBed.resetTestingModule();
@@ -81,7 +86,7 @@ describe('ProfileService', () => {
 
     const restoredService = TestBed.inject(ProfileService);
 
-    expect(restoredService.profile()).toEqual(EMPTY_USER_PROFILE);
+    expect(restoredService.profile()).toEqual(DEMO_USER_PROFILE);
   });
 
   it('should derive the full customer name', () => {
@@ -96,8 +101,8 @@ describe('ProfileService', () => {
     expect(service.initials()).toBe('AM');
   });
 
-  it('should return default initials when the profile is empty', () => {
-    expect(service.initials()).toBe('U');
+  it('should derive initials from the demo customer profile by default', () => {
+    expect(service.initials()).toBe('LF');
   });
 
   it('should trim profile values before persisting them', () => {

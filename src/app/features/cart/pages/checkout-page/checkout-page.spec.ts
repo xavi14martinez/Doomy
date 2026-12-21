@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { ProfileService } from '../../../account/services/profile.service';
 import type { Product } from '../../../products/models/product';
 import { OrderService } from '../../../orders/services/order.service';
 import { CartService } from '../../services/cart.service';
@@ -10,6 +11,7 @@ describe('CheckoutPage', () => {
   let fixture: ComponentFixture<CheckoutPage>;
   let cartService: CartService;
   let orderService: OrderService;
+  let profileService: ProfileService;
 
   const validAddress = {
     fullName: 'Alex Morgan',
@@ -77,6 +79,7 @@ describe('CheckoutPage', () => {
 
     cartService = TestBed.inject(CartService);
     orderService = TestBed.inject(OrderService);
+    profileService = TestBed.inject(ProfileService);
 
     fixture = TestBed.createComponent(CheckoutPage);
     fixture.detectChanges();
@@ -110,6 +113,33 @@ describe('CheckoutPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Dirección de envío');
   });
 
+  it('should prefill the delivery form with the saved customer profile', async () => {
+    cartService.addItem(createProduct());
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const profile = profileService.profile();
+
+    const expectedAddress = {
+      fullName: `${profile.firstName} ${profile.lastName}`.trim(),
+      street: profile.address.street,
+      city: profile.address.city,
+      postalCode: profile.address.postalCode,
+      province: profile.address.province,
+      phone: profile.phone || profile.address.phone,
+    };
+
+    for (const [name, value] of Object.entries(expectedAddress)) {
+      const input: HTMLInputElement = fixture.nativeElement.querySelector(
+        `app-checkout-address-form [name="${name}"]`,
+      );
+
+      expect(input.value).toBe(value);
+    }
+  });
+
   it('should display the cart summary', async () => {
     cartService.addItem(createProduct());
 
@@ -136,6 +166,21 @@ describe('CheckoutPage', () => {
     expect(orderService.orders()[0].items[0].quantity).toBe(2);
     expect(orderService.orders()[0].address.fullName).toBe('Alex Morgan');
     expect(cartService.items()).toEqual([]);
+  });
+
+  it('should not modify the saved profile when the checkout address is edited', async () => {
+    cartService.addItem(createProduct());
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const originalProfile = structuredClone(profileService.profile());
+
+    await setAddressField('street', '456 Different Street');
+
+    expect(profileService.profile()).toEqual(originalProfile);
+    expect(profileService.profile().address.street).not.toBe('456 Different Street');
   });
 
   it('should display the order confirmation after a successful checkout', async () => {

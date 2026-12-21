@@ -24,11 +24,11 @@
     </div>
 
     <div class="account-sidebar__profile">
-      <span class="account-sidebar__avatar">A</span>
+      <span class="account-sidebar__avatar">{{ initials() }}</span>
 
       <div>
-        <strong>Alex Morgan</strong>
-        <span>alex.morgan@example.com</span>
+        <strong>{{ profile().firstName }} {{ profile().lastName }}</strong>
+        <span>{{ profile().email }}</span>
       </div>
 
       <span class="account-sidebar__demo">DEMO</span>

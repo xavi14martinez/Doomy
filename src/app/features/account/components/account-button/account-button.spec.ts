@@ -7,6 +7,8 @@ describe('AccountButton', () => {
   let component: AccountButton;
 
   beforeEach(async () => {
+    localStorage.clear();
+
     await TestBed.configureTestingModule({
       imports: [AccountButton],
     }).compileComponents();
@@ -16,13 +18,23 @@ describe('AccountButton', () => {
     fixture.detectChanges();
   });
 
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it('should create the component', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the simulated account information', () => {
-    expect(fixture.nativeElement.textContent).toContain('Hola, Alex');
-    expect(fixture.nativeElement.textContent).toContain('Mi cuenta');
+  it('should display the current customer information', () => {
+    const text = fixture.nativeElement.textContent;
+
+    expect(text).toContain('Hola, Lucas');
+    expect(text).toContain('Mi cuenta');
+
+    const avatar: HTMLElement = fixture.nativeElement.querySelector('.store-header__avatar');
+
+    expect(avatar.textContent.trim()).toBe('LF');
   });
 
   it('should expose the collapsed state by default', () => {

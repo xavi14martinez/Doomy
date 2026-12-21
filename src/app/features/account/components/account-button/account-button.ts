@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+
+import { ProfileService } from '../../services/profile.service';
 
 /**
  * Displays the account access button in the marketplace header.
- * Account visibility and navigation are managed by the parent component.
+ * Customer identity is provided by the shared profile service.
  */
 @Component({
   selector: 'app-account-button',
@@ -12,11 +14,19 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountButton {
+  private readonly profileService = inject(ProfileService);
+
   /** Indicates whether the account sidebar is currently open. */
   expanded = input(false);
 
   /** Notifies the parent when the user requests account access. */
   clicked = output<void>();
+
+  /** Current customer identity displayed in the header. */
+  protected readonly fullName = this.profileService.fullName;
+
+  /** Current customer initials displayed in the avatar. */
+  protected readonly initials = this.profileService.initials;
 
   /** Emits the account access request. */
   protected openAccount(): void {

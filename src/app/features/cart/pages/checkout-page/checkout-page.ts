@@ -2,6 +2,7 @@ import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { ProfileService } from '../../../account/services/profile.service';
 import { CartEmptyState } from '../../components/cart-empty-state/cart-empty-state';
 import { CheckoutAddressForm } from '../../components/checkout-address-form/checkout-address-form';
 import { CheckoutOrderSummary } from '../../components/checkout-order-summary/checkout-order-summary';
@@ -9,19 +10,9 @@ import { CartService } from '../../services/cart.service';
 import type { Order, ShippingAddress } from '../../../orders/models/order';
 import { OrderService } from '../../../orders/services/order.service';
 
-/** Initial values for the simulated delivery form. */
-const EMPTY_ADDRESS: ShippingAddress = {
-  fullName: '',
-  street: '',
-  city: '',
-  postalCode: '',
-  province: '',
-  phone: '',
-};
-
 /**
  * Coordinates checkout and displays the resulting order confirmation.
- * Address collection and order summary presentation are delegated to child components.
+ * The customer's saved profile provides the initial delivery address.
  */
 @Component({
   selector: 'app-checkout-page',
@@ -37,17 +28,37 @@ export class CheckoutPage {
   /** Service responsible for order creation and persistence. */
   private readonly orderService = inject(OrderService);
 
+  /** Saved customer information used to prefill the checkout form. */
+  private readonly profileService = inject(ProfileService);
+
   /** Current cart contents. */
   protected readonly items = this.cartService.items;
 
   /** Current cart subtotal. */
   protected readonly subtotal = this.cartService.subtotal;
 
-  /** Delivery details supplied by the address form. */
-  protected readonly address: ShippingAddress = { ...EMPTY_ADDRESS };
+  /** Editable delivery address initialized from the customer's profile. */
+  protected readonly address: ShippingAddress = this.getInitialAddress();
 
   /** Order created after a successful checkout submission. */
   protected readonly createdOrder = signal<Order | null>(null);
+
+  /**
+   * Builds an independent address object from the saved customer profile.
+   * Checkout edits must not mutate the profile or its persisted address.
+   */
+  private getInitialAddress(): ShippingAddress {
+    const profile = this.profileService.profile();
+
+    return {
+      fullName: `${profile.firstName} ${profile.lastName}`.trim(),
+      street: profile.address.street,
+      city: profile.address.city,
+      postalCode: profile.address.postalCode,
+      province: profile.address.province,
+      phone: profile.phone || profile.address.phone,
+    };
+  }
 
   /**
    * Creates an order from the current cart and clears it after success.
@@ -55,7 +66,7 @@ export class CheckoutPage {
    * @param address Validated delivery address.
    */
   protected placeOrder(address: ShippingAddress): void {
-    const order = this.orderService.createOrder(this.items(), address);
+    const order = this.orderService.createOrder(this.items(), { ...address });
 
     if (!order) {
       return;

@@ -42,12 +42,20 @@ describe('AccountSidebar', () => {
     expect(fixture.nativeElement.querySelector('.account-sidebar')).toBeNull();
   });
 
-  it('should render the simulated account when it is open', () => {
+  it('should render the current demo customer when it is open', () => {
     fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.account-sidebar')).not.toBeNull();
-    expect(fixture.nativeElement.textContent).toContain('Alex Morgan');
+    const sidebar: HTMLElement | null = fixture.nativeElement.querySelector('.account-sidebar');
+    const avatar: HTMLElement | null = fixture.nativeElement.querySelector(
+      '.account-sidebar__avatar',
+    );
+
+    expect(sidebar).not.toBeNull();
+    expect(sidebar?.textContent).toContain('Lucas Fernández Vidal');
+    expect(sidebar?.textContent).toContain('lucas.fernandez@example.com');
+    expect(avatar).not.toBeNull();
+    expect(avatar?.textContent?.trim()).toBe('LF');
   });
 
   it('should display the account navigation options', () => {

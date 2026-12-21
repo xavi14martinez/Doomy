@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { ProfileService } from '../../services/profile.service';
+
 /**
- * Displays the simulated user's account options in a slide-in sidebar.
- * Authentication and account data are intentionally mocked in this demo.
+ * Displays the customer's account options in a slide-in sidebar.
+ * Customer information is shared with the profile and checkout features.
  */
 @Component({
   selector: 'app-account-sidebar',
@@ -14,11 +16,19 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountSidebar {
+  private readonly profileService = inject(ProfileService);
+
   /** Controls whether the sidebar is visible. */
   open = input(false);
 
   /** Notifies the parent when the sidebar should close. */
   closed = output<void>();
+
+  /** Current customer profile information. */
+  protected readonly profile = this.profileService.profile;
+
+  /** Current customer initials displayed in the avatar. */
+  protected readonly initials = this.profileService.initials;
 
   /** Requests the parent to close the sidebar. */
   protected close(): void {

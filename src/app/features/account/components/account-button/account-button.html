@@ -5,10 +5,10 @@
   [attr.aria-expanded]="expanded()"
   (click)="openAccount()"
 >
-  <span class="store-header__avatar">A</span>
+  <span class="store-header__avatar">{{ initials() }}</span>
 
   <span class="store-header__account-copy">
-    <span class="store-header__account-greeting">Hola, Alex</span>
+    <span class="store-header__account-greeting">Hola, {{ fullName().split(' ')[0] }}</span>
     <strong>Mi cuenta</strong>
   </span>
 
