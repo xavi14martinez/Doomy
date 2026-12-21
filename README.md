@@ -1,4 +1,3 @@
-
 # Doomy — Online Store Demo
 
 [![CI](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml/badge.svg)](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml)
@@ -129,23 +128,23 @@ playwright.config.ts
 
 ## Tech stack
 
-| Technology | Purpose |
-| --- | --- |
-| Angular 22 | Frontend framework |
-| TypeScript 6 | Application language |
-| RxJS | Reactive programming |
-| Angular Signals | Reactive state management |
-| Angular httpResource | HTTP data fetching |
-| DummyJSON | External product API |
-| jsPDF | PDF document generation |
-| Vitest | Unit testing |
-| Playwright | End-to-end testing |
-| axe-core | Automated accessibility testing |
-| ESLint | Static analysis |
-| Prettier | Code formatting |
-| GitHub Actions | Continuous integration |
-| Wrangler | Cloudflare development and deployment |
-| Cloudflare Workers | Application hosting |
+| Technology           | Purpose                               |
+| -------------------- | ------------------------------------- |
+| Angular 22           | Frontend framework                    |
+| TypeScript 6         | Application language                  |
+| RxJS                 | Reactive programming                  |
+| Angular Signals      | Reactive state management             |
+| Angular httpResource | HTTP data fetching                    |
+| DummyJSON            | External product API                  |
+| jsPDF                | PDF document generation               |
+| Vitest               | Unit testing                          |
+| Playwright           | End-to-end testing                    |
+| axe-core             | Automated accessibility testing       |
+| ESLint               | Static analysis                       |
+| Prettier             | Code formatting                       |
+| GitHub Actions       | Continuous integration                |
+| Wrangler             | Cloudflare development and deployment |
+| Cloudflare Workers   | Application hosting                   |
 
 ## Getting started
 
