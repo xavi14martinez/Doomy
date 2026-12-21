@@ -1,0 +1,214 @@
+<section class="profile-page" aria-labelledby="profile-title">
+  <header class="profile-page__header">
+    <div>
+      <span class="profile-page__eyebrow">TU CUENTA DOOMY</span>
+      <h1 id="profile-title">Mi perfil</h1>
+      <p>Gestiona tus datos personales y tu dirección de envío.</p>
+    </div>
+
+    <a class="profile-page__orders-link" routerLink="/orders">
+      Mis pedidos
+      <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="profile-page__overview">
+    <article class="profile-page__welcome">
+      <div class="profile-page__avatar" aria-hidden="true">
+        {{ profile.firstName.charAt(0) }}{{ profile.lastName.charAt(0) }}
+      </div>
+
+      <div>
+        <span class="profile-page__welcome-label">TU ESPACIO PERSONAL</span>
+        <h2>{{ profile.firstName || '¡Hola!' }} {{ profile.lastName }}</h2>
+        <p>{{ profile.email || 'Completa tus datos para personalizar tu cuenta.' }}</p>
+      </div>
+    </article>
+
+    <article class="profile-page__stat">
+      <span class="profile-page__stat-icon" aria-hidden="true">▤</span>
+      <div>
+        <strong>{{ orderCount() }}</strong>
+        <span>{{ orderCount() === 1 ? 'Pedido realizado' : 'Pedidos realizados' }}</span>
+      </div>
+      <a routerLink="/orders" aria-label="Consultar mis pedidos">→</a>
+    </article>
+  </div>
+
+  <form class="profile-page__form" #profileForm="ngForm" (ngSubmit)="saveProfile()">
+    <section class="profile-card" aria-labelledby="personal-title">
+      <div class="profile-card__header">
+        <div>
+          <span class="profile-card__eyebrow">INFORMACIÓN DE CUENTA</span>
+          <h2 id="personal-title">Datos personales</h2>
+          <p>Esta información se utilizará para identificar tus pedidos.</p>
+        </div>
+        <span class="profile-card__icon" aria-hidden="true">♙</span>
+      </div>
+
+      <div class="profile-fields">
+        <label class="profile-field">
+          <span>Nombre</span>
+          <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="profile.firstName"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="given-name"
+            required
+            minlength="2"
+            placeholder="Tu nombre"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Apellidos</span>
+          <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="profile.lastName"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="family-name"
+            required
+            minlength="2"
+            placeholder="Tus apellidos"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Correo electrónico</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="profile.email"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="email"
+            required
+            placeholder="nombre@ejemplo.com"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Teléfono</span>
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="profile.phone"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="tel"
+            required
+            pattern="[0-9 +()-]{9,16}"
+            placeholder="600 123 456"
+          />
+        </label>
+      </div>
+    </section>
+
+    <section class="profile-card" aria-labelledby="address-title">
+      <div class="profile-card__header">
+        <div>
+          <span class="profile-card__eyebrow">ENTREGAS</span>
+          <h2 id="address-title">Dirección predeterminada</h2>
+          <p>Guarda la dirección que utilizas habitualmente para tus compras.</p>
+        </div>
+        <span class="profile-card__icon" aria-hidden="true">⌖</span>
+      </div>
+
+      <div class="profile-fields">
+        <label class="profile-field profile-field--full">
+          <span>Nombre del destinatario</span>
+          <input
+            type="text"
+            name="addressFullName"
+            [(ngModel)]="profile.address.fullName"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="name"
+            required
+            placeholder="Nombre completo"
+          />
+        </label>
+
+        <label class="profile-field profile-field--full">
+          <span>Dirección</span>
+          <input
+            type="text"
+            name="street"
+            [(ngModel)]="profile.address.street"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="street-address"
+            required
+            placeholder="Calle, número, piso..."
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Ciudad</span>
+          <input
+            type="text"
+            name="city"
+            [(ngModel)]="profile.address.city"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="address-level2"
+            required
+            placeholder="Barcelona"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Código postal</span>
+          <input
+            type="text"
+            name="postalCode"
+            [(ngModel)]="profile.address.postalCode"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="postal-code"
+            required
+            pattern="[0-9]{5}"
+            maxlength="5"
+            placeholder="08001"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Provincia</span>
+          <input
+            type="text"
+            name="province"
+            [(ngModel)]="profile.address.province"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="address-level1"
+            required
+            placeholder="Barcelona"
+          />
+        </label>
+
+        <label class="profile-field">
+          <span>Teléfono de contacto</span>
+          <input
+            type="tel"
+            name="addressPhone"
+            [(ngModel)]="profile.address.phone"
+            (ngModelChange)="onProfileChange()"
+            autocomplete="tel"
+            required
+            pattern="[0-9 +()-]{9,16}"
+            placeholder="600 123 456"
+          />
+        </label>
+      </div>
+    </section>
+
+    <div class="profile-page__actions">
+      @if (saved()) {
+      <span class="profile-page__saved" role="status">
+        <span aria-hidden="true">✓</span>
+        Tus datos se han guardado correctamente.
+      </span>
+      }
+
+      <button class="profile-page__save" type="submit" [disabled]="profileForm.invalid">
+        Guardar cambios
+      </button>
+    </div>
+  </form>
+</section>

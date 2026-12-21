@@ -44,6 +44,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/account/pages/profile-page/profile-page').then(
+            (module) => module.ProfilePage,
+          ),
+      },
+      {
         path: 'orders',
         loadComponent: () =>
           import('./features/orders/pages/orders-page/orders-page').then(
