@@ -33,7 +33,7 @@
   place-items: center;
   border-radius: 50%;
   background: #eee8ff;
-  color: #7654d8;
+  color: #6941c6;
   font-weight: 800;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .store-header__account-greeting {
-  color: #9993a8;
+  color: #667085;
   font-size: 0.68rem;
 }
 
@@ -53,7 +53,7 @@
 
 .store-header__chevron {
   margin-left: 0.25rem;
-  color: #9993a8;
+  color: #667085;
 }
 
 @media (max-width: 600px) {
