@@ -86,7 +86,7 @@
   padding: 0.85rem 1.25rem;
   border: 0;
   border-radius: 0.75rem;
-  background: var(--color-primary);
+  background: #2860c4;
   color: white;
   font-size: 0.9rem;
   font-weight: 700;
@@ -95,7 +95,7 @@
 }
 
 .product-information__add-button:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background: #204fa5;
 }
 
 .product-information__add-button:disabled {
