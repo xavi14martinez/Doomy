@@ -90,4 +90,15 @@ describe('AlertMessage', () => {
 
     expect(fixture.nativeElement.querySelector('.alert')).toBeNull();
   });
+
+  it('should display the information icon for informational alerts', () => {
+    expect(fixture.nativeElement.querySelector('.alert__icon')?.textContent.trim()).toBe('i');
+  });
+
+  it('should not display the information icon for non-informational alerts', () => {
+    fixture.componentRef.setInput('type', 'success');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.alert__icon')).toBeNull();
+  });
 });

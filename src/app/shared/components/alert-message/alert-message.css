@@ -5,8 +5,7 @@
 .alert {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.85rem;
   padding: 1rem 1.25rem;
   border: 1px solid transparent;
   border-radius: var(--radius-md, 8px);
@@ -14,14 +13,29 @@
   line-height: 1.5;
 }
 
+.alert__icon {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 0.05rem;
+}
+
 .alert__content {
+  flex: 1;
   min-width: 0;
 }
 
 .alert__title {
   display: block;
   margin-bottom: 0.25rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .alert__message {
@@ -45,13 +59,12 @@
   opacity: 1;
 }
 
-/* Mantiene visible el indicador de foco para navegación mediante teclado. */
 .alert__close:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-/* Cada variante mantiene un contraste diferenciado y coherente con su significado. */
+/* Each alert type keeps a distinct accessible visual meaning. */
 .alert--info {
   color: #1e40af;
   background: #eff6ff;
@@ -74,4 +87,10 @@
   color: #991b1b;
   background: #fef2f2;
   border-color: #fecaca;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert__close {
+    transition: none;
+  }
 }

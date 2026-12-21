@@ -62,13 +62,15 @@
   background: #f7f9ff;
 }
 
+/* Keep settings sections aligned with the full-width profile layout. */
 .settings-page__content {
   display: grid;
-  max-width: 55rem;
+  width: 100%;
   gap: 1.25rem;
 }
 
 .settings-card {
+  min-width: 0;
   padding: 1.75rem;
   border: 1px solid #e8ebf2;
   border-radius: 1rem;
@@ -346,4 +348,18 @@
   .settings-option__switch::after {
     transition: none;
   }
+}
+
+/* Keeps the shared informational alert consistent with the settings layout. */
+.settings-page__content app-alert-message {
+  width: 100%;
+}
+
+.settings-information__caption {
+  display: block;
+  margin-top: 0.5rem;
+  color: #1e40af;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }

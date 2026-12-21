@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AlertMessage } from '../../../../shared/components/alert-message/alert-message';
 
 /** Local storage key used to persist customer settings. */
 const SETTINGS_STORAGE_KEY = 'doomy-settings';
@@ -26,7 +27,7 @@ const DEFAULT_PREFERENCES: SettingsPreferences = {
 @Component({
   selector: 'app-settings-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AlertMessage],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

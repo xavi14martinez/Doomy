@@ -55,10 +55,10 @@
         </label>
       </div>
 
-      <p class="settings-card__notice" role="note">
+      <app-alert-message type="info">
         Estas preferencias se guardan en este dispositivo. La cuenta de demostración no envía
         correos ni notificaciones reales.
-      </p>
+      </app-alert-message>
     </section>
 
     <section class="settings-card" aria-labelledby="account-title">
@@ -96,16 +96,12 @@
       </a>
     </section>
 
-    <section class="settings-information" aria-label="Información de la aplicación">
-      <span class="settings-information__icon" aria-hidden="true">ⓘ</span>
-      <div>
-        <strong>Acerca de Doomy</strong>
-        <p>
-          Estás utilizando una tienda de demostración. Tus preferencias, perfil, carrito y pedidos
-          se almacenan localmente en tu navegador.
-        </p>
-        <span>DOOMY · EXPERIENCIA DE DEMOSTRACIÓN</span>
-      </div>
-    </section>
+    <app-alert-message type="info" title="Acerca de Doomy">
+      Estás utilizando una tienda de demostración. Doomy es un proyecto de demostración: los
+      pedidos, las compras y los pagos son simulados. No se realizan transacciones reales. Tus
+      preferencias, perfil, carrito y pedidos se almacenan localmente en tu navegador.
+
+      <span class="settings-information__caption"> DOOMY · EXPERIENCIA DE DEMOSTRACIÓN </span>
+    </app-alert-message>
   </div>
 </section>
