@@ -18,14 +18,15 @@
     <span class="product-list__search-label">Categoría</span>
     <select
       class="product-list__category-select"
-      [value]="selectedCategory()"
       [disabled]="!!searchTerm().trim() || disabled()"
       (change)="onCategoryChange($event)"
     >
-      <option value="">Todas</option>
+      <option value="" [selected]="!selectedCategory()">Todas las categorías</option>
 
-      @for (category of categories(); track category) {
-      <option [value]="category">{{ category }}</option>
+      @for (category of sortedCategories(); track category) {
+      <option [value]="category" [selected]="category === selectedCategory()">
+        {{ getCategoryLabel(category) }}
+      </option>
       }
     </select>
 

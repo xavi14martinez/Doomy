@@ -1,0 +1,92 @@
+<section class="order-detail" aria-labelledby="order-detail-title">
+  <a routerLink="/orders" class="order-detail__back">← Volver a mis pedidos</a>
+
+  @if (order(); as currentOrder) {
+  <header class="order-detail__header">
+    <div>
+      <p class="order-detail__eyebrow">INFORMACIÓN DE COMPRA</p>
+      <h1 id="order-detail-title">Pedido {{ currentOrder.id }}</h1>
+      <p>Realizado el {{ currentOrder.createdAt | date: 'dd/MM/yyyy, HH:mm' }}</p>
+    </div>
+
+    <span
+      class="order-detail__status"
+      [class.order-detail__status--processing]="currentOrder.status === 'processing'"
+      [class.order-detail__status--shipped]="currentOrder.status === 'shipped'"
+      [class.order-detail__status--delivered]="currentOrder.status === 'delivered'"
+    >
+      {{ getStatusLabel(currentOrder.status) }}
+    </span>
+  </header>
+
+  <div class="order-detail__layout">
+    <div class="order-detail__main">
+      <section class="order-detail__panel" aria-labelledby="products-title">
+        <h2 id="products-title">Productos del pedido</h2>
+
+        <ul class="order-detail__items">
+          @for (item of currentOrder.items; track item.product.id) {
+          <li class="order-detail__item">
+            <img [src]="item.product.thumbnail" [alt]="item.product.title" loading="lazy" />
+
+            <div class="order-detail__item-information">
+              <strong>{{ item.product.title }}</strong>
+              <span>{{ item.quantity }} unidad{{ item.quantity === 1 ? '' : 'es' }}</span>
+              <span>{{ item.product.price | currency: 'USD' }} / unidad</span>
+            </div>
+
+            <strong class="order-detail__item-total">
+              {{ item.product.price * item.quantity | currency: 'USD' }}
+            </strong>
+          </li>
+          }
+        </ul>
+      </section>
+
+      <section class="order-detail__panel" aria-labelledby="address-title">
+        <h2 id="address-title">Dirección de envío</h2>
+
+        <address class="order-detail__address">
+          <strong>{{ currentOrder.address.fullName }}</strong>
+          <span>{{ currentOrder.address.street }}</span>
+          <span> {{ currentOrder.address.postalCode }} {{ currentOrder.address.city }} </span>
+          <span>{{ currentOrder.address.province }}</span>
+          <span>Teléfono: {{ currentOrder.address.phone }}</span>
+        </address>
+      </section>
+    </div>
+
+    <aside class="order-detail__summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumen del pedido</h2>
+
+      <div class="order-detail__summary-line">
+        <span>Productos</span>
+        <strong>{{ currentOrder.subtotal | currency: 'USD' }}</strong>
+      </div>
+
+      <div class="order-detail__summary-line">
+        <span>Envío</span>
+        <strong>
+          {{ currentOrder.shipping === 0 ? 'Gratis' : (currentOrder.shipping | currency: 'USD') }}
+        </strong>
+      </div>
+
+      <div class="order-detail__summary-total">
+        <span>Total pagado</span>
+        <strong>{{ currentOrder.total | currency: 'USD' }}</strong>
+      </div>
+
+      <button type="button" class="order-detail__invoice-button" (click)="downloadInvoice()">
+        <span aria-hidden="true">↓</span>
+        Descargar factura PDF
+      </button>
+    </aside>
+  </div>
+  } @else {
+  <div class="order-detail__not-found" role="status">
+    <h1 id="order-detail-title">Pedido no encontrado</h1>
+    <p>No existe ningún pedido con ese identificador en tu historial.</p>
+    <a routerLink="/orders">Volver a mis pedidos</a>
+  </div>
+  }
+</section>

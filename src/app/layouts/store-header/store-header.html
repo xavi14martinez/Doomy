@@ -1,0 +1,17 @@
+<header class="store-header">
+  <div class="store-header__top">
+    <div class="store-header__top-inner">
+      <a class="store-header__brand" routerLink="/">
+        <span class="store-header__brand-mark">d</span>
+        <span class="store-header__brand-name">doomy<span>.</span></span>
+      </a>
+
+      <div class="store-header__actions">
+        <app-cart-button [itemCount]="cartItemCount()" />
+        <app-account-button [expanded]="accountOpen()" (clicked)="openAccount()" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<app-account-sidebar [open]="accountOpen()" (closed)="closeAccount()" />

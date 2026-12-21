@@ -1,0 +1,91 @@
+<form #addressForm="ngForm" class="checkout__form" (ngSubmit)="submitAddress(addressForm.valid)">
+  <section class="checkout__section" aria-labelledby="shipping-title">
+    <h2 id="shipping-title">Dirección de envío</h2>
+
+    <div class="checkout__fields">
+      <label class="checkout__field checkout__field--full">
+        <span>Nombre completo</span>
+        <input
+          type="text"
+          name="fullName"
+          [(ngModel)]="address.fullName"
+          autocomplete="name"
+          required
+          minlength="3"
+          placeholder="Alex Morgan"
+        />
+      </label>
+
+      <label class="checkout__field checkout__field--full">
+        <span>Dirección</span>
+        <input
+          type="text"
+          name="street"
+          [(ngModel)]="address.street"
+          autocomplete="address-line1"
+          required
+          placeholder="Calle, número, piso..."
+        />
+      </label>
+
+      <label class="checkout__field">
+        <span>Ciudad</span>
+        <input
+          type="text"
+          name="city"
+          [(ngModel)]="address.city"
+          autocomplete="address-level2"
+          required
+          placeholder="Barcelona"
+        />
+      </label>
+
+      <label class="checkout__field">
+        <span>Código postal</span>
+        <input
+          type="text"
+          name="postalCode"
+          [(ngModel)]="address.postalCode"
+          autocomplete="postal-code"
+          required
+          pattern="[0-9]{5}"
+          maxlength="5"
+          placeholder="08001"
+        />
+      </label>
+
+      <label class="checkout__field">
+        <span>Provincia</span>
+        <input
+          type="text"
+          name="province"
+          [(ngModel)]="address.province"
+          autocomplete="address-level1"
+          required
+          placeholder="Barcelona"
+        />
+      </label>
+
+      <label class="checkout__field">
+        <span>Teléfono</span>
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="address.phone"
+          autocomplete="tel"
+          required
+          pattern="[0-9 +()-]{9,16}"
+          placeholder="600 123 456"
+        />
+      </label>
+    </div>
+  </section>
+
+  <p class="checkout__demo-note">
+    Esta es una compra de demostración. No se realizará ningún cobro.
+  </p>
+
+  <button class="checkout__submit" type="submit" [disabled]="addressForm.invalid">
+    Confirmar pedido
+  </button>
+</form>

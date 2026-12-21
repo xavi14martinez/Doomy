@@ -1,0 +1,73 @@
+:host {
+  display: inline-flex;
+}
+
+.store-header__account {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.55rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: #29243b;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.store-header__account:hover {
+  background: #f7f4ff;
+}
+
+.store-header__account:focus-visible {
+  outline: 3px solid #c6b3ff;
+  outline-offset: 3px;
+}
+
+.store-header__avatar {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee8ff;
+  color: #6941c6;
+  font-weight: 800;
+}
+
+.store-header__account-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.store-header__account-greeting {
+  color: #667085;
+  font-size: 0.68rem;
+}
+
+.store-header__account-copy strong {
+  font-size: 0.8rem;
+}
+
+.store-header__chevron {
+  margin-left: 0.25rem;
+  color: #667085;
+}
+
+@media (max-width: 600px) {
+  .store-header__account-copy,
+  .store-header__chevron {
+    display: none;
+  }
+
+  .store-header__account {
+    padding: 0.2rem;
+  }
+
+  .store-header__avatar {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}

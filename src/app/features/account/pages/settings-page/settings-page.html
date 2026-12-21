@@ -1,0 +1,107 @@
+<section class="settings-page" aria-labelledby="settings-title">
+  <header class="settings-page__header">
+    <div>
+      <span class="settings-page__eyebrow">TU CUENTA DOOMY</span>
+      <h1 id="settings-title">Configuración</h1>
+      <p>Personaliza tus preferencias y gestiona tu experiencia en Doomy.</p>
+    </div>
+
+    <a class="settings-page__profile-link" routerLink="/profile">
+      Mi perfil
+      <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="settings-page__content">
+    <section class="settings-card" aria-labelledby="communication-title">
+      <div class="settings-card__header">
+        <div class="settings-card__icon" aria-hidden="true">♧</div>
+        <div>
+          <span class="settings-card__eyebrow">COMUNICACIÓN</span>
+          <h2 id="communication-title">Preferencias de comunicación</h2>
+          <p>Elige qué tipo de comunicaciones te gustaría recibir.</p>
+        </div>
+      </div>
+
+      <div class="settings-options">
+        <label class="settings-option" for="order-updates">
+          <span class="settings-option__content">
+            <strong>Actualizaciones de pedidos</strong>
+            <small>Información sobre el estado y seguimiento de tus compras.</small>
+          </span>
+
+          <input
+            id="order-updates"
+            type="checkbox"
+            [checked]="preferences().orderUpdates"
+            (change)="updatePreference('orderUpdates', $event)"
+          />
+          <span class="settings-option__switch" aria-hidden="true"></span>
+        </label>
+
+        <label class="settings-option" for="promotional-emails">
+          <span class="settings-option__content">
+            <strong>Ofertas y novedades</strong>
+            <small>Promociones, descuentos y novedades de productos.</small>
+          </span>
+
+          <input
+            id="promotional-emails"
+            type="checkbox"
+            [checked]="preferences().promotionalEmails"
+            (change)="updatePreference('promotionalEmails', $event)"
+          />
+          <span class="settings-option__switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <app-alert-message type="info">
+        Estas preferencias se guardan en este dispositivo. La cuenta de demostración no envía
+        correos ni notificaciones reales.
+      </app-alert-message>
+    </section>
+
+    <section class="settings-card" aria-labelledby="account-title">
+      <div class="settings-card__header">
+        <div class="settings-card__icon settings-card__icon--purple" aria-hidden="true">♙</div>
+        <div>
+          <span class="settings-card__eyebrow">CUENTA</span>
+          <h2 id="account-title">Tu cuenta Doomy</h2>
+          <p>Consulta tus datos personales y la información de tu cuenta.</p>
+        </div>
+      </div>
+
+      <div class="settings-account">
+        <div>
+          <strong>Cuenta de demostración</strong>
+          <span>Sesión local sin autenticación externa.</span>
+        </div>
+        <span class="settings-account__badge">ACTIVA</span>
+      </div>
+
+      <a class="settings-card__link" routerLink="/profile">
+        <span>
+          <strong>Datos personales</strong>
+          <small>Modifica tu nombre, correo, teléfono y dirección.</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <a class="settings-card__link" routerLink="/orders">
+        <span>
+          <strong>Historial de pedidos</strong>
+          <small>Consulta tus compras y el estado de tus pedidos.</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <app-alert-message type="info" title="Acerca de Doomy">
+      Estás utilizando una tienda de demostración. Doomy es un proyecto de demostración: los
+      pedidos, las compras y los pagos son simulados. No se realizan transacciones reales. Tus
+      preferencias, perfil, carrito y pedidos se almacenan localmente en tu navegador.
+
+      <span class="settings-information__caption"> DOOMY · EXPERIENCIA DE DEMOSTRACIÓN </span>
+    </app-alert-message>
+  </div>
+</section>

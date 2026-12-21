@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.store-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.store-layout__notice {
+  width: min(100% - 3rem, 76rem);
+  margin: 1rem auto 0;
+}
+
+.store-layout__content {
+  width: 100%;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .store-layout__notice {
+    width: calc(100% - 1.25rem);
+  }
+}

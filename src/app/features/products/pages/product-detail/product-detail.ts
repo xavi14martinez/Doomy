@@ -1,19 +1,22 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
+import { CartService } from '../../../cart/services/cart.service';
+import { ProductGallery } from '../../components/product-gallery/product-gallery';
+import { ProductInformation } from '../../components/product-information/product-information';
+import type { ProductDetail as ProductDetailModel } from '../../models/product';
 import { ProductService } from '../../services/product.service';
 
 /**
  * Displays the information of a product selected from the catalogue.
- * Retrieves the product ID from the route and loads its details through ProductService.
+ * Coordinates product data, the image gallery and shopping cart actions.
  */
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, CurrencyPipe, DecimalPipe, Loader],
+  imports: [RouterLink, Loader, ProductGallery, ProductInformation],
   templateUrl: './product-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-detail.css',
@@ -25,10 +28,10 @@ export class ProductDetail {
   /** Product API service used to retrieve product details. */
   private readonly productService = inject(ProductService);
 
-  /**
-   * Converts the route product ID into a signal.
-   * Updates automatically when the route parameter changes.
-   */
+  /** Shared cart state used to add the selected product. */
+  private readonly cartService = inject(CartService);
+
+  /** Converts the route product ID into a signal. */
   private readonly productId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('id'))),
     { initialValue: null },
@@ -36,6 +39,9 @@ export class ProductDetail {
 
   /** Stores the URL of the image currently selected in the gallery. */
   protected readonly selectedImageUrl = signal<string | null>(null);
+
+  /** Feedback displayed after adding a product to the cart. */
+  protected readonly cartFeedback = signal('');
 
   /** Loads product details through the centralized product service. */
   protected readonly productResource = this.productService.productResource(this.productId);
@@ -45,10 +51,7 @@ export class ProductDetail {
     this.productResource.hasValue() ? this.productResource.value() : null,
   );
 
-  /**
-   * Returns the selected gallery image.
-   * Falls back to the product thumbnail when no valid selection exists.
-   */
+  /** Returns the selected gallery image or the product thumbnail as a fallback. */
   protected readonly selectedImage = computed(() => {
     const product = this.product();
     const selectedUrl = this.selectedImageUrl();
@@ -59,11 +62,6 @@ export class ProductDetail {
 
     return selectedUrl && product.images.includes(selectedUrl) ? selectedUrl : product.thumbnail;
   });
-
-  /** Updates the image displayed in the product gallery. */
-  protected selectImage(imageUrl: string): void {
-    this.selectedImageUrl.set(imageUrl);
-  }
 
   /** Indicates whether the product request is currently in progress. */
   protected readonly loading = computed(() => this.productResource.isLoading());
@@ -83,4 +81,25 @@ export class ProductDetail {
 
     return null;
   });
+
+  /**
+   * Updates the image displayed in the product gallery.
+   * @param imageUrl URL of the selected product image.
+   */
+  protected selectImage(imageUrl: string): void {
+    this.selectedImageUrl.set(imageUrl);
+  }
+
+  /**
+   * Adds one unit of the selected product to the shopping cart.
+   * @param product Product selected by the customer.
+   */
+  protected addToCart(product: ProductDetailModel): void {
+    if (product.stock <= 0) {
+      return;
+    }
+
+    this.cartService.addItem(product);
+    this.cartFeedback.set(`${product.title} se ha añadido al carrito.`);
+  }
 }

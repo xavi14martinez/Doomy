@@ -1,0 +1,136 @@
+:host {
+  display: block;
+}
+
+.checkout {
+  width: min(100% - 3rem, 76rem);
+  margin: 0 auto;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.checkout__header {
+  margin-bottom: 1.75rem;
+}
+
+.checkout__eyebrow {
+  margin: 0 0 0.4rem;
+  color: #477ce0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.checkout__header h1,
+.checkout__success h1 {
+  margin: 0;
+  color: #172033;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+}
+
+.checkout__header > p:last-child {
+  margin: 0.5rem 0 0;
+  color: #7a8497;
+  font-size: 0.9rem;
+}
+
+.checkout__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.checkout__success {
+  width: min(100%, 34rem);
+  margin: 2rem auto;
+  padding: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.checkout__success-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f7ed;
+  color: #16834a;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.checkout__success-description {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.checkout__order-reference,
+.checkout__success-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.checkout__order-reference strong,
+.checkout__success-total strong {
+  color: var(--color-text);
+  text-align: right;
+}
+
+.checkout__primary-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: filter 150ms ease;
+}
+
+.checkout__primary-link:hover {
+  filter: brightness(0.94);
+}
+
+.checkout__primary-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .checkout__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout {
+    width: min(100% - 1.25rem, 76rem);
+    padding: 1.75rem 0 2.5rem;
+  }
+
+  .checkout__success {
+    padding: 1.5rem;
+  }
+}

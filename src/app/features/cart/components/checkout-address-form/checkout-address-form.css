@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* Main address form card. */
+.checkout__form {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Address section heading. */
+.checkout__section h2 {
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+/* Two-column layout for the delivery address fields. */
+.checkout__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.checkout__field {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+/* Fields such as the full name and street use the entire row. */
+.checkout__field--full {
+  grid-column: 1 / -1;
+}
+
+.checkout__field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.checkout__field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.checkout__field input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.checkout__field input.ng-invalid.ng-touched {
+  border-color: #c24141;
+}
+
+/* Demo purchase disclaimer. */
+.checkout__demo-note {
+  margin: 1.5rem 0;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Full-width order confirmation action. */
+.checkout__submit {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    opacity 150ms ease,
+    filter 150ms ease;
+}
+
+.checkout__submit:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.checkout__submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.checkout__submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Stack the form fields on narrow screens. */
+@media (max-width: 600px) {
+  .checkout__form {
+    padding: 1.1rem;
+  }
+
+  .checkout__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout__field--full {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="store-layout">
+  <app-store-header />
+
+  <div class="store-layout__notice">
+    <app-alert-message type="info" title="Tienda de demostración">
+      Doomy es un proyecto de demostración. Los pedidos, las compras y los pagos son simulados. No
+      se realizan transacciones reales.
+    </app-alert-message>
+  </div>
+
+  <main class="store-layout__content">
+    <router-outlet />
+  </main>
+
+  <app-store-footer />
+</div>

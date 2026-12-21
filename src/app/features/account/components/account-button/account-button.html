@@ -1,0 +1,15 @@
+<button
+  class="store-header__account"
+  type="button"
+  [attr.aria-expanded]="expanded()"
+  (click)="openAccount()"
+>
+  <span class="store-header__avatar">{{ initials() }}</span>
+
+  <span class="store-header__account-copy">
+    <span class="store-header__account-greeting">Hola, {{ fullName().split(' ')[0] }}</span>
+    <strong>Mi cuenta</strong>
+  </span>
+
+  <span class="store-header__chevron" aria-hidden="true">⌄</span>
+</button>

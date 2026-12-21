@@ -1,0 +1,36 @@
+<section class="shopping-cart" aria-labelledby="shopping-cart-title">
+  <header class="shopping-cart__header">
+    <div>
+      <p class="shopping-cart__eyebrow">Tu compra</p>
+      <h1 id="shopping-cart-title">Carrito</h1>
+      <p class="shopping-cart__count" aria-live="polite">
+        {{ itemCount() }} {{ itemCount() === 1 ? 'unidad' : 'unidades' }}
+      </p>
+    </div>
+
+    @if (items().length > 0) {
+    <button type="button" class="shopping-cart__clear" (click)="clearCart()">Vaciar carrito</button>
+    }
+  </header>
+
+  @if (items().length === 0) {
+  <app-cart-empty-state />
+  } @else {
+  <div class="shopping-cart__layout">
+    <section class="shopping-cart__items-section" aria-label="Productos del carrito">
+      <ul class="shopping-cart__items">
+        @for (item of items(); track item.product.id) {
+        <app-cart-item
+          [item]="item"
+          (decrease)="decreaseQuantity($event)"
+          (increase)="increaseQuantity($event)"
+          (remove)="removeItem($event)"
+        />
+        }
+      </ul>
+    </section>
+
+    <app-cart-summary [subtotal]="subtotal()" [itemCount]="itemCount()" />
+  </div>
+  }
+</section>
