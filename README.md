@@ -1,14 +1,16 @@
-# Doomy — Online Store Demo
+# Doomy — Marketplace Demo
 
-[![CI](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml/badge.svg)](https://github.com/xavi14martinez/Product-List-Angular/actions/workflows/ci.yml)
+[![CI](https://github.com/xavi14martinez/Doomy/actions/workflows/ci.yml/badge.svg)](https://github.com/xavi14martinez/Doomy/actions/workflows/ci.yml)
 
-A modern, responsive online store built with **Angular 22**, **TypeScript 6** and the [DummyJSON API](https://dummyjson.com/).
+**Todo lo que buscas. En un mismo lugar.**
 
-Doomy is a frontend-only e-commerce demonstration showcasing modern Angular development, component-based architecture, reactive state management, automated testing, accessibility and continuous integration.
+Doomy is a modern, responsive marketplace demonstration built with **Angular 22**, **TypeScript 6** and the [DummyJSON API](https://dummyjson.com/).
 
-**Live demo:** https://product-list-angular.javiermartinez.workers.dev
+It showcases a complete frontend shopping experience, including product discovery, search, filtering, shopping cart, checkout, customer profiles and order management. The project focuses on modern Angular architecture, reactive state management, accessibility and automated testing.
 
-**Repository:** https://github.com/xavi14martinez/Product-List-Angular
+**Live demo:** [https://doomy.javiermartinez.workers.dev/](https://doomy.javiermartinez.workers.dev/)
+
+**Repository:** [github.com/xavi14martinez/Doomy](https://github.com/xavi14martinez/Doomy)
 
 ## Features
 
@@ -18,9 +20,10 @@ Doomy is a frontend-only e-commerce demonstration showcasing modern Angular deve
 - Browse products fetched from the DummyJSON API.
 - Search products with debounce.
 - Filter products by category.
-- Sort by price, title, rating and stock, in ascending or descending order.
-- Paginate product results.
-- Switch between available catalogue view modes.
+- Sort products by price, title, rating and stock.
+- Ascending and descending sorting.
+- Paginated product results.
+- Switch between catalogue view modes.
 - Loading, empty and error states.
 
 ### Product details
@@ -28,7 +31,7 @@ Doomy is a frontend-only e-commerce demonstration showcasing modern Angular deve
 - Dedicated route for each product.
 - Interactive product image gallery.
 - Product information including brand, SKU, price and discount.
-- Rating, stock availability and product tags.
+- Ratings, stock availability and product tags.
 - Shipping, warranty and return information.
 - Add products to the shopping cart.
 
@@ -59,7 +62,7 @@ Doomy is a frontend-only e-commerce demonstration showcasing modern Angular deve
 - Persistent orders using browser local storage.
 - Downloadable PDF order documents.
 
-> Orders, payments and invoices are simulated. The generated PDF is a demonstration document, not a legally valid tax invoice. No real payment or transaction is performed.
+> Doomy is a frontend-only demonstration. Orders, purchases and payments are simulated. Generated PDF documents are for demonstration purposes and are not legally valid tax invoices. No real transactions are performed.
 
 ## Architecture
 
@@ -103,9 +106,6 @@ src/
     │   └── store-layout/
     ├── shared/
     │   └── components/
-    │       ├── alert-message/
-    │       ├── loader/
-    │       └── pagination/
     ├── app.config.ts
     ├── app.routes.ts
     └── app.ts
@@ -128,23 +128,23 @@ playwright.config.ts
 
 ## Tech stack
 
-| Technology           | Purpose                               |
-| -------------------- | ------------------------------------- |
-| Angular 22           | Frontend framework                    |
-| TypeScript 6         | Application language                  |
-| RxJS                 | Reactive programming                  |
-| Angular Signals      | Reactive state management             |
-| Angular httpResource | HTTP data fetching                    |
-| DummyJSON            | External product API                  |
-| jsPDF                | PDF document generation               |
-| Vitest               | Unit testing                          |
-| Playwright           | End-to-end testing                    |
-| axe-core             | Automated accessibility testing       |
-| ESLint               | Static analysis                       |
-| Prettier             | Code formatting                       |
-| GitHub Actions       | Continuous integration                |
-| Wrangler             | Cloudflare development and deployment |
-| Cloudflare Workers   | Application hosting                   |
+| Technology | Purpose |
+|---|---|
+| Angular 22 | Frontend framework |
+| TypeScript 6 | Application language |
+| RxJS | Reactive programming |
+| Angular Signals | Reactive state management |
+| Angular httpResource | HTTP data fetching |
+| DummyJSON | External product API |
+| jsPDF | PDF document generation |
+| Vitest | Unit testing |
+| Playwright | End-to-end testing |
+| axe-core | Automated accessibility testing |
+| ESLint | Static analysis |
+| Prettier | Code formatting |
+| GitHub Actions | Continuous integration |
+| Wrangler | Cloudflare development and deployment |
+| Cloudflare Workers | Application hosting |
 
 ## Getting started
 
@@ -156,8 +156,8 @@ playwright.config.ts
 ### Installation
 
 ```bash
-git clone https://github.com/xavi14martinez/Product-List-Angular.git
-cd Product-List-Angular
+git clone https://github.com/xavi14martinez/Doomy.git
+cd Doomy
 npm ci
 ```
 
@@ -235,7 +235,7 @@ The Playwright suite covers the main application flows, including:
 - Product detail navigation.
 - Shopping cart and checkout.
 - Order creation and persistence.
-- Customer communication preferences.
+- Customer profiles and communication preferences.
 - Accessibility checks using axe-core.
 
 ### Production build
@@ -275,11 +275,13 @@ The frontend consumes the external API directly. There is no custom backend.
 
 Customer profile information, communication preferences, shopping cart contents and orders are stored locally in the browser using `localStorage`.
 
-This is a demonstration application: it does not implement real authentication, payment processing, order fulfilment or email delivery.
+Doomy does not implement real authentication, payment processing, order fulfilment or email delivery.
 
 ## Cloudflare deployment
 
 The application uses Cloudflare Workers Static Assets, configured through `wrangler.jsonc`.
+
+**Production URL:** [https://doomy.javiermartinez.workers.dev/](https://doomy.javiermartinez.workers.dev/)
 
 ### Local preview
 
