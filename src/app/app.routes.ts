@@ -51,6 +51,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'settings',
+        loadComponent: () =>
+          import('./features/account/pages/settings-page/settings-page').then(
+            (module) => module.SettingsPage,
+          ),
+      },
+      {
         path: 'orders',
         loadComponent: () =>
           import('./features/orders/pages/orders-page/orders-page').then(
