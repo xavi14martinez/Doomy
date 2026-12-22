@@ -25,14 +25,12 @@
   --shadow-card-hover: 0 8px 22px rgb(15 23 42 / 7%);
 }
 
-/* Consistent box sizing across the application. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Base document appearance. */
 html {
   min-width: 320px;
   min-height: 100%;
@@ -61,7 +59,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Form controls inherit the application's typography. */
 button,
 input,
 select,
@@ -69,25 +66,16 @@ textarea {
   font: inherit;
 }
 
-/* Avoid unexpected image overflow. */
 img {
   max-width: 100%;
 }
 
-/* Consistent text selection. */
 ::selection {
   background: #dce8ff;
   color: #172033;
 }
 
-/* Respect users who prefer reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Accessible contrast overrides for account and shopping interfaces. */
+/* Accessible contrast: primary blue text. */
 body .profile-page__eyebrow,
 body .profile-card__eyebrow,
 body .profile-page__orders-link,
@@ -100,15 +88,39 @@ body .settings-card__icon,
 body .orders-page__eyebrow,
 body .shopping-cart__eyebrow,
 body .checkout__eyebrow,
-body .order-detail__eyebrow {
-  color: #3263b8;
+body .order-detail__eyebrow,
+body .product-detail__back,
+body .product-information__category,
+body .product-information__compare-button,
+body .product-information__cart-feedback a,
+body .product-information__meta dt,
+body .product-list__updating,
+body .product-list__count,
+body .product-list__search-label,
+body .product-list__category-hint,
+body .product-card__category,
+body .cart-item__category,
+body .cart-item__product-name a:hover,
+body .cart-item__quantity-button:hover:not(:disabled),
+body .cart-summary__continue,
+body .checkout-order-summary__back-link,
+body .checkout-confirmation__eyebrow,
+body .order-card__footer a,
+body .order-detail__back,
+body .order-detail__not-found a,
+body .order-history-filters__reset,
+body .address-fields--checkout .address-fields__field,
+body .profile-field,
+body .settings-information__icon,
+body .settings-information__caption {
+  color: #3263b8 !important;
 }
 
+/* Accessible contrast: secondary text. */
 body .profile-page__header p,
 body .profile-page__welcome p,
 body .profile-page__stat > div span,
 body .profile-card__header p,
-body .profile-page__saved,
 body .settings-page__header p,
 body .settings-card__header p,
 body .settings-option__content small,
@@ -129,33 +141,155 @@ body .order-history-summary__description,
 body .order-detail__header p:last-child,
 body .order-detail__not-found p,
 body .shopping-cart__count,
-body .checkout__header > p:last-child {
-  color: #626d80;
+body .checkout__header > p:last-child,
+body .product-information__brand,
+body .product-information__rating,
+body .product-information__description,
+body .product-information__meta dd,
+body .product-card__description,
+body .cart-item__unit-price,
+body .cart-summary__count,
+body .cart-summary__breakdown dt,
+body .cart-summary__note,
+body .checkout__demo-note,
+body .checkout-order-summary__items li,
+body .checkout-order-summary__line,
+body .checkout-confirmation__description,
+body .checkout-confirmation__reference,
+body .checkout-confirmation__total,
+body .settings-option__content small,
+body .settings-account > div span,
+body .settings-card__link small,
+body .address-fields--checkout .address-fields__field input::placeholder {
+  color: #626d80 !important;
 }
 
+/* Profile page. */
 body .profile-page__welcome-label {
-  color: #6846b8;
+  color: #6846b8 !important;
 }
 
-body .settings-account__badge {
-  color: #137342;
+body .profile-page__saved {
+  color: #11734f !important;
 }
 
 body .profile-page__save {
-  border-color: #3263b8;
-  background-color: #3263b8;
+  border-color: #3263b8 !important;
+  background-color: #3263b8 !important;
+  color: #fff !important;
 }
 
 body .profile-page__save:hover:not(:disabled) {
-  background-color: #2856a8;
+  border-color: #2856a8 !important;
+  background-color: #2856a8 !important;
 }
 
+body .profile-page__save:disabled {
+  border-color: #626d80 !important;
+  background-color: #626d80 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Settings page. */
+body .settings-account__badge {
+  background-color: #e8f7ef !important;
+  color: #137342 !important;
+}
+
+body .settings-option input:checked + .settings-option__switch {
+  background-color: #3263b8 !important;
+}
+
+body .settings-information__caption {
+  color: #3263b8 !important;
+}
+
+/* Product detail. */
+body .product-information__category {
+  background-color: #eff4ff !important;
+}
+
+body .product-information__add-button {
+  border-color: #3263b8 !important;
+  background-color: #3263b8 !important;
+  color: #fff !important;
+}
+
+body .product-information__add-button:hover:not(:disabled) {
+  border-color: #2856a8 !important;
+  background-color: #2856a8 !important;
+}
+
+body .product-information__compare-button {
+  border-color: #d6deed !important;
+  background-color: #fff !important;
+  color: #3263b8 !important;
+}
+
+body .product-information__compare-button:hover {
+  background-color: #eff4ff !important;
+}
+
+/* Cart and checkout. */
+body .cart-summary__checkout,
+body .checkout__submit,
+body .checkout-confirmation__link {
+  border-color: #3263b8 !important;
+  background-color: #3263b8 !important;
+  color: #fff !important;
+}
+
+body .cart-summary__checkout:hover,
+body .checkout__submit:hover:not(:disabled),
+body .checkout-confirmation__link:hover {
+  border-color: #2856a8 !important;
+  background-color: #2856a8 !important;
+}
+
+/* Orders. */
 body .orders-page__empty a,
 body .orders-page__filtered-empty button {
-  background-color: #3263b8;
+  border-color: #3263b8 !important;
+  background-color: #3263b8 !important;
+  color: #fff !important;
 }
 
 body .orders-page__empty a:hover,
 body .orders-page__filtered-empty button:hover {
-  background-color: #2856a8;
+  border-color: #2856a8 !important;
+  background-color: #2856a8 !important;
+}
+
+/* Home and catalogue calls to action. */
+body .home__primary-button,
+body .home__bottom-link {
+  background-color: #3263b8 !important;
+  color: #fff !important;
+}
+
+body .home__primary-button:hover,
+body .home__bottom-link:hover {
+  background-color: #2856a8 !important;
+  color: #fff !important;
+}
+
+/* Shared keyboard focus. */
+body .profile-page__save:focus-visible,
+body .profile-page__orders-link:focus-visible,
+body .profile-page__stat > a:focus-visible,
+body .settings-page a:focus-visible,
+body .product-information__add-button:focus-visible,
+body .product-information__compare-button:focus-visible,
+body .shopping-cart__clear:focus-visible,
+body .orders-page__empty a:focus-visible,
+body .orders-page__filtered-empty button:focus-visible {
+  outline: 3px solid #3263b8 !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

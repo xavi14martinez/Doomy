@@ -13,6 +13,7 @@
   border-radius: 1rem;
   background: #fafbfe;
   text-align: center;
+  min-height: 100%;
 }
 
 .product-comparison__product-label {
