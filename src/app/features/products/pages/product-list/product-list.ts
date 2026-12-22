@@ -12,9 +12,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map, Subject } from 'rxjs';
 
 import { BrowserStorageService } from '../../../../shared/services/browser-storage.service';
-import { Loader } from '../../../../shared/components/loader/loader';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
-import { ProductCard } from '../../components/product-card/product-card';
+import { ProductCatalogResults } from '../../components/product-catalog-results/product-catalog-results';
 import { ProductFilters } from '../../components/product-filters/product-filters';
 import {
   ProductViewMode,
@@ -33,12 +32,12 @@ const SEARCH_DEBOUNCE_MS = 500;
 const VIEW_MODE_STORAGE_KEY = 'product-list-view-mode';
 
 /**
- * Displays the product catalogue with search, category filtering,
- * sorting, pagination and configurable view modes.
+ * Displays the product catalogue and coordinates search, filters,
+ * URL synchronization, sorting, pagination and view preferences.
  */
 @Component({
   selector: 'app-product-list',
-  imports: [Loader, Pagination, ProductCard, ProductFilters, ProductViewToggle],
+  imports: [Pagination, ProductCatalogResults, ProductFilters, ProductViewToggle],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
