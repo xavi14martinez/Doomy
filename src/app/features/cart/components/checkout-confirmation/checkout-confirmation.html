@@ -1,0 +1,23 @@
+<section class="checkout-confirmation" aria-labelledby="checkout-confirmation-title">
+  <span class="checkout-confirmation__icon" aria-hidden="true">✓</span>
+
+  <p class="checkout-confirmation__eyebrow">COMPRA COMPLETADA</p>
+
+  <h1 id="checkout-confirmation-title">¡Gracias por tu pedido!</h1>
+
+  <p class="checkout-confirmation__description">
+    Tu pedido se ha registrado correctamente en Doomy.
+  </p>
+
+  <div class="checkout-confirmation__reference">
+    <span>Número de pedido</span>
+    <strong>{{ order().id }}</strong>
+  </div>
+
+  <div class="checkout-confirmation__total">
+    <span>Total del pedido</span>
+    <strong>{{ order().total | currency: 'USD' }}</strong>
+  </div>
+
+  <a class="checkout-confirmation__link" routerLink="/catalog"> Seguir comprando </a>
+</section>

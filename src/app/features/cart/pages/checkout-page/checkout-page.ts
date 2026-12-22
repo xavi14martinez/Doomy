@@ -1,10 +1,9 @@
-import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 import { ProfileService } from '../../../account/services/profile.service';
 import { CartEmptyState } from '../../components/cart-empty-state/cart-empty-state';
 import { CheckoutAddressForm } from '../../components/checkout-address-form/checkout-address-form';
+import { CheckoutConfirmation } from '../../components/checkout-confirmation/checkout-confirmation';
 import { CheckoutOrderSummary } from '../../components/checkout-order-summary/checkout-order-summary';
 import { CartService } from '../../services/cart.service';
 import type { ShippingAddress } from '../../../../shared/models/shipping-address';
@@ -17,7 +16,7 @@ import { OrderService } from '../../../orders/services/order.service';
  */
 @Component({
   selector: 'app-checkout-page',
-  imports: [CurrencyPipe, RouterLink, CartEmptyState, CheckoutAddressForm, CheckoutOrderSummary],
+  imports: [CartEmptyState, CheckoutAddressForm, CheckoutConfirmation, CheckoutOrderSummary],
   templateUrl: './checkout-page.html',
   styleUrl: './checkout-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
