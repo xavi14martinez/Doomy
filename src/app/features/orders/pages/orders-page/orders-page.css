@@ -120,48 +120,6 @@
   gap: 1rem;
 }
 
-.orders-page__pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  padding-top: 0.5rem;
-}
-
-.orders-page__pagination span {
-  color: #596579;
-  font-size: 0.85rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.orders-page__pagination button {
-  min-height: 2.5rem;
-  padding: 0.55rem 1rem;
-  border: 1px solid #dfe4ec;
-  border-radius: 0.625rem;
-  background: #fff;
-  color: #3563b5;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.orders-page__pagination button:hover:not(:disabled) {
-  background: #f4f7fc;
-}
-
-.orders-page__pagination button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.orders-page__pagination button:focus-visible {
-  outline: 2px solid #6595f5;
-  outline-offset: 2px;
-}
-
 @media (max-width: 600px) {
   .orders-page {
     width: min(100% - 1.25rem, 76rem);
@@ -170,13 +128,5 @@
 
   .orders-page__header {
     align-items: flex-start;
-  }
-
-  .orders-page__pagination {
-    gap: 0.65rem;
-  }
-
-  .orders-page__pagination button {
-    padding-inline: 0.7rem;
   }
 }

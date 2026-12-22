@@ -1,0 +1,9 @@
+<nav class="orders-page__pagination" aria-label="Paginación de pedidos">
+  <button type="button" [disabled]="currentPage() === 1" (click)="previous.emit()">Anterior</button>
+
+  <span>Página {{ currentPage() }} de {{ totalPages() }}</span>
+
+  <button type="button" [disabled]="currentPage() === totalPages()" (click)="next.emit()">
+    Siguiente
+  </button>
+</nav>

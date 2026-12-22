@@ -7,6 +7,7 @@ import type {
   OrderSortOption,
   OrderStatusFilter,
 } from '../../components/order-history-filters/order-history-filters';
+import { OrderHistoryPagination } from '../../components/order-history-pagination/order-history-pagination';
 import { OrderHistorySummary } from '../../components/order-history-summary/order-history-summary';
 import type { Order } from '../../models/order';
 import { OrderService } from '../../services/order.service';
@@ -14,13 +15,16 @@ import { getOrderStatusLabel } from '../../utils/order-status';
 
 const PAGE_SIZE = 6;
 
-/**
- * Displays and manages the customer's order history.
- * Filtering, sorting and pagination are derived from the order signal.
- */
+/** Displays and manages the customer's order history. */
 @Component({
   selector: 'app-orders-page',
-  imports: [OrderCard, OrderHistoryFilters, OrderHistorySummary, RouterLink],
+  imports: [
+    OrderCard,
+    OrderHistoryFilters,
+    OrderHistoryPagination,
+    OrderHistorySummary,
+    RouterLink,
+  ],
   templateUrl: './orders-page.html',
   styleUrl: './orders-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -82,14 +86,6 @@ export class OrdersPage {
   /** Last result number displayed on the current page. */
   protected readonly lastResult = computed(() =>
     Math.min(this.currentPage() * PAGE_SIZE, this.filteredOrders().length),
-  );
-
-  /** Whether the user has changed any filter from its default value. */
-  protected readonly hasActiveFilters = computed(
-    () =>
-      this.searchTerm().trim().length > 0 ||
-      this.selectedStatus() !== 'all' ||
-      this.sortOption() !== 'newest',
   );
 
   protected updateSearch(value: string): void {
