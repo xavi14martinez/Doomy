@@ -137,13 +137,12 @@ export class CartService {
   }
 
   /**
-   * Checks whether persisted data has the minimum structure required
-   * to represent a valid cart item.
+   * Checks whether persisted data has a valid cart item and product structure.
    *
    * @param value Unknown value retrieved from browser storage.
    */
   private isValidCartItem(value: unknown): value is CartItem {
-    if (typeof value !== 'object' || value === null) {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
       return false;
     }
 
@@ -155,20 +154,31 @@ export class CartService {
       !Number.isInteger(item['quantity']) ||
       item['quantity'] <= 0 ||
       typeof product !== 'object' ||
-      product === null
+      product === null ||
+      Array.isArray(product)
     ) {
       return false;
     }
 
     const productData = product as Record<string, unknown>;
+    const stock = productData['stock'];
+    const price = productData['price'];
+    const id = productData['id'];
 
     return (
-      typeof productData['id'] === 'number' &&
+      typeof id === 'number' &&
+      Number.isInteger(id) &&
+      id > 0 &&
       typeof productData['title'] === 'string' &&
       typeof productData['description'] === 'string' &&
       typeof productData['category'] === 'string' &&
-      typeof productData['price'] === 'number' &&
-      typeof productData['stock'] === 'number' &&
+      typeof price === 'number' &&
+      Number.isFinite(price) &&
+      price >= 0 &&
+      typeof stock === 'number' &&
+      Number.isInteger(stock) &&
+      stock >= 0 &&
+      item['quantity'] <= stock &&
       typeof productData['thumbnail'] === 'string'
     );
   }
