@@ -87,4 +87,13 @@ describe('ProductInformation', () => {
       fixture.nativeElement.querySelector('.product-information__cart-feedback a'),
     ).not.toBeNull();
   });
+
+  it('should emit the comparison event when clicking the compare button', () => {
+    const compareProduct = vi.fn();
+    fixture.componentInstance.compareProduct.subscribe(compareProduct);
+
+    fixture.nativeElement.querySelector('.product-information__compare-button').click();
+
+    expect(compareProduct).toHaveBeenCalledOnce();
+  });
 });

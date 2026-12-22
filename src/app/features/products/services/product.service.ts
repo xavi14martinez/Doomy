@@ -97,6 +97,29 @@ export class ProductService {
   }
 
   /**
+   * Loads every product belonging to one category.
+   * This resource is intended for the product comparison selector.
+   *
+   * The request is only made for the selected category. It does not retrieve
+   * the complete store catalogue.
+   *
+   * @param category Signal containing the category to retrieve.
+   */
+  categoryProductsResource(category: Signal<string>) {
+    return httpResource<ProductsResponse>(
+      () => ({
+        url: `${API}/category/${encodeURIComponent(category())}`,
+        params: {
+          limit: 0,
+        },
+      }),
+      {
+        defaultValue: EMPTY_PRODUCTS_RESPONSE,
+      },
+    );
+  }
+
+  /**
    * Loads a product by its route identifier.
    * Returns undefined when no ID is available, avoiding an invalid request.
    *

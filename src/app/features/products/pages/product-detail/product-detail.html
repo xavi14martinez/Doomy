@@ -20,7 +20,12 @@
       [product]="item"
       [cartFeedback]="cartFeedback()"
       (addToCart)="addToCart($event)"
+      (compareProduct)="openComparison()"
     />
   </article>
-  }
+
+  <!-- Comparison is only instantiated when the user requests it. -->
+  @if (comparisonOpen()) {
+  <app-product-comparison [product]="item" (close)="closeComparison()" />
+  } }
 </section>
