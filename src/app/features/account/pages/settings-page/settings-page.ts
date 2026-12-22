@@ -1,7 +1,8 @@
-import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, PLATFORM_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
 import { AlertMessage } from '../../../../shared/components/alert-message/alert-message';
+import { BrowserStorageService } from '../../../../shared/services/browser-storage.service';
 
 /** Local storage key used to persist customer settings. */
 const SETTINGS_STORAGE_KEY = 'doomy-settings';
@@ -33,8 +34,7 @@ const DEFAULT_PREFERENCES: SettingsPreferences = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPage {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly storage = inject(BrowserStorageService);
 
   /** Current communication preferences. */
   protected readonly preferences = signal<SettingsPreferences>(this.loadPreferences());
@@ -58,30 +58,16 @@ export class SettingsPage {
 
   /** Restores saved preferences or returns the default configuration. */
   private loadPreferences(): SettingsPreferences {
-    if (!this.isBrowser) {
+    const storedPreferences = this.storage.get<unknown>(SETTINGS_STORAGE_KEY);
+
+    if (!this.isValidPreferences(storedPreferences)) {
       return { ...DEFAULT_PREFERENCES };
     }
 
-    try {
-      const storedSettings = localStorage.getItem(SETTINGS_STORAGE_KEY);
-
-      if (!storedSettings) {
-        return { ...DEFAULT_PREFERENCES };
-      }
-
-      const parsedSettings: unknown = JSON.parse(storedSettings);
-
-      if (!this.isValidPreferences(parsedSettings)) {
-        return { ...DEFAULT_PREFERENCES };
-      }
-
-      return {
-        orderUpdates: parsedSettings.orderUpdates,
-        promotionalEmails: parsedSettings.promotionalEmails,
-      };
-    } catch {
-      return { ...DEFAULT_PREFERENCES };
-    }
+    return {
+      orderUpdates: storedPreferences.orderUpdates,
+      promotionalEmails: storedPreferences.promotionalEmails,
+    };
   }
 
   /** Validates persisted preferences before using them. */
@@ -100,14 +86,6 @@ export class SettingsPage {
 
   /** Saves the selected preferences in browser storage. */
   private persistPreferences(preferences: SettingsPreferences): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(preferences));
-    } catch {
-      // Keep the selected preferences available in memory if storage is unavailable.
-    }
+    this.storage.set(SETTINGS_STORAGE_KEY, preferences);
   }
 }
