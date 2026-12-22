@@ -2,6 +2,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { OrderStatusBadge } from '../order-status-badge/order-status-badge';
 import type { Order } from '../../models/order';
 
 /**
@@ -10,7 +11,7 @@ import type { Order } from '../../models/order';
  */
 @Component({
   selector: 'app-order-card',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, RouterLink, OrderStatusBadge],
   templateUrl: './order-card.html',
   styleUrl: './order-card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

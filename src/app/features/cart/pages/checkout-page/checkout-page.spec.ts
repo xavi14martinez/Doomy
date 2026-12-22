@@ -183,7 +183,7 @@ describe('CheckoutPage', () => {
     expect(profileService.profile().address.street).not.toBe('456 Different Street');
   });
 
-  it('should display the order confirmation after a successful checkout', async () => {
+  it('should display the order confirmation component after a successful checkout', async () => {
     cartService.addItem(createProduct());
 
     fixture.detectChanges();
@@ -193,11 +193,11 @@ describe('CheckoutPage', () => {
     await fillValidAddress();
     await submitCheckout();
 
-    expect(fixture.nativeElement.textContent).toContain('¡Gracias por tu pedido!');
+    const confirmation = fixture.nativeElement.querySelector('app-checkout-confirmation');
 
-    expect(fixture.nativeElement.textContent).toContain(orderService.orders()[0].id);
-
-    expect(fixture.nativeElement.querySelector('.checkout__success')).not.toBeNull();
+    expect(confirmation).not.toBeNull();
+    expect(confirmation.textContent).toContain('¡Gracias por tu pedido!');
+    expect(confirmation.textContent).toContain(orderService.orders()[0].id);
   });
 
   it('should not create an order when the cart is empty', () => {

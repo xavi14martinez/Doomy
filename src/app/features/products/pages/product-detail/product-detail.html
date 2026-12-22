@@ -1,5 +1,4 @@
 <section class="product-detail" aria-label="Detalle del producto">
-  <!-- Navigation back to the product catalogue. -->
   <a routerLink="/catalog" class="product-detail__back">← Volver al catálogo</a>
 
   @if (loading()) {
@@ -8,14 +7,12 @@
   <p class="product-detail__status product-detail__status--error" role="alert">{{ error() }}</p>
   } @else if (product(); as item) {
   <article class="product-detail__card">
-    <!-- Product gallery handles image rendering and thumbnail selection. -->
     <app-product-gallery
       [product]="item"
       [selectedImage]="selectedImage()"
       (imageSelected)="selectImage($event)"
     />
 
-    <!-- Product information handles pricing, availability and purchase actions. -->
     <app-product-information
       [product]="item"
       [cartFeedback]="cartFeedback()"
@@ -24,8 +21,9 @@
     />
   </article>
 
-  <!-- Comparison is only instantiated when the user requests it. -->
   @if (comparisonOpen()) {
   <app-product-comparison [product]="item" (comparisonClosed)="closeComparison()" />
+  } @if (relatedProducts().length > 0) {
+  <app-related-products [products]="relatedProducts()" />
   } }
 </section>

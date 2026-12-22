@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { CartService } from '../../../cart/services/cart.service';
 import { ProductDetail } from './product-detail';
@@ -34,6 +35,36 @@ describe('ProductDetail', () => {
     returnPolicy: '30 days return policy',
   };
 
+  const relatedProducts = [
+    {
+      id: 1,
+      title: 'Test Product',
+      description: 'Current product',
+      category: 'beauty',
+      price: 19.99,
+      stock: 10,
+      thumbnail: 'https://example.com/current.jpg',
+    },
+    {
+      id: 2,
+      title: 'Related Product 1',
+      description: 'First related product',
+      category: 'beauty',
+      price: 29.99,
+      stock: 5,
+      thumbnail: 'https://example.com/related-1.jpg',
+    },
+    {
+      id: 3,
+      title: 'Related Product 2',
+      description: 'Second related product',
+      category: 'beauty',
+      price: 39.99,
+      stock: 8,
+      thumbnail: 'https://example.com/related-2.jpg',
+    },
+  ];
+
   beforeEach(async () => {
     localStorage.clear();
 
@@ -58,14 +89,27 @@ describe('ProductDetail', () => {
     localStorage.clear();
   });
 
-  /**
-   * Navigates to the product detail route and resolves its API request.
-   */
   async function createComponent(): Promise<HTMLElement> {
     harness = await RouterTestingHarness.create('/products/1');
 
-    const request = httpTesting.expectOne(`${API}/1`);
-    request.flush(mockProduct);
+    const productRequest = httpTesting.expectOne(`${API}/1`);
+    productRequest.flush(mockProduct);
+
+    // Allow the product resource response to propagate to its dependent signals.
+    await Promise.resolve();
+    TestBed.tick();
+    harness.detectChanges();
+
+    const relatedRequest = httpTesting.expectOne(
+      (req) => req.url === `${API}/category/beauty` && req.params.get('limit') === '0',
+    );
+
+    relatedRequest.flush({
+      products: relatedProducts,
+      total: relatedProducts.length,
+      skip: 0,
+      limit: relatedProducts.length,
+    });
 
     await harness.fixture.whenStable();
     harness.detectChanges();
@@ -170,6 +214,25 @@ describe('ProductDetail', () => {
     expect(cartService.items()[0].product.id).toBe(mockProduct.id);
     expect(cartService.items()[0].quantity).toBe(1);
     expect(element.textContent).toContain('se ha añadido al carrito');
+  });
+
+  it('should display related products from the same category', async () => {
+    const element = await createComponent();
+
+    expect(element.querySelector('app-related-products')).toBeTruthy();
+    expect(element.textContent).toContain('Related Product 1');
+    expect(element.textContent).toContain('Related Product 2');
+  });
+
+  it('should not include the current product in related products', async () => {
+    const element = await createComponent();
+
+    const cards = element.querySelectorAll('app-related-products app-product-card');
+
+    expect(cards).toHaveLength(2);
+    expect(element.querySelector('app-related-products')?.textContent).not.toContain(
+      'Current product',
+    );
   });
 
   it('should display an error when the API request fails', async () => {

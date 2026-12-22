@@ -1,0 +1,32 @@
+:host {
+  display: inline-flex;
+}
+
+.order-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Order being processed. */
+.order-status-badge--processing {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+/* Order shipped. */
+.order-status-badge--shipped {
+  background: var(--color-primary-soft);
+  color: #6240a8;
+}
+
+/* Order delivered. */
+.order-status-badge--delivered {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}

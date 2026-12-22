@@ -1,21 +1,30 @@
-/* Global design tokens shared by all application components. */
 :root {
   color-scheme: light;
 
-  --color-primary: #477ce0;
-  --color-primary-hover: #2856a8;
-  --color-primary-soft: #eff4ff;
+  /* Brand palette */
+  --color-primary: #7654d8;
+  --color-primary-hover: #6240c4;
+  --color-primary-soft: #f1edfc;
+  --color-primary-border: #d9cdf8;
 
+  /* Semantic palette */
+  --color-info: #1e40af;
+  --color-info-soft: #eff6ff;
+  --color-success: #11734f;
+  --color-success-soft: #eaf8f1;
+  --color-warning: #946200;
+  --color-warning-soft: #fff5df;
+  --color-danger: #c24141;
+  --color-danger-soft: #fef2f2;
+
+  /* Neutral palette */
   --color-text: #172033;
-  --color-text-secondary: #667085;
-  --color-text-muted: #8a94a6;
+  --color-text-secondary: #626d80;
+  --color-text-muted: #626d80;
 
   --color-background: #f7f8fc;
   --color-surface: #fff;
   --color-border: #e8ebf2;
-
-  --color-success: #11734f;
-  --color-danger: #c24141;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -25,14 +34,12 @@
   --shadow-card-hover: 0 8px 22px rgb(15 23 42 / 7%);
 }
 
-/* Consistent box sizing across the application. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Base document appearance. */
 html {
   min-width: 320px;
   min-height: 100%;
@@ -61,7 +68,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Form controls inherit the application's typography. */
 button,
 input,
 select,
@@ -69,18 +75,15 @@ textarea {
   font: inherit;
 }
 
-/* Avoid unexpected image overflow. */
 img {
   max-width: 100%;
 }
 
-/* Consistent text selection. */
 ::selection {
-  background: #dce8ff;
-  color: #172033;
+  background: #e6dcff;
+  color: #29233a;
 }
 
-/* Respect users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1,0 +1,25 @@
+@if (loading() && products().length === 0) {
+<app-loader message="Cargando productos..." />
+} @else if (error()) {
+<p class="product-catalog-results__status product-catalog-results__status--error" role="alert">
+  {{ error() }}
+</p>
+} @else if (products().length === 0) {
+<p class="product-catalog-results__empty" role="status">
+  @if (searchTerm().trim()) { No hay resultados para tu búsqueda. } @else { No hay productos
+  disponibles. }
+</p>
+} @else {
+<ul
+  class="product-catalog-results__items"
+  [class.product-catalog-results__items--grid]="viewMode() === 'grid'"
+  [class.product-catalog-results__items--updating]="loading()"
+  [attr.aria-busy]="loading()"
+>
+  @for (product of products(); track product.id) {
+  <li>
+    <app-product-card [product]="product" [viewMode]="viewMode()" />
+  </li>
+  }
+</ul>
+}

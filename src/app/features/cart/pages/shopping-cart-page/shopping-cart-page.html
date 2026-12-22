@@ -20,12 +20,14 @@
     <section class="shopping-cart__items-section" aria-label="Productos del carrito">
       <ul class="shopping-cart__items">
         @for (item of items(); track item.product.id) {
-        <app-cart-item
-          [item]="item"
-          (decrease)="decreaseQuantity($event)"
-          (increase)="increaseQuantity($event)"
-          (remove)="removeItem($event)"
-        />
+        <li>
+          <app-cart-item
+            [item]="item"
+            (decrease)="decreaseQuantity($event)"
+            (increase)="increaseQuantity($event)"
+            (remove)="removeItem($event)"
+          />
+        </li>
         }
       </ul>
     </section>

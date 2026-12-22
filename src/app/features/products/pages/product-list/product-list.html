@@ -35,29 +35,15 @@
     />
   </header>
 
-  @if (loading() && products().length === 0) {
-  <app-loader message="Cargando productos..." />
-  } @else if (error()) {
-  <p class="product-list__status product-list__status--error" role="alert">{{ error() }}</p>
-  } @else if (products().length === 0) {
-  <p class="product-list__empty" role="status">
-    @if (searchTerm().trim()) { No hay resultados para tu búsqueda. } @else { No hay productos
-    disponibles. }
-  </p>
-  } @else {
-  <ul
-    class="product-list__items"
-    [class.product-list__items--grid]="viewMode() === 'grid'"
-    [class.product-list__items--updating]="loading()"
-    [attr.aria-busy]="loading()"
-  >
-    @for (product of products(); track product.id) {
-    <li>
-      <app-product-card [product]="product" [viewMode]="viewMode()" />
-    </li>
-    }
-  </ul>
-  } @if (!error() && (products().length > 0 || skip() > 0)) {
+  <app-product-catalog-results
+    [products]="products()"
+    [loading]="loading()"
+    [error]="error()"
+    [searchTerm]="searchTerm()"
+    [viewMode]="viewMode()"
+  />
+
+  @if (!error() && (products().length > 0 || skip() > 0)) {
   <app-pagination
     [currentPage]="currentPage()"
     [totalPages]="totalPages()"

@@ -1,9 +1,12 @@
-import { CurrencyPipe, DecimalPipe, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
+  ViewChild,
   computed,
   inject,
   input,
@@ -11,44 +14,51 @@ import {
   signal,
 } from '@angular/core';
 
-import type { Product, ProductDetail } from '../../models/product';
+import type { ProductDetail } from '../../models/product';
 import { ProductService } from '../../services/product.service';
+import { ProductComparisonProductCard } from '../product-comparison-product-card/product-comparison-product-card';
+import { ProductComparisonTable } from '../product-comparison-table/product-comparison-table';
 
 /**
- * Displays a side-by-side comparison between the selected product
- * and another product from exactly the same category.
+ * Coordinates the product comparison modal.
+ * Handles category loading, product selection and modal visibility.
  */
 @Component({
   selector: 'app-product-comparison',
-  imports: [CurrencyPipe, DecimalPipe],
+  imports: [ProductComparisonProductCard, ProductComparisonTable],
   templateUrl: './product-comparison.html',
   styleUrl: './product-comparison.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProductComparison {
+export class ProductComparison implements AfterViewInit {
   /** Product that remains fixed on the left side of the comparison. */
   readonly product = input.required<ProductDetail>();
 
   /** Notifies the parent when the comparison window must be closed. */
   readonly comparisonClosed = output<void>();
 
+  @ViewChild('dialog', { static: true })
+  private readonly dialog!: ElementRef<HTMLElement>;
+
   private readonly productService = inject(ProductService);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
-  /**
-   * Preserve the existing document overflow value so it can be restored
-   * when the comparison component is destroyed.
-   */
+  /** Element that opened the dialog, used to restore focus when it closes. */
+  private readonly triggerElement = this.document.activeElement as HTMLElement | null;
+
+  /** Original body overflow value, restored when the modal is destroyed. */
   private readonly previousBodyOverflow = this.document.body.style.overflow;
 
   constructor() {
-    // Prevent the page behind the modal from scrolling.
     this.document.body.style.overflow = 'hidden';
 
-    // Restore the original document style when the modal is closed.
     this.destroyRef.onDestroy(() => {
       this.document.body.style.overflow = this.previousBodyOverflow;
+
+      if (this.triggerElement?.isConnected) {
+        this.triggerElement.focus();
+      }
     });
   }
 
@@ -70,7 +80,7 @@ export class ProductComparison {
 
   /**
    * Resolves the selected alternative product.
-   * When the user has not selected one yet, the first available product is used.
+   * Uses the first available product when no explicit selection exists.
    */
   protected readonly selectedProduct = computed(() => {
     const products = this.availableProducts();
@@ -93,34 +103,83 @@ export class ProductComparison {
   /** Indicates whether the category request failed. */
   protected readonly hasError = computed(() => this.productsResource.status() === 'error');
 
+  /** Moves the initial keyboard focus into the dialog. */
+  ngAfterViewInit(): void {
+    const firstFocusable = this.getFocusableElements()[0];
+
+    (firstFocusable ?? this.dialog.nativeElement).focus();
+  }
+
   /**
    * Updates the selected comparison product.
-   * @param event Native select change event.
+   * @param productId ID of the newly selected product.
    */
-  protected selectProduct(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-
-    this.selectedProductId.set(value ? Number(value) : null);
+  protected selectProduct(productId: number): void {
+    this.selectedProductId.set(productId);
   }
 
   /**
-   * Formats product dimensions for the comparison table.
-   * @param product Product whose dimensions must be displayed.
+   * Handles Escape and keeps keyboard focus inside the modal.
+   * @param event Native keyboard event.
    */
-  protected dimensionsLabel(product: Product): string {
-    const dimensions = product.dimensions;
-
-    if (!dimensions) {
-      return 'No disponible';
+  @HostListener('document:keydown', ['$event'])
+  protected onDocumentKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.closeComparison();
+      return;
     }
 
-    return `${dimensions.width} × ${dimensions.height} × ${dimensions.depth} cm`;
+    if (event.key !== 'Tab') {
+      return;
+    }
+
+    const focusableElements = this.getFocusableElements();
+
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      this.dialog.nativeElement.focus();
+      return;
+    }
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+    const activeElement = this.document.activeElement;
+
+    if (
+      event.shiftKey &&
+      (activeElement === firstElement || !this.dialog.nativeElement.contains(activeElement))
+    ) {
+      event.preventDefault();
+      lastElement.focus();
+      return;
+    }
+
+    if (
+      !event.shiftKey &&
+      (activeElement === lastElement || !this.dialog.nativeElement.contains(activeElement))
+    ) {
+      event.preventDefault();
+      firstElement.focus();
+    }
   }
 
-  /** Closes the comparison when the Escape key is pressed. */
-  @HostListener('document:keydown.escape')
-  protected onEscape(): void {
-    this.comparisonClosed.emit();
+  /** Returns the enabled and visible keyboard-focusable elements in the dialog. */
+  private getFocusableElements(): HTMLElement[] {
+    const selector = [
+      'a[href]',
+      'area[href]',
+      'button:not([disabled])',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    return Array.from(this.dialog.nativeElement.querySelectorAll<HTMLElement>(selector)).filter(
+      (element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true',
+    );
   }
 
   /** Closes the comparison window. */

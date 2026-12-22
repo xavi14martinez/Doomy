@@ -26,13 +26,13 @@
 }
 
 .product-view-toggle__button:hover {
-  background: #f1f5ff;
+  background: #f5f2fc;
   color: #344054;
 }
 
 .product-view-toggle__button--active,
 .product-view-toggle__button--active:hover {
-  background: #477ce0;
+  background: var(--color-primary);
   color: white;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .product-view-toggle__button:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { OrderService } from '../../../orders/services/order.service';
 import { ProfileService } from '../../services/profile.service';
+import { AddressFields } from '../../../../shared/components/address-fields/address-fields';
 import type { UserProfile } from '../../models/user-profile';
 
 /**
@@ -12,7 +13,7 @@ import type { UserProfile } from '../../models/user-profile';
  */
 @Component({
   selector: 'app-profile-page',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, AddressFields],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

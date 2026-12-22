@@ -1,0 +1,18 @@
+<section class="related-products" aria-labelledby="related-products-title">
+  <header class="related-products__header">
+    <div>
+      <p class="related-products__eyebrow">También te puede interesar</p>
+      <h2 id="related-products-title" class="related-products__title">Productos relacionados</h2>
+    </div>
+    <a class="related-products__catalog-link" routerLink="/catalog">
+      Ver catálogo
+      <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="related-products__grid">
+    @for (product of products(); track product.id) {
+    <app-product-card [product]="product" viewMode="grid" />
+    }
+  </div>
+</section>

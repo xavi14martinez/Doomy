@@ -1,4 +1,4 @@
-<li class="cart-item">
+<div class="cart-item">
   <a
     class="cart-item__image-link"
     [routerLink]="['/products', item().product.id]"
@@ -61,4 +61,4 @@
   <strong class="cart-item__line-total">
     {{ item().product.price * item().quantity | currency: 'USD' }}
   </strong>
-</li>
+</div>

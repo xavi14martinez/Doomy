@@ -21,57 +21,6 @@
   font-weight: 750;
 }
 
-/* Two-column layout for the delivery address fields. */
-.checkout__fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-}
-
-.checkout__field {
-  display: grid;
-  min-width: 0;
-  gap: 0.45rem;
-  color: var(--color-text-secondary);
-  font-size: 0.85rem;
-  font-weight: 650;
-}
-
-/* Fields such as the full name and street use the entire row. */
-.checkout__field--full {
-  grid-column: 1 / -1;
-}
-
-.checkout__field input {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 400;
-  outline: none;
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-}
-
-.checkout__field input::placeholder {
-  color: var(--color-text-muted);
-}
-
-.checkout__field input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-soft);
-}
-
-.checkout__field input.ng-invalid.ng-touched {
-  border-color: #c24141;
-}
-
 /* Demo purchase disclaimer. */
 .checkout__demo-note {
   margin: 1.5rem 0;
@@ -114,17 +63,15 @@
   outline-offset: 3px;
 }
 
-/* Stack the form fields on narrow screens. */
+/* Keep the form card compact on narrow screens. */
 @media (max-width: 600px) {
   .checkout__form {
     padding: 1.1rem;
   }
+}
 
-  .checkout__fields {
-    grid-template-columns: 1fr;
-  }
-
-  .checkout__field--full {
-    grid-column: auto;
+@media (prefers-reduced-motion: reduce) {
+  .checkout__submit {
+    transition: none;
   }
 }

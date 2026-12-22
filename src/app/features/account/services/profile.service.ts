@@ -1,6 +1,6 @@
-import { isPlatformBrowser } from '@angular/common';
-import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { BrowserStorageService } from '../../../shared/services/browser-storage.service';
 import { DEMO_USER_PROFILE, type UserProfile } from '../models/user-profile';
 
 /** Local storage key used to persist the demo customer profile. */
@@ -16,8 +16,7 @@ const PROFILE_STORAGE_KEY = 'doomy-profile';
   providedIn: 'root',
 })
 export class ProfileService {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly storage = inject(BrowserStorageService);
 
   private readonly profileState = signal<UserProfile>(this.loadProfile());
 
@@ -54,27 +53,13 @@ export class ProfileService {
    * Restores the saved profile or returns the demo account defaults.
    */
   private loadProfile(): UserProfile {
-    if (!this.isBrowser) {
+    const parsedProfile = this.storage.get<unknown>(PROFILE_STORAGE_KEY);
+
+    if (!this.isValidProfile(parsedProfile)) {
       return structuredClone(DEMO_USER_PROFILE);
     }
 
-    try {
-      const storedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
-
-      if (!storedProfile) {
-        return structuredClone(DEMO_USER_PROFILE);
-      }
-
-      const parsedProfile: unknown = JSON.parse(storedProfile);
-
-      if (!this.isValidProfile(parsedProfile)) {
-        return structuredClone(DEMO_USER_PROFILE);
-      }
-
-      return this.normalizeProfile(parsedProfile);
-    } catch {
-      return structuredClone(DEMO_USER_PROFILE);
-    }
+    return this.normalizeProfile(parsedProfile);
   }
 
   /**
@@ -95,7 +80,6 @@ export class ProfileService {
     const shippingAddress = address as Record<string, unknown>;
 
     const profileFields = ['firstName', 'lastName', 'email', 'phone'];
-
     const addressFields = ['fullName', 'street', 'city', 'postalCode', 'province', 'phone'];
 
     return (
@@ -128,17 +112,9 @@ export class ProfileService {
   }
 
   /**
-   * Saves the profile in browser local storage.
+   * Saves the profile in browser storage.
    */
   private persistProfile(profile: UserProfile): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-    } catch {
-      // Keep the in-memory profile available if browser storage is unavailable.
-    }
+    this.storage.set(PROFILE_STORAGE_KEY, profile);
   }
 }

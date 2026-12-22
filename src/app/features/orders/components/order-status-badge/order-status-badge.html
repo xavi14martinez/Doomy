@@ -1,0 +1,8 @@
+<span
+  class="order-status-badge"
+  [class.order-status-badge--processing]="status() === 'processing'"
+  [class.order-status-badge--shipped]="status() === 'shipped'"
+  [class.order-status-badge--delivered]="status() === 'delivered'"
+>
+  {{ label() }}
+</span>

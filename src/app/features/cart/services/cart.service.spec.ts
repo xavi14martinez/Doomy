@@ -22,6 +22,25 @@ describe('CartService', () => {
     };
   }
 
+  /** Creates a persisted cart entry. */
+  function createCartItem(product: Partial<Product> = {}, quantity = 1) {
+    return {
+      product: createProduct(product),
+      quantity,
+    };
+  }
+
+  /** Restores the service using the current local storage contents. */
+  function restoreService(): CartService {
+    TestBed.resetTestingModule();
+
+    TestBed.configureTestingModule({
+      providers: [CartService],
+    });
+
+    return TestBed.inject(CartService);
+  }
+
   beforeEach(() => {
     localStorage.clear();
 
@@ -213,13 +232,7 @@ describe('CartService', () => {
       ]),
     );
 
-    TestBed.resetTestingModule();
-
-    TestBed.configureTestingModule({
-      providers: [CartService],
-    });
-
-    const restoredService = TestBed.inject(CartService);
+    const restoredService = restoreService();
 
     expect(restoredService.items()).toEqual([
       {
@@ -233,13 +246,7 @@ describe('CartService', () => {
   it('should ignore invalid persisted JSON', () => {
     localStorage.setItem(STORAGE_KEY, '{invalid-json');
 
-    TestBed.resetTestingModule();
-
-    TestBed.configureTestingModule({
-      providers: [CartService],
-    });
-
-    const restoredService = TestBed.inject(CartService);
+    const restoredService = restoreService();
 
     expect(restoredService.items()).toEqual([]);
   });
@@ -248,33 +255,82 @@ describe('CartService', () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify([
-        {
-          product: {
-            id: 1,
-            title: 'Valid Product',
-            description: 'Valid description',
-            category: 'electronics',
-            price: 100,
-            stock: 5,
-            thumbnail: 'https://example.com/product.jpg',
-          },
-          quantity: 2,
-        },
+        createCartItem(),
         {
           invalid: true,
         },
       ]),
     );
 
-    TestBed.resetTestingModule();
+    const restoredService = restoreService();
 
-    TestBed.configureTestingModule({
-      providers: [CartService],
-    });
+    expect(restoredService.items()).toHaveLength(1);
+    expect(restoredService.itemCount()).toBe(1);
+  });
 
-    const restoredService = TestBed.inject(CartService);
+  it('should reject products with invalid identifiers', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([createCartItem({ id: -1 }), createCartItem({ id: 1.5 })]),
+    );
+
+    const restoredService = restoreService();
+
+    expect(restoredService.items()).toEqual([]);
+  });
+
+  it('should reject products with negative or non-finite prices', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        createCartItem({ price: -10 }),
+        createCartItem({ price: null as unknown as number }),
+      ]),
+    );
+
+    const restoredService = restoreService();
+
+    expect(restoredService.items()).toEqual([]);
+  });
+
+  it('should reject products with invalid stock values', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        createCartItem({ stock: -1 }),
+        createCartItem({ stock: 1.5 }),
+        createCartItem({ stock: null as unknown as number }),
+      ]),
+    );
+
+    const restoredService = restoreService();
+
+    expect(restoredService.items()).toEqual([]);
+  });
+
+  it('should reject cart quantities greater than available stock', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([createCartItem({ stock: 2 }, 3)]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.items()).toEqual([]);
+  });
+
+  it('should preserve valid entries while discarding invalid entries', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        createCartItem({}, 2),
+        createCartItem({ price: -10 }, 1),
+        createCartItem({ stock: 1 }, 2),
+        createCartItem({ id: 0 }, 1),
+      ]),
+    );
+
+    const restoredService = restoreService();
 
     expect(restoredService.items()).toHaveLength(1);
     expect(restoredService.itemCount()).toBe(2);
+    expect(restoredService.subtotal()).toBe(999.98);
   });
 });

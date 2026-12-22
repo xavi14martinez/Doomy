@@ -1,14 +1,19 @@
-import { isPlatformBrowser } from '@angular/common';
-import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { BrowserStorageService } from '../../../shared/services/browser-storage.service';
+import type { ShippingAddress } from '../../../shared/models/shipping-address';
 import type { CartItem } from '../../cart/models/cart-item';
-import type { Order, ShippingAddress } from '../models/order';
+import type { Product } from '../../products/models/product';
+import type { Order } from '../models/order';
 
 /** Local storage key used to persist customer orders. */
 const ORDERS_STORAGE_KEY = 'doomy-orders';
 
 /** Free shipping is used throughout the demo marketplace. */
 const SHIPPING_COST = 0;
+
+/** Required fields in a persisted shipping address. */
+const ADDRESS_FIELDS = ['fullName', 'street', 'city', 'postalCode', 'province', 'phone'] as const;
 
 /**
  * Manages order creation, retrieval and browser persistence.
@@ -18,8 +23,7 @@ const SHIPPING_COST = 0;
   providedIn: 'root',
 })
 export class OrderService {
-  /** Identifies whether the application is running in a browser. */
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly storage = inject(BrowserStorageService);
 
   /** Internal reactive collection of customer orders. */
   private readonly ordersState = signal<Order[]>(this.loadOrders());
@@ -91,66 +95,96 @@ export class OrderService {
    * Invalid or unavailable storage data results in an empty order history.
    */
   private loadOrders(): Order[] {
-    if (!this.isBrowser) {
+    const parsedOrders = this.storage.get<unknown>(ORDERS_STORAGE_KEY);
+
+    if (!Array.isArray(parsedOrders)) {
       return [];
     }
 
-    try {
-      const storedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
-
-      if (!storedOrders) {
-        return [];
-      }
-
-      const parsedOrders: unknown = JSON.parse(storedOrders);
-
-      if (!Array.isArray(parsedOrders)) {
-        return [];
-      }
-
-      return parsedOrders.filter((order): order is Order => this.isValidOrder(order));
-    } catch {
-      return [];
-    }
+    return parsedOrders.filter((order): order is Order => this.isValidOrder(order));
   }
 
   /**
-   * Checks whether persisted data contains the minimum required order structure.
+   * Checks that an order and all its nested data have valid structures.
    *
-   * @param value Unknown value retrieved from local storage.
+   * @param value Unknown value retrieved from browser storage.
    */
   private isValidOrder(value: unknown): value is Order {
-    if (typeof value !== 'object' || value === null) {
+    if (!this.isRecord(value)) {
       return false;
     }
 
-    const order = value as Record<string, unknown>;
+    const status = value['status'];
+    const items = value['items'];
 
     return (
-      typeof order['id'] === 'string' &&
-      typeof order['createdAt'] === 'string' &&
-      typeof order['status'] === 'string' &&
-      ['processing', 'shipped', 'delivered'].includes(order['status']) &&
-      Array.isArray(order['items']) &&
-      order['items'].length > 0 &&
-      typeof order['address'] === 'object' &&
-      order['address'] !== null &&
-      typeof order['subtotal'] === 'number' &&
-      typeof order['shipping'] === 'number' &&
-      typeof order['total'] === 'number'
+      typeof value['id'] === 'string' &&
+      value['id'].trim().length > 0 &&
+      typeof value['createdAt'] === 'string' &&
+      Number.isFinite(Date.parse(value['createdAt'])) &&
+      (status === 'processing' || status === 'shipped' || status === 'delivered') &&
+      Array.isArray(items) &&
+      items.length > 0 &&
+      items.every((item) => this.isValidOrderItem(item)) &&
+      this.isValidAddress(value['address']) &&
+      this.isNonNegativeFiniteNumber(value['subtotal']) &&
+      this.isNonNegativeFiniteNumber(value['shipping']) &&
+      this.isNonNegativeFiniteNumber(value['total'])
     );
+  }
+
+  /** Validates the structure of an order item and its product snapshot. */
+  private isValidOrderItem(value: unknown): value is CartItem {
+    if (!this.isRecord(value)) {
+      return false;
+    }
+
+    return (
+      Number.isInteger(value['quantity']) &&
+      (value['quantity'] as number) > 0 &&
+      this.isValidProduct(value['product'])
+    );
+  }
+
+  /** Validates the required product fields stored in an order snapshot. */
+  private isValidProduct(value: unknown): value is Product {
+    if (!this.isRecord(value)) {
+      return false;
+    }
+
+    return (
+      Number.isInteger(value['id']) &&
+      (value['id'] as number) > 0 &&
+      typeof value['title'] === 'string' &&
+      typeof value['description'] === 'string' &&
+      typeof value['category'] === 'string' &&
+      this.isNonNegativeFiniteNumber(value['price']) &&
+      this.isNonNegativeFiniteNumber(value['stock']) &&
+      typeof value['thumbnail'] === 'string'
+    );
+  }
+
+  /** Validates all required shipping address fields. */
+  private isValidAddress(value: unknown): value is ShippingAddress {
+    if (!this.isRecord(value)) {
+      return false;
+    }
+
+    return ADDRESS_FIELDS.every((field) => typeof value[field] === 'string');
+  }
+
+  /** Checks whether a value is a finite, non-negative number. */
+  private isNonNegativeFiniteNumber(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+  }
+
+  /** Narrows an unknown value to a plain object record. */
+  private isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
   }
 
   /** Saves the current order history to browser storage. */
   private persistOrders(): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(this.ordersState()));
-    } catch {
-      // Keep the in-memory order history available when storage is unavailable.
-    }
+    this.storage.set(ORDERS_STORAGE_KEY, this.ordersState());
   }
 }

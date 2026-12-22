@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import type { ShippingAddress } from '../../../orders/models/order';
+import { AddressFields } from '../../../../shared/components/address-fields/address-fields';
+import type { ShippingAddress } from '../../../../shared/models/shipping-address';
 
 /**
  * Collects and validates the customer's delivery address.
@@ -9,7 +10,7 @@ import type { ShippingAddress } from '../../../orders/models/order';
  */
 @Component({
   selector: 'app-checkout-address-form',
-  imports: [FormsModule],
+  imports: [FormsModule, AddressFields],
   templateUrl: './checkout-address-form.html',
   styleUrl: './checkout-address-form.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

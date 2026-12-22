@@ -1,0 +1,45 @@
+<div class="order-history-filters">
+  <label class="order-history-filters__field order-history-filters__search">
+    <span>Buscar pedidos</span>
+    <input
+      type="search"
+      placeholder="Número de pedido, producto o ciudad..."
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+    />
+  </label>
+
+  <label class="order-history-filters__field">
+    <span>Estado</span>
+    <select
+      class="order-history-filters__select"
+      [value]="selectedStatus()"
+      (change)="onStatusChange($event)"
+    >
+      <option value="all">Todos los estados</option>
+      <option value="processing">En preparación</option>
+      <option value="shipped">Enviado</option>
+      <option value="delivered">Entregado</option>
+    </select>
+  </label>
+
+  <label class="order-history-filters__field">
+    <span>Ordenar por</span>
+    <select
+      class="order-history-filters__select"
+      [value]="sortOption()"
+      (change)="onSortChange($event)"
+    >
+      <option value="newest">Más recientes</option>
+      <option value="oldest">Más antiguos</option>
+      <option value="total-desc">Mayor importe</option>
+      <option value="total-asc">Menor importe</option>
+    </select>
+  </label>
+
+  @if (hasActiveFilters()) {
+  <button type="button" class="order-history-filters__reset" (click)="resetFilters()">
+    Limpiar filtros
+  </button>
+  }
+</div>

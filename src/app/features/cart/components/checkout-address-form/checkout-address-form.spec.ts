@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import type { ShippingAddress } from '../../../orders/models/order';
+import type { ShippingAddress } from '../../../../shared/models/shipping-address';
 import { CheckoutAddressForm } from './checkout-address-form';
 
 describe('CheckoutAddressForm', () => {

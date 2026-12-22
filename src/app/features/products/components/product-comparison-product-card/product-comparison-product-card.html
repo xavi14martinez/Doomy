@@ -1,0 +1,26 @@
+<article class="product-comparison__product">
+  <span class="product-comparison__product-label"> {{ label() }} </span>
+
+  @if (selectable()) {
+  <label class="product-comparison__select-label" [for]="selectId()"> Seleccionar producto </label>
+
+  <select
+    [id]="selectId()"
+    class="product-comparison__select"
+    [value]="product().id"
+    (change)="selectProduct($event)"
+  >
+    @for (candidate of candidates(); track candidate.id) {
+    <option [value]="candidate.id">{{ candidate.title }}</option>
+    }
+  </select>
+  }
+
+  <img class="product-comparison__image" [src]="product().thumbnail" [alt]="product().title" />
+
+  <h3>{{ product().title }}</h3>
+
+  <p class="product-comparison__brand">{{ product().brand || 'Marca no disponible' }}</p>
+
+  <p class="product-comparison__price">{{ product().price | currency: 'USD' }}</p>
+</article>
