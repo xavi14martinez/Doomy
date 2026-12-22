@@ -11,7 +11,11 @@
 
   <label class="order-history-filters__field">
     <span>Estado</span>
-    <select [value]="selectedStatus()" (change)="onStatusChange($event)">
+    <select
+      class="order-history-filters__select"
+      [value]="selectedStatus()"
+      (change)="onStatusChange($event)"
+    >
       <option value="all">Todos los estados</option>
       <option value="processing">En preparación</option>
       <option value="shipped">Enviado</option>
@@ -21,7 +25,11 @@
 
   <label class="order-history-filters__field">
     <span>Ordenar por</span>
-    <select [value]="sortOption()" (change)="onSortChange($event)">
+    <select
+      class="order-history-filters__select"
+      [value]="sortOption()"
+      (change)="onSortChange($event)"
+    >
       <option value="newest">Más recientes</option>
       <option value="oldest">Más antiguos</option>
       <option value="total-desc">Mayor importe</option>

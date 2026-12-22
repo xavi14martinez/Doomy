@@ -5,12 +5,6 @@
       <h1>Mis pedidos</h1>
       <p>Consulta tus compras y accede a sus facturas.</p>
     </div>
-
-    @if (orders().length > 0) {
-    <span class="orders-page__count">
-      {{ orders().length }} {{ orders().length === 1 ? 'pedido' : 'pedidos' }}
-    </span>
-    }
   </header>
 
   @if (orders().length === 0) {

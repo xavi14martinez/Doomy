@@ -27,24 +27,47 @@
 }
 
 .order-history-filters__field input,
-.order-history-filters__field select {
+.order-history-filters__select {
   width: 100%;
   min-width: 0;
   min-height: 2.875rem;
   padding: 0.7rem 0.875rem;
   border: 1px solid #dfe4ec;
   border-radius: 0.625rem;
-  background: #f9fafc;
+  background-color: #f9fafc;
   color: #172033;
   font: inherit;
   font-size: 0.85rem;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Selector personalizado: misma flecha que el filtro de categoría. */
+.order-history-filters__select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23778198' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+.order-history-filters__field input:focus,
+.order-history-filters__select:focus {
+  outline: none;
+  border-color: #6595f5;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.12);
 }
 
 .order-history-filters__field input:focus-visible,
-.order-history-filters__field select:focus-visible {
+.order-history-filters__select:focus-visible {
   outline: 2px solid #6595f5;
   outline-offset: 2px;
-  border-color: #6595f5;
 }
 
 .order-history-filters__reset {
