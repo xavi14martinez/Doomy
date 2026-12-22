@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, NgForm } from '@angular/forms';
 
-import type { ShippingAddress } from '../../../features/orders/models/order';
+import type { ShippingAddress } from '../../models/shipping-address';
 import { AddressFields } from './address-fields';
 
 @Component({
@@ -88,9 +88,7 @@ describe('AddressFields', () => {
     const inputs: NodeListOf<HTMLInputElement> = fixture.nativeElement.querySelectorAll('input');
 
     expect(inputs).toHaveLength(6);
-
     expect(fixture.nativeElement.querySelector('[name="addressFullName"]')).toBeTruthy();
-
     expect(fixture.nativeElement.querySelector('[name="addressPhone"]')).toBeTruthy();
   });
 

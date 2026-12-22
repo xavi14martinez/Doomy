@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 import { FormsModule } from '@angular/forms';
 
 import { AddressFields } from '../../../../shared/components/address-fields/address-fields';
-import type { ShippingAddress } from '../../../orders/models/order';
+import type { ShippingAddress } from '../../../../shared/models/shipping-address';
 
 /**
  * Collects and validates the customer's delivery address.

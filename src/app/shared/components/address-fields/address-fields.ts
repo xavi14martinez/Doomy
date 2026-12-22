@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { ControlContainer, FormsModule } from '@angular/forms';
 
-import type { ShippingAddress } from '../../../features/orders/models/order';
+import type { ShippingAddress } from '../../models/shipping-address';
 
 /**
  * Shared address form fields used by the profile and checkout features.

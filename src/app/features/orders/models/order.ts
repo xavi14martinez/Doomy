@@ -1,14 +1,6 @@
 import type { CartItem } from '../../cart/models/cart-item';
 
-/** Delivery information captured when an order is placed. */
-export interface ShippingAddress {
-  fullName: string;
-  street: string;
-  city: string;
-  postalCode: string;
-  province: string;
-  phone: string;
-}
+export type { ShippingAddress } from '../../../shared/models/shipping-address';
 
 /** Represents an order created through the demo checkout. */
 export interface Order {
@@ -16,7 +8,7 @@ export interface Order {
   createdAt: string;
   status: OrderStatus;
   items: CartItem[];
-  address: ShippingAddress;
+  address: import('../../../shared/models/shipping-address').ShippingAddress;
   subtotal: number;
   shipping: number;
   total: number;

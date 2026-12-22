@@ -1,4 +1,4 @@
-import type { ShippingAddress } from '../../orders/models/order';
+import type { ShippingAddress } from '../../../shared/models/shipping-address';
 
 /** Customer information stored by the local demo account. */
 export interface UserProfile {
