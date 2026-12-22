@@ -1,4 +1,4 @@
-import { CurrencyPipe, DecimalPipe, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,16 +11,18 @@ import {
   signal,
 } from '@angular/core';
 
-import type { Product, ProductDetail } from '../../models/product';
+import type { ProductDetail } from '../../models/product';
 import { ProductService } from '../../services/product.service';
+import { ProductComparisonProductCard } from '../product-comparison-product-card/product-comparison-product-card';
+import { ProductComparisonTable } from '../product-comparison-table/product-comparison-table';
 
 /**
- * Displays a side-by-side comparison between the selected product
- * and another product from exactly the same category.
+ * Coordinates the product comparison modal.
+ * Handles category loading, product selection and modal visibility.
  */
 @Component({
   selector: 'app-product-comparison',
-  imports: [CurrencyPipe, DecimalPipe],
+  imports: [ProductComparisonProductCard, ProductComparisonTable],
   templateUrl: './product-comparison.html',
   styleUrl: './product-comparison.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,10 +38,7 @@ export class ProductComparison {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
-  /**
-   * Preserve the existing document overflow value so it can be restored
-   * when the comparison component is destroyed.
-   */
+  /** Original body overflow value, restored when the modal is destroyed. */
   private readonly previousBodyOverflow = this.document.body.style.overflow;
 
   constructor() {
@@ -70,7 +69,7 @@ export class ProductComparison {
 
   /**
    * Resolves the selected alternative product.
-   * When the user has not selected one yet, the first available product is used.
+   * Uses the first available product when no explicit selection exists.
    */
   protected readonly selectedProduct = computed(() => {
     const products = this.availableProducts();
@@ -95,32 +94,16 @@ export class ProductComparison {
 
   /**
    * Updates the selected comparison product.
-   * @param event Native select change event.
+   * @param productId ID of the newly selected product.
    */
-  protected selectProduct(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-
-    this.selectedProductId.set(value ? Number(value) : null);
-  }
-
-  /**
-   * Formats product dimensions for the comparison table.
-   * @param product Product whose dimensions must be displayed.
-   */
-  protected dimensionsLabel(product: Product): string {
-    const dimensions = product.dimensions;
-
-    if (!dimensions) {
-      return 'No disponible';
-    }
-
-    return `${dimensions.width} × ${dimensions.height} × ${dimensions.depth} cm`;
+  protected selectProduct(productId: number): void {
+    this.selectedProductId.set(productId);
   }
 
   /** Closes the comparison when the Escape key is pressed. */
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
-    this.comparisonClosed.emit();
+    this.closeComparison();
   }
 
   /** Closes the comparison window. */

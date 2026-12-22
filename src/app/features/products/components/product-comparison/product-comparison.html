@@ -31,148 +31,31 @@
     <div class="product-comparison__status product-comparison__status--error" role="alert">
       No se han podido cargar los productos para comparar.
     </div>
-    } @else if (!selectedProduct()) {
-    <div class="product-comparison__status">
-      No hay otros productos disponibles en esta categoría.
-    </div>
-    } @else {
+    } @else if (selectedProduct(); as comparisonProduct) {
     <div class="product-comparison__products">
-      <article class="product-comparison__product">
-        <span class="product-comparison__product-label"> Producto seleccionado </span>
+      <app-product-comparison-product-card [product]="product()" label="Producto seleccionado" />
 
-        <img
-          class="product-comparison__image"
-          [src]="product().thumbnail"
-          [alt]="product().title"
-        />
-
-        <h3>{{ product().title }}</h3>
-
-        <p class="product-comparison__brand">{{ product().brand || 'Marca no disponible' }}</p>
-
-        <p class="product-comparison__price">{{ product().price | currency: 'USD' }}</p>
-      </article>
-
-      <article class="product-comparison__product">
-        <span class="product-comparison__product-label"> Producto para comparar </span>
-
-        <label class="product-comparison__select-label" for="comparison-product">
-          Seleccionar producto
-        </label>
-
-        <select
-          id="comparison-product"
-          class="product-comparison__select"
-          [value]="selectedProduct()?.id"
-          (change)="selectProduct($event)"
-        >
-          @for (candidate of availableProducts(); track candidate.id) {
-          <option [value]="candidate.id">{{ candidate.title }}</option>
-          }
-        </select>
-
-        <img
-          class="product-comparison__image"
-          [src]="selectedProduct()!.thumbnail"
-          [alt]="selectedProduct()!.title"
-        />
-
-        <h3>{{ selectedProduct()!.title }}</h3>
-
-        <p class="product-comparison__brand">
-          {{ selectedProduct()!.brand || 'Marca no disponible' }}
-        </p>
-
-        <p class="product-comparison__price">{{ selectedProduct()!.price | currency: 'USD' }}</p>
-      </article>
+      <app-product-comparison-product-card
+        [product]="comparisonProduct"
+        label="Producto para comparar"
+        [selectable]="true"
+        [candidates]="availableProducts()"
+        (productSelected)="selectProduct($event)"
+      />
     </div>
 
     <section class="product-comparison__table-section">
       <h3>Comparativa de características</h3>
 
-      <div class="product-comparison__table-wrapper">
-        <table class="product-comparison__table">
-          <thead>
-            <tr>
-              <th scope="col">Característica</th>
-              <th scope="col">{{ product().title }}</th>
-              <th scope="col">{{ selectedProduct()!.title }}</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <th scope="row">Precio</th>
-              <td>{{ product().price | currency: 'USD' }}</td>
-              <td>{{ selectedProduct()!.price | currency: 'USD' }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Descuento</th>
-              <td>{{ product().discountPercentage | number: '1.0-1' }}%</td>
-              <td>{{ (selectedProduct()!.discountPercentage ?? 0) | number: '1.0-1' }}%</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Valoración</th>
-              <td>{{ product().rating | number: '1.1-1' }} / 5</td>
-              <td>
-                {{ selectedProduct()!.rating ?? 'No disponible' }} @if (selectedProduct()!.rating
-                !== undefined) { / 5 }
-              </td>
-            </tr>
-
-            <tr>
-              <th scope="row">Stock</th>
-              <td>{{ product().stock }}</td>
-              <td>{{ selectedProduct()!.stock }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Marca</th>
-              <td>{{ product().brand || 'No disponible' }}</td>
-              <td>{{ selectedProduct()!.brand || 'No disponible' }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Peso</th>
-              <td>
-                @if (product().weight !== undefined) { {{ product().weight }} g } @else { No
-                disponible }
-              </td>
-              <td>
-                @if (selectedProduct()!.weight !== undefined) { {{ selectedProduct()!.weight }} g }
-                @else { No disponible }
-              </td>
-            </tr>
-
-            <tr>
-              <th scope="row">Dimensiones</th>
-              <td>{{ dimensionsLabel(product()) }}</td>
-              <td>{{ dimensionsLabel(selectedProduct()!) }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Garantía</th>
-              <td>{{ product().warrantyInformation || 'No disponible' }}</td>
-              <td>{{ selectedProduct()!.warrantyInformation || 'No disponible' }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Envío</th>
-              <td>{{ product().shippingInformation || 'No disponible' }}</td>
-              <td>{{ selectedProduct()!.shippingInformation || 'No disponible' }}</td>
-            </tr>
-
-            <tr>
-              <th scope="row">Devoluciones</th>
-              <td>{{ product().returnPolicy || 'No disponible' }}</td>
-              <td>{{ selectedProduct()!.returnPolicy || 'No disponible' }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <app-product-comparison-table
+        [firstProduct]="product()"
+        [secondProduct]="comparisonProduct"
+      />
     </section>
+    } @else {
+    <div class="product-comparison__status">
+      No hay otros productos disponibles en esta categoría.
+    </div>
     }
   </section>
 </div>
