@@ -76,22 +76,37 @@
 }
 
 .product-information__purchase {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   margin: 1.25rem 0;
 }
 
-.product-information__add-button {
-  padding: 0.85rem 1.25rem;
-  border: 0;
+/* Both actions share exactly the same dimensions and typography. */
+.product-information__add-button,
+.product-information__compare-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid transparent;
   border-radius: 0.75rem;
-  background: #2860c4;
-  color: white;
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.4;
   cursor: pointer;
-  transition: background 150ms ease;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.product-information__add-button {
+  background: #2860c4;
+  color: white;
 }
 
 .product-information__add-button:hover:not(:disabled) {
@@ -103,12 +118,34 @@
   cursor: not-allowed;
 }
 
-.product-information__add-button:focus-visible {
+.product-information__compare-button {
+  gap: 0.5rem;
+  border-color: #d6deed;
+  background: #fff;
+  color: #315b9f;
+}
+
+.product-information__compare-button:hover {
+  border-color: #9bb4e1;
+  background: #eff4ff;
+}
+
+.product-information__compare-button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.product-information__add-button:focus-visible,
+.product-information__compare-button:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
 .product-information__cart-feedback {
+  flex-basis: 100%;
   margin: 0;
   color: var(--color-success);
   font-size: 0.85rem;
@@ -184,10 +221,20 @@
   .product-information__title {
     font-size: 1.65rem;
   }
+
+  .product-information__purchase {
+    align-items: stretch;
+  }
+
+  .product-information__add-button,
+  .product-information__compare-button {
+    flex: 1 1 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-information__add-button {
+  .product-information__add-button,
+  .product-information__compare-button {
     transition: none;
   }
 }

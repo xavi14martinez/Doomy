@@ -38,6 +38,15 @@
       {{ product().stock === 0 ? 'Sin stock' : 'Añadir al carrito' }}
     </button>
 
+    <button
+      type="button"
+      class="product-information__compare-button"
+      (click)="compareProduct.emit()"
+    >
+      <span aria-hidden="true">⇄</span>
+      Comparar
+    </button>
+
     @if (cartFeedback()) {
     <p class="product-information__cart-feedback" role="status" aria-live="polite">
       {{ cartFeedback() }}

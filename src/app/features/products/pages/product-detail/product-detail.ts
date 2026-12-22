@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 
 import { Loader } from '../../../../shared/components/loader/loader';
 import { CartService } from '../../../cart/services/cart.service';
+import { ProductComparison } from '../../components/product-comparison/product-comparison';
 import { ProductGallery } from '../../components/product-gallery/product-gallery';
 import { ProductInformation } from '../../components/product-information/product-information';
 import type { ProductDetail as ProductDetailModel } from '../../models/product';
@@ -12,11 +13,11 @@ import { ProductService } from '../../services/product.service';
 
 /**
  * Displays the information of a product selected from the catalogue.
- * Coordinates product data, the image gallery and shopping cart actions.
+ * Coordinates product data, image gallery, shopping cart and comparison.
  */
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, Loader, ProductGallery, ProductInformation],
+  imports: [RouterLink, Loader, ProductGallery, ProductInformation, ProductComparison],
   templateUrl: './product-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-detail.css',
@@ -42,6 +43,9 @@ export class ProductDetail {
 
   /** Feedback displayed after adding a product to the cart. */
   protected readonly cartFeedback = signal('');
+
+  /** Controls the visibility of the product comparison window. */
+  protected readonly comparisonOpen = signal(false);
 
   /** Loads product details through the centralized product service. */
   protected readonly productResource = this.productService.productResource(this.productId);
@@ -88,6 +92,16 @@ export class ProductDetail {
    */
   protected selectImage(imageUrl: string): void {
     this.selectedImageUrl.set(imageUrl);
+  }
+
+  /** Opens the comparison window for the currently displayed product. */
+  protected openComparison(): void {
+    this.comparisonOpen.set(true);
+  }
+
+  /** Closes the comparison window without changing the displayed product. */
+  protected closeComparison(): void {
+    this.comparisonOpen.set(false);
   }
 
   /**

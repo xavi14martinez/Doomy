@@ -18,4 +18,7 @@ export class ProductInformation {
   readonly product = input.required<ProductDetail>();
   readonly cartFeedback = input('');
   readonly addToCart = output<ProductDetail>();
+
+  /** Requests the parent page to open the product comparison. */
+  readonly compareProduct = output<void>();
 }
