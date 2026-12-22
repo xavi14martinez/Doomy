@@ -96,6 +96,10 @@ describe('ProductDetail', () => {
 
     harness.detectChanges();
 
+    // Process the product resource update so the category signal is propagated.
+    TestBed.tick();
+    harness.detectChanges();
+
     const relatedRequest = httpTesting.expectOne(
       (req) => req.url === `${API}/category/beauty` && req.params.get('limit') === '0',
     );
