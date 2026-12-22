@@ -48,11 +48,6 @@ export class ProductService {
   /**
    * Loads products according to the active filters, sorting and pagination.
    * Search takes precedence over category filtering.
-   *
-   * @param searchTerm Search query already processed by the debounce.
-   * @param selectedCategory Currently selected category.
-   * @param skip Number of products to skip.
-   * @param sortOption Optional sorting signal.
    */
   productsResource(
     searchTerm: Signal<string>,
@@ -80,7 +75,6 @@ export class ProductService {
           url = `${API}/category/${encodeURIComponent(category)}`;
         }
 
-        // Apply sorting to the filtered result set on the API.
         if (sorting !== 'default') {
           const [sortBy, order] = sorting.split('-');
 
@@ -98,21 +92,24 @@ export class ProductService {
 
   /**
    * Loads every product belonging to one category.
-   * This resource is intended for the product comparison selector.
-   *
-   * The request is only made for the selected category. It does not retrieve
-   * the complete store catalogue.
-   *
-   * @param category Signal containing the category to retrieve.
+   * Used by product comparison and related product recommendations.
    */
   categoryProductsResource(category: Signal<string>) {
     return httpResource<ProductsResponse>(
-      () => ({
-        url: `${API}/category/${encodeURIComponent(category())}`,
-        params: {
-          limit: 0,
-        },
-      }),
+      () => {
+        const selectedCategory = category();
+
+        if (!selectedCategory) {
+          return undefined;
+        }
+
+        return {
+          url: `${API}/category/${encodeURIComponent(selectedCategory)}`,
+          params: {
+            limit: 0,
+          },
+        };
+      },
       {
         defaultValue: EMPTY_PRODUCTS_RESPONSE,
       },
@@ -122,8 +119,6 @@ export class ProductService {
   /**
    * Loads a product by its route identifier.
    * Returns undefined when no ID is available, avoiding an invalid request.
-   *
-   * @param productId Signal containing the current product ID.
    */
   productResource(productId: Signal<string | null>) {
     return httpResource<ProductDetail>(() => {
