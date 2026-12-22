@@ -1,4 +1,3 @@
-/* Global design tokens shared by all application components. */
 :root {
   color-scheme: light;
 
@@ -21,7 +20,7 @@
   /* Neutral palette */
   --color-text: #172033;
   --color-text-secondary: #626d80;
-  --color-text-muted: #8790a1;
+  --color-text-muted: #626d80;
 
   --color-background: #f7f8fc;
   --color-surface: #fff;

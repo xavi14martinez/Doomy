@@ -14,7 +14,7 @@
 
 .checkout__eyebrow {
   margin: 0 0 0.4rem;
-  color: #477ce0;
+  color: #7654d8;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -31,7 +31,7 @@
 
 .checkout__header > p:last-child {
   margin: 0.5rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 

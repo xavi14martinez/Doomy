@@ -36,7 +36,7 @@
 
 .settings-page__header p {
   margin: 0.5rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -115,7 +115,7 @@
 
 .settings-card__header p {
   margin: 0.45rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -152,7 +152,7 @@
 .settings-option__content small,
 .settings-account > div span,
 .settings-card__link small {
-  color: #8790a1;
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   line-height: 1.5;
 }
@@ -208,7 +208,7 @@
   padding: 0.85rem 1rem;
   border-radius: 0.65rem;
   background: #f7f8fc;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -233,7 +233,7 @@
   padding: 0.35rem 0.55rem;
   border-radius: 0.45rem;
   background: #e8f7ef;
-  color: #16834a;
+  color: #11734f;
   font-size: 0.6rem;
   font-weight: 850;
   letter-spacing: 0.06em;
@@ -295,14 +295,14 @@
 
 .settings-information p {
   margin: 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   line-height: 1.6;
 }
 
 .settings-information > div > span {
   margin-top: 0.25rem;
-  color: #9aa2b1;
+  color: #626d80;
   font-size: 0.58rem;
   font-weight: 800;
   letter-spacing: 0.1em;

@@ -37,7 +37,7 @@
 
 .orders-page__header p {
   margin: 0.5rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -76,7 +76,7 @@
 .orders-page__filtered-empty p {
   max-width: 28rem;
   margin: 0.6rem 0 1.5rem;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.88rem;
   line-height: 1.6;
 }
@@ -115,7 +115,7 @@
 .orders-page__results {
   display: flex;
   justify-content: flex-end;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
 }
 

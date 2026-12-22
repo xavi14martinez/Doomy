@@ -36,7 +36,7 @@
 
 .profile-page__header p {
   margin: 0.5rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .profile-page__welcome-label {
-  color: #8d6be8;
+  color: var(--color-primary);
   font-size: 0.62rem;
   font-weight: 850;
   letter-spacing: 0.12em;
@@ -115,7 +115,7 @@
 
 .profile-page__welcome p {
   margin: 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
@@ -152,7 +152,7 @@
 }
 
 .profile-page__stat > div span {
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.7rem;
 }
 
@@ -189,7 +189,7 @@
 
 .profile-card__header p {
   margin: 0.45rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   line-height: 1.5;
 }

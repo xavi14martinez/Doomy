@@ -45,7 +45,7 @@
 
 .cart-item__category {
   margin: 0 0 0.35rem;
-  color: #8a94a6;
+  color: var(--color-text-secondary);
   font-size: 0.7rem;
   font-weight: 650;
   text-transform: capitalize;
@@ -65,12 +65,12 @@
 }
 
 .cart-item__product-name a:hover {
-  color: #477ce0;
+  color: #7654d8;
 }
 
 .cart-item__unit-price {
   margin: 0.45rem 0 0.85rem;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.82rem;
 }
 
@@ -108,8 +108,8 @@
 }
 
 .cart-item__quantity-button:hover:not(:disabled) {
-  background: #eaf1ff;
-  color: #477ce0;
+  background: #f1edfc;
+  color: #6240c4;
 }
 
 .cart-item__quantity-button:disabled {
@@ -150,7 +150,7 @@
 .cart-item__image-link:focus-visible,
 .cart-item__quantity-button:focus-visible,
 .cart-item__remove:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 2px solid #7654d8;
   outline-offset: 3px;
 }
 

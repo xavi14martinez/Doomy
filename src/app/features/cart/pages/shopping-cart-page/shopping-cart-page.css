@@ -31,7 +31,7 @@
 
 .shopping-cart__count {
   margin: 0.4rem 0 0;
-  color: #7a8497;
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
 }
 
