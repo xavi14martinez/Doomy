@@ -18,3 +18,11 @@ test('should persist profile changes after reloading the page', async ({ page })
 
   await expect(firstNameInput).toHaveValue('Carlos');
 });
+
+test('should prevent saving a profile with an invalid email address', async ({ page }) => {
+  await page.goto('/profile');
+
+  await page.getByRole('textbox', { name: 'Correo electrónico' }).fill('correo-no-valido');
+
+  await expect(page.getByRole('button', { name: 'Guardar cambios' })).toBeDisabled();
+});
