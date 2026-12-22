@@ -42,6 +42,57 @@ test('should display related products without recommending the current product',
   ).toHaveCount(1);
 });
 
+test('should open the comparison, change the alternative product and restore focus when closing', async ({
+  page,
+}) => {
+  await page.goto('/products/1');
+
+  const compareButton = page.getByRole('button', { name: 'Comparar' });
+
+  await compareButton.click();
+
+  const dialog = page.getByRole('dialog');
+
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Comparar productos' })).toBeVisible();
+
+  const closeButton = dialog.getByRole('button', { name: 'Cerrar comparador' });
+
+  await expect(closeButton).toBeFocused();
+
+  const productSelector = dialog.getByLabel('Seleccionar producto');
+
+  await expect(productSelector).toBeVisible();
+  await expect(productSelector.locator('option')).toHaveCount(2);
+
+  await productSelector.selectOption('3');
+
+  await expect(dialog.getByRole('heading', { name: 'Product 3', exact: true })).toBeVisible();
+
+  await page.keyboard.press('Escape');
+
+  await expect(dialog).not.toBeVisible();
+  await expect(compareButton).toBeFocused();
+});
+
+test('should keep keyboard focus inside the comparison dialog', async ({ page }) => {
+  await page.goto('/products/1');
+
+  await page.getByRole('button', { name: 'Comparar' }).click();
+
+  const dialog = page.getByRole('dialog');
+  const closeButton = dialog.getByRole('button', { name: 'Cerrar comparador' });
+  const productSelector = dialog.getByLabel('Seleccionar producto');
+
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(productSelector).toBeFocused();
+
+  await page.keyboard.press('Tab');
+  await expect(closeButton).toBeFocused();
+});
+
 test('should prevent adding a product without stock to the cart', async ({ page }) => {
   await page.route('https://dummyjson.com/products/1', async (route) => {
     await route.fulfill({

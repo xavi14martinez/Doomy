@@ -78,7 +78,7 @@ export const test = base.extend({
       if (pathname.startsWith('/products/category/')) {
         const products =
           url.searchParams.get('limit') === '0'
-            ? [createProduct(1), createProduct(2)]
+            ? [createProduct(1), createProduct(2), createProduct(3)]
             : [{ ...createProduct(1), title: 'Smartphone Product' }];
 
         await route.fulfill({

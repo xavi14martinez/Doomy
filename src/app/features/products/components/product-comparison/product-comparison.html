@@ -1,9 +1,11 @@
 <div class="product-comparison__backdrop" role="presentation" (click)="closeComparison()">
   <section
+    #dialog
     class="product-comparison"
     role="dialog"
     aria-modal="true"
     aria-labelledby="comparison-title"
+    tabindex="-1"
     (click)="$event.stopPropagation()"
   >
     <header class="product-comparison__header">
