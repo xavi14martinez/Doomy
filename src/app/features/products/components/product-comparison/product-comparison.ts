@@ -1,7 +1,8 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe, DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   HostListener,
   computed,
   inject,
@@ -32,6 +33,24 @@ export class ProductComparison {
   readonly close = output<void>();
 
   private readonly productService = inject(ProductService);
+  private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+
+  /**
+   * Preserve the existing document overflow value so it can be restored
+   * when the comparison component is destroyed.
+   */
+  private readonly previousBodyOverflow = this.document.body.style.overflow;
+
+  constructor() {
+    // Prevent the page behind the modal from scrolling.
+    this.document.body.style.overflow = 'hidden';
+
+    // Restore the original document style when the modal is closed.
+    this.destroyRef.onDestroy(() => {
+      this.document.body.style.overflow = this.previousBodyOverflow;
+    });
+  }
 
   /** Category used to retrieve alternative products. */
   private readonly category = computed(() => this.product().category);

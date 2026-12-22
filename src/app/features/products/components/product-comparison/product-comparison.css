@@ -6,7 +6,8 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  overflow-y: auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
   background: rgb(15 23 42 / 65%);
   backdrop-filter: blur(4px);
 }
@@ -14,7 +15,12 @@
 .product-comparison {
   width: min(100%, 58rem);
   max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 1.75rem;
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
@@ -52,18 +58,27 @@
   font-size: 0.875rem;
 }
 
+/* Center the close icon independently of font metrics and button defaults. */
 .product-comparison__close {
   display: grid;
   width: 2.25rem;
   height: 2.25rem;
-  flex: 0 0 auto;
+  flex: 0 0 2.25rem;
   place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-radius: 0.625rem;
   background: #f1f3f8;
   color: #475569;
+  font-family: Arial, sans-serif;
   font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
   cursor: pointer;
+  transition: background 150ms ease;
 }
 
 .product-comparison__close:hover {
@@ -140,16 +155,26 @@
   text-align: left;
 }
 
+/* Match the category selector's custom arrow and right-side spacing. */
 .product-comparison__select {
   width: 100%;
   min-height: 2.5rem;
+  box-sizing: border-box;
   margin-bottom: 0.75rem;
-  padding: 0.5rem;
+  padding: 0.5rem 2.75rem 0.5rem 0.75rem;
+  appearance: none;
+  -webkit-appearance: none;
   border: 1px solid var(--color-border);
   border-radius: 0.625rem;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23778198' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
   color: var(--color-text);
+  font-family: inherit;
   font-size: 0.8rem;
+  cursor: pointer;
 }
 
 .product-comparison__table-section {
@@ -232,6 +257,7 @@
 
   .product-comparison {
     max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
     padding: 1rem;
     border-radius: 1rem;
   }
@@ -259,5 +285,9 @@
 @media (prefers-reduced-motion: reduce) {
   .product-comparison {
     animation: none;
+  }
+
+  .product-comparison__close {
+    transition: none;
   }
 }
