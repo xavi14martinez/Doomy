@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { AddressFields } from '../../../../shared/components/address-fields/address-fields';
 import type { ShippingAddress } from '../../../orders/models/order';
 
 /**
@@ -9,7 +10,7 @@ import type { ShippingAddress } from '../../../orders/models/order';
  */
 @Component({
   selector: 'app-checkout-address-form',
-  imports: [FormsModule],
+  imports: [FormsModule, AddressFields],
   templateUrl: './checkout-address-form.html',
   styleUrl: './checkout-address-form.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

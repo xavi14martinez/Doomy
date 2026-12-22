@@ -114,88 +114,12 @@
         <span class="profile-card__icon" aria-hidden="true">⌖</span>
       </div>
 
-      <div class="profile-fields">
-        <label class="profile-field profile-field--full">
-          <span>Nombre del destinatario</span>
-          <input
-            type="text"
-            name="addressFullName"
-            [(ngModel)]="profile.address.fullName"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="name"
-            required
-            placeholder="Nombre completo"
-          />
-        </label>
-
-        <label class="profile-field profile-field--full">
-          <span>Dirección</span>
-          <input
-            type="text"
-            name="street"
-            [(ngModel)]="profile.address.street"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="address-line1"
-            required
-            placeholder="Calle, número, piso..."
-          />
-        </label>
-
-        <label class="profile-field">
-          <span>Ciudad</span>
-          <input
-            type="text"
-            name="city"
-            [(ngModel)]="profile.address.city"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="address-level2"
-            required
-            placeholder="Barcelona"
-          />
-        </label>
-
-        <label class="profile-field">
-          <span>Código postal</span>
-          <input
-            type="text"
-            name="postalCode"
-            [(ngModel)]="profile.address.postalCode"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="postal-code"
-            required
-            pattern="[0-9]{5}"
-            maxlength="5"
-            placeholder="08001"
-          />
-        </label>
-
-        <label class="profile-field">
-          <span>Provincia</span>
-          <input
-            type="text"
-            name="province"
-            [(ngModel)]="profile.address.province"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="address-level1"
-            required
-            placeholder="Barcelona"
-          />
-        </label>
-
-        <label class="profile-field">
-          <span>Teléfono de contacto</span>
-          <input
-            type="tel"
-            name="addressPhone"
-            [(ngModel)]="profile.address.phone"
-            (ngModelChange)="onProfileChange()"
-            autocomplete="tel"
-            required
-            pattern="[0-9 +()-]{9,16}"
-            placeholder="600 123 456"
-          />
-        </label>
-      </div>
+      <app-address-fields
+        [address]="profile.address"
+        variant="profile"
+        namePrefix="address"
+        (addressChange)="onProfileChange()"
+      />
     </section>
 
     <div class="profile-page__actions">

@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.address-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.address-fields__field {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.address-fields__field--full {
+  grid-column: 1 / -1;
+}
+
+.address-fields__field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.address-fields__field input.ng-invalid.ng-touched {
+  border-color: #c24141;
+}
+
+/* Checkout uses the application's shared theme tokens. */
+.address-fields--checkout .address-fields__field {
+  color: var(--color-text-secondary);
+}
+
+.address-fields--checkout .address-fields__field input {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.address-fields--checkout .address-fields__field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.address-fields--checkout .address-fields__field input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* Profile keeps the account page's independent visual identity. */
+.address-fields--profile .address-fields__field {
+  color: #596579;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.address-fields--profile .address-fields__field input {
+  border-color: #e3e7ef;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #172033;
+  font-size: 0.85rem;
+}
+
+.address-fields--profile .address-fields__field input::placeholder {
+  color: #a4acba;
+}
+
+.address-fields--profile .address-fields__field input:focus {
+  border-color: #477ce0;
+  box-shadow: 0 0 0 3px rgb(71 124 224 / 12%);
+}
+
+@media (max-width: 600px) {
+  .address-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .address-fields__field--full {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .address-fields__field input {
+    transition: none;
+  }
+}

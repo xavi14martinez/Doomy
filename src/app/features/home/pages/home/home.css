@@ -20,6 +20,7 @@
   background:
     radial-gradient(ellipse at 82% 35%, rgb(183 157 255 / 32%), transparent 42%),
     linear-gradient(120deg, #f8f4ff 0%, #fff8f1 100%);
+  border: 1px solid #eeeaf5;
 }
 
 .home__hero-content {
@@ -272,24 +273,28 @@
   margin-top: 3rem;
   padding: 2.3rem 2.5rem;
   border-radius: 1.4rem;
-  background: #302744;
+  background:
+    radial-gradient(ellipse at 82% 35%, rgb(183 157 255 / 32%), transparent 42%),
+    linear-gradient(120deg, #f8f4ff 0%, #fff8f1 100%);
   color: white;
+  border: 1px solid #eeeaf5;
 }
 
 .home__bottom .home__section-eyebrow {
-  color: #c5afff;
+  color: #805bd5;
 }
 
 .home__bottom h2 {
   margin: 0.65rem 0 0.5rem;
   font-size: clamp(1.3rem, 3vw, 1.8rem);
   letter-spacing: -0.045em;
+  color: #29233a;
 }
 
 .home__bottom p {
   max-width: 35rem;
   margin: 0;
-  color: #c9c1d5;
+  color: #777184;
   font-size: 0.82rem;
   line-height: 1.7;
 }

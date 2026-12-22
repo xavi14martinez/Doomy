@@ -1,0 +1,87 @@
+<div
+  class="address-fields"
+  [class.address-fields--profile]="variant === 'profile'"
+  [class.address-fields--checkout]="variant === 'checkout'"
+>
+  <label class="address-fields__field address-fields__field--full">
+    <span>{{ variant === 'profile' ? 'Nombre del destinatario' : 'Nombre completo' }}</span>
+    <input
+      type="text"
+      [name]="controlName('fullName')"
+      [(ngModel)]="address.fullName"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="name"
+      required
+      [minlength]="variant === 'checkout' ? 3 : null"
+      placeholder="Nombre completo"
+    />
+  </label>
+
+  <label class="address-fields__field address-fields__field--full">
+    <span>Dirección</span>
+    <input
+      type="text"
+      [name]="controlName('street')"
+      [(ngModel)]="address.street"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="address-line1"
+      required
+      placeholder="Calle, número, piso..."
+    />
+  </label>
+
+  <label class="address-fields__field">
+    <span>Ciudad</span>
+    <input
+      type="text"
+      [name]="controlName('city')"
+      [(ngModel)]="address.city"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="address-level2"
+      required
+      placeholder="Barcelona"
+    />
+  </label>
+
+  <label class="address-fields__field">
+    <span>Código postal</span>
+    <input
+      type="text"
+      [name]="controlName('postalCode')"
+      [(ngModel)]="address.postalCode"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="postal-code"
+      required
+      pattern="[0-9]{5}"
+      maxlength="5"
+      placeholder="08001"
+    />
+  </label>
+
+  <label class="address-fields__field">
+    <span>Provincia</span>
+    <input
+      type="text"
+      [name]="controlName('province')"
+      [(ngModel)]="address.province"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="address-level1"
+      required
+      placeholder="Barcelona"
+    />
+  </label>
+
+  <label class="address-fields__field">
+    <span>Teléfono de contacto</span>
+    <input
+      type="tel"
+      [name]="controlName('phone')"
+      [(ngModel)]="address.phone"
+      (ngModelChange)="addressChange.emit()"
+      autocomplete="tel"
+      required
+      pattern="[0-9 +()-]{9,16}"
+      placeholder="600 123 456"
+    />
+  </label>
+</div>

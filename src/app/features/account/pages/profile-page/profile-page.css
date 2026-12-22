@@ -221,10 +221,6 @@
   font-weight: 700;
 }
 
-.profile-field--full {
-  grid-column: 1 / -1;
-}
-
 .profile-field input {
   width: 100%;
   min-width: 0;
@@ -329,10 +325,6 @@
 
   .profile-fields {
     grid-template-columns: 1fr;
-  }
-
-  .profile-field--full {
-    grid-column: auto;
   }
 
   .profile-page__actions {
