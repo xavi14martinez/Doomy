@@ -39,15 +39,14 @@ describe('OrderHistoryPagination', () => {
   });
 
   it('should emit previous when the previous button is clicked', () => {
-    let emitted = false;
+    fixture.componentRef.setInput('currentPage', 2);
+    fixture.detectChanges();
 
-    fixture.componentInstance.previous.subscribe(() => {
-      emitted = true;
-    });
+    const emit = vi.spyOn(fixture.componentInstance.previous, 'emit');
 
     fixture.nativeElement.querySelectorAll('button')[0].click();
 
-    expect(emitted).toBe(true);
+    expect(emit).toHaveBeenCalledOnce();
   });
 
   it('should emit next when the next button is clicked', () => {
