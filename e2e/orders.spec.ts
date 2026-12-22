@@ -30,7 +30,7 @@ test('should complete a purchase, persist the order and download its invoice', a
 
   const downloadPromise = page.waitForEvent('download');
 
-  await page.locator('.order-detail__invoice-button').click();
+  await page.getByRole('button', { name: 'Descargar factura PDF' }).click();
 
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/\.pdf$/i);

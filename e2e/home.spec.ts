@@ -5,5 +5,6 @@ test('should display the Doomy landing page', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: /Las cosas que te gustan/ })).toBeVisible();
 
-  await expect(page.getByRole('link', { name: /Explorar productos/ })).toBeVisible();
+  await expect(page.locator('.home__primary-button')).toBeVisible();
+  await expect(page.locator('.home__primary-button')).toHaveAttribute('href', '/catalog');
 });

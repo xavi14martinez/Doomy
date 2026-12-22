@@ -5,7 +5,7 @@ test('should display the product catalogue', async ({ page }) => {
   await page.goto('/catalog');
 
   await expect(page.getByRole('heading', { name: 'Productos' })).toBeVisible();
-  await expect(page.locator('.product-list__items > li')).toHaveCount(PAGE_SIZE);
+  await expect(page.locator('.product-catalog-results__items > li')).toHaveCount(PAGE_SIZE);
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
   await expect(page.getByText('Página 1 de 2')).toBeVisible();
 });
@@ -17,7 +17,7 @@ test('should search products', async ({ page }) => {
   await searchInput.fill('phone');
 
   await expect(page.getByRole('heading', { name: 'Phone Pro' })).toBeVisible();
-  await expect(page.locator('.product-list__items > li')).toHaveCount(1);
+  await expect(page.locator('.product-catalog-results__items > li')).toHaveCount(1);
 });
 
 test('should display an empty state when the search returns no products', async ({ page }) => {
@@ -26,7 +26,7 @@ test('should display an empty state when the search returns no products', async 
   await page.getByRole('searchbox', { name: 'Búsqueda' }).fill('no-results');
 
   await expect(page.getByText('No hay resultados para tu búsqueda.')).toBeVisible();
-  await expect(page.locator('.product-list__items > li')).toHaveCount(0);
+  await expect(page.locator('.product-catalog-results__items > li')).toHaveCount(0);
 });
 
 test('should restore the catalogue when clearing the search', async ({ page }) => {
@@ -40,7 +40,7 @@ test('should restore the catalogue when clearing the search', async ({ page }) =
   await searchInput.clear();
 
   await expect(page.getByRole('heading', { name: 'Product 1', exact: true })).toBeVisible();
-  await expect(page.locator('.product-list__items > li')).toHaveCount(PAGE_SIZE);
+  await expect(page.locator('.product-catalog-results__items > li')).toHaveCount(PAGE_SIZE);
 });
 
 test('should filter products by category', async ({ page }) => {
@@ -49,7 +49,7 @@ test('should filter products by category', async ({ page }) => {
   await page.getByLabel('Categoría').selectOption('smartphones');
 
   await expect(page.getByRole('heading', { name: 'Smartphone Product' })).toBeVisible();
-  await expect(page.locator('.product-list__items > li')).toHaveCount(1);
+  await expect(page.locator('.product-catalog-results__items > li')).toHaveCount(1);
 });
 
 test('should sort products by price', async ({ page }) => {
