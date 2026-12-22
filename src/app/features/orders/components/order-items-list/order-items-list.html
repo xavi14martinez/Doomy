@@ -1,0 +1,17 @@
+<ul class="order-items-list">
+  @for (item of items(); track item.product.id) {
+  <li class="order-items-list__item">
+    <img [src]="item.product.thumbnail" [alt]="item.product.title" loading="lazy" />
+
+    <div class="order-items-list__information">
+      <strong>{{ item.product.title }}</strong>
+      <span>{{ item.quantity }} unidad{{ item.quantity === 1 ? '' : 'es' }}</span>
+      <span>{{ item.product.price | currency: 'USD' }} / unidad</span>
+    </div>
+
+    <strong class="order-items-list__total">
+      {{ item.product.price * item.quantity | currency: 'USD' }}
+    </strong>
+  </li>
+  }
+</ul>

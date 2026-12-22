@@ -1,0 +1,23 @@
+<section class="order-summary" aria-labelledby="order-summary-title">
+  <h2 id="order-summary-title">Resumen del pedido</h2>
+
+  <div class="order-summary__line">
+    <span>Productos</span>
+    <strong>{{ subtotal() | currency: 'USD' }}</strong>
+  </div>
+
+  <div class="order-summary__line">
+    <span>Envío</span>
+    <strong> {{ shipping() === 0 ? 'Gratis' : (shipping() | currency: 'USD') }} </strong>
+  </div>
+
+  <div class="order-summary__total">
+    <span>Total pagado</span>
+    <strong>{{ total() | currency: 'USD' }}</strong>
+  </div>
+
+  <button type="button" class="order-summary__invoice-button" (click)="requestInvoice()">
+    <span aria-hidden="true">↓</span>
+    Descargar factura PDF
+  </button>
+</section>

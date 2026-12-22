@@ -51,29 +51,6 @@
   font-size: 0.85rem;
 }
 
-.order-detail__status {
-  padding: 0.45rem 0.75rem;
-  border-radius: 2rem;
-  font-size: 0.75rem;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-.order-detail__status--processing {
-  background: #fff5df;
-  color: #946200;
-}
-
-.order-detail__status--shipped {
-  background: #eaf2ff;
-  color: #2856a8;
-}
-
-.order-detail__status--delivered {
-  background: #e7f7ed;
-  color: #16834a;
-}
-
 .order-detail__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 21rem;
@@ -87,7 +64,6 @@
 }
 
 .order-detail__panel,
-.order-detail__summary,
 .order-detail__not-found {
   padding: 1.5rem;
   border: 1px solid #e8ebf2;
@@ -96,141 +72,11 @@
   box-shadow: 0 3px 12px rgb(15 23 42 / 3%);
 }
 
-.order-detail__panel h2,
-.order-detail__summary h2 {
+.order-detail__panel h2 {
   margin: 0 0 1.25rem;
   color: #172033;
   font-size: 1.05rem;
   font-weight: 800;
-}
-
-.order-detail__items {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.order-detail__item {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #edf0f5;
-}
-
-.order-detail__item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.order-detail__item img {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 0.7rem;
-  background: #f7f8fb;
-  object-fit: contain;
-}
-
-.order-detail__item-information {
-  display: grid;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-.order-detail__item-information strong {
-  color: #172033;
-  font-size: 0.88rem;
-  overflow-wrap: anywhere;
-}
-
-.order-detail__item-information span {
-  color: #7a8497;
-  font-size: 0.77rem;
-}
-
-.order-detail__item-total {
-  color: #172033;
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.order-detail__address {
-  display: grid;
-  gap: 0.45rem;
-  color: #596579;
-  font-size: 0.85rem;
-  font-style: normal;
-  line-height: 1.5;
-}
-
-.order-detail__address strong {
-  color: #172033;
-}
-
-.order-detail__summary {
-  position: sticky;
-  top: 1.5rem;
-}
-
-.order-detail__summary-line,
-.order-detail__summary-total {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: #7a8497;
-  font-size: 0.85rem;
-}
-
-.order-detail__summary-line strong,
-.order-detail__summary-total strong {
-  color: #172033;
-}
-
-.order-detail__summary-total {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #edf0f5;
-  color: #172033;
-  font-size: 0.95rem;
-  font-weight: 750;
-}
-
-.order-detail__summary-total strong {
-  font-size: 1.1rem;
-}
-
-.order-detail__invoice-button {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-top: 1.5rem;
-  padding: 0.85rem 1rem;
-  border: 0;
-  border-radius: 0.7rem;
-  background: #477ce0;
-  color: #fff;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.order-detail__invoice-button:hover {
-  background: #2856a8;
-}
-
-.order-detail__invoice-button:focus-visible,
-.order-detail__back:focus-visible,
-.order-detail__not-found a:focus-visible {
-  outline: 2px solid #477ce0;
-  outline-offset: 3px;
 }
 
 .order-detail__not-found {
@@ -254,13 +100,15 @@
   text-decoration: none;
 }
 
+.order-detail__not-found a:focus-visible,
+.order-detail__back:focus-visible {
+  outline: 2px solid #477ce0;
+  outline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .order-detail__layout {
     grid-template-columns: 1fr;
-  }
-
-  .order-detail__summary {
-    position: static;
   }
 }
 
@@ -275,22 +123,7 @@
     flex-direction: column;
   }
 
-  .order-detail__panel,
-  .order-detail__summary {
+  .order-detail__panel {
     padding: 1.1rem;
-  }
-
-  .order-detail__item {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .order-detail__item img {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .order-detail__item-total {
-    grid-column: 2;
   }
 }

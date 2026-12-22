@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.order-shipping-address {
+  display: grid;
+  gap: 0.45rem;
+  color: #596579;
+  font-size: 0.85rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.order-shipping-address strong {
+  color: #172033;
+}
