@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.order-history-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.order-history-summary__item {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid #e8ebf2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 2.5%);
+}
+
+.order-history-summary__label {
+  color: #596579;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.order-history-summary__item strong {
+  color: #172033;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.order-history-summary__description {
+  color: #8a94a6;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 650px) {
+  .order-history-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .order-history-summary__item {
+    padding: 1rem;
+  }
+}

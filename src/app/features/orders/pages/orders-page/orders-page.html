@@ -20,10 +20,54 @@
     <a routerLink="/catalog">Explorar catálogo</a>
   </div>
   } @else {
+  <app-order-history-summary
+    [totalOrders]="orders().length"
+    [totalSpent]="totalSpent()"
+    [deliveredOrders]="deliveredOrders()"
+  />
+
+  <app-order-history-filters
+    [searchTerm]="searchTerm()"
+    [selectedStatus]="selectedStatus()"
+    [sortOption]="sortOption()"
+    (searchChange)="updateSearch($event)"
+    (statusChange)="updateStatus($event)"
+    (sortChange)="updateSort($event)"
+    (clearFilters)="resetFilters()"
+  />
+
+  <div class="orders-page__results">
+    <span>
+      @if (filteredOrders().length > 0) { Mostrando {{ firstResult() }}–{{ lastResult() }} de {{
+      filteredOrders().length }} {{ filteredOrders().length === 1 ? 'pedido' : 'pedidos' }} } @else
+      { No hay pedidos que coincidan con los filtros }
+    </span>
+  </div>
+
+  @if (filteredOrders().length === 0) {
+  <div class="orders-page__filtered-empty">
+    <h2>No se han encontrado pedidos</h2>
+    <p>Prueba a cambiar la búsqueda o los filtros seleccionados.</p>
+    <button type="button" (click)="resetFilters()">Limpiar filtros</button>
+  </div>
+  } @else {
   <div class="orders-page__list">
-    @for (order of orders(); track order.id) {
+    @for (order of visibleOrders(); track order.id) {
     <app-order-card [order]="order" [statusLabel]="getStatusLabel(order.status)" />
     }
   </div>
-  }
+
+  @if (totalPages() > 1) {
+  <nav class="orders-page__pagination" aria-label="Paginación de pedidos">
+    <button type="button" [disabled]="currentPage() === 1" (click)="previousPage()">
+      Anterior
+    </button>
+
+    <span> Página {{ currentPage() }} de {{ totalPages() }} </span>
+
+    <button type="button" [disabled]="currentPage() === totalPages()" (click)="nextPage()">
+      Siguiente
+    </button>
+  </nav>
+  } } }
 </section>

@@ -3,6 +3,8 @@
 }
 
 .orders-page {
+  display: grid;
+  gap: 1.5rem;
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
   padding: 2.5rem 0 3.5rem;
@@ -13,7 +15,6 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
 }
 
 .orders-page__eyebrow {
@@ -51,7 +52,8 @@
   white-space: nowrap;
 }
 
-.orders-page__empty {
+.orders-page__empty,
+.orders-page__filtered-empty {
   display: grid;
   justify-items: center;
   padding: 4rem 1.5rem;
@@ -62,14 +64,16 @@
   text-align: center;
 }
 
-.orders-page__empty h2 {
+.orders-page__empty h2,
+.orders-page__filtered-empty h2 {
   margin: 0;
   color: #172033;
   font-size: 1.3rem;
   font-weight: 800;
 }
 
-.orders-page__empty p {
+.orders-page__empty p,
+.orders-page__filtered-empty p {
   max-width: 28rem;
   margin: 0.6rem 0 1.5rem;
   color: #7a8497;
@@ -77,30 +81,85 @@
   line-height: 1.6;
 }
 
-.orders-page__empty a {
+.orders-page__empty a,
+.orders-page__filtered-empty button {
   display: inline-flex;
   justify-content: center;
   padding: 0.8rem 1.2rem;
+  border: 0;
   border-radius: 0.7rem;
   background: #477ce0;
   color: #fff;
+  font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.orders-page__empty a:hover {
+.orders-page__empty a:hover,
+.orders-page__filtered-empty button:hover {
   background: #2856a8;
 }
 
-.orders-page__empty a:focus-visible {
+.orders-page__empty a:focus-visible,
+.orders-page__filtered-empty button:focus-visible {
   outline: 2px solid #477ce0;
   outline-offset: 3px;
+}
+
+.orders-page__results {
+  display: flex;
+  justify-content: flex-end;
+  color: #7a8497;
+  font-size: 0.8rem;
 }
 
 .orders-page__list {
   display: grid;
   gap: 1rem;
+}
+
+.orders-page__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.orders-page__pagination span {
+  color: #596579;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.orders-page__pagination button {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #dfe4ec;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #3563b5;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.orders-page__pagination button:hover:not(:disabled) {
+  background: #f4f7fc;
+}
+
+.orders-page__pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.orders-page__pagination button:focus-visible {
+  outline: 2px solid #6595f5;
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
@@ -111,5 +170,13 @@
 
   .orders-page__header {
     align-items: flex-start;
+  }
+
+  .orders-page__pagination {
+    gap: 0.65rem;
+  }
+
+  .orders-page__pagination button {
+    padding-inline: 0.7rem;
   }
 }

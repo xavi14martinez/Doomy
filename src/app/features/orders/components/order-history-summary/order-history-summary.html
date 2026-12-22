@@ -1,0 +1,19 @@
+<section class="order-history-summary" aria-label="Resumen de compras">
+  <article class="order-history-summary__item">
+    <span class="order-history-summary__label">Pedidos realizados</span>
+    <strong>{{ totalOrders() }}</strong>
+    <span class="order-history-summary__description">Compras registradas</span>
+  </article>
+
+  <article class="order-history-summary__item">
+    <span class="order-history-summary__label">Total acumulado</span>
+    <strong>{{ totalSpent() | currency: 'USD' }}</strong>
+    <span class="order-history-summary__description">Importe de tus pedidos</span>
+  </article>
+
+  <article class="order-history-summary__item">
+    <span class="order-history-summary__label">Pedidos entregados</span>
+    <strong>{{ deliveredOrders() }}</strong>
+    <span class="order-history-summary__description">Compras completadas</span>
+  </article>
+</section>
