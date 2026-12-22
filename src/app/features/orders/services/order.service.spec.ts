@@ -41,6 +41,32 @@ describe('OrderService', () => {
     };
   }
 
+  /** Creates a valid persisted order fixture. */
+  function createPersistedOrder(overrides: Record<string, unknown> = {}) {
+    return {
+      id: 'DMY-TEST-12345',
+      createdAt: '2026-12-21T00:00:00.000Z',
+      status: 'processing',
+      items: [createCartItem()],
+      address,
+      subtotal: 499.99,
+      shipping: 0,
+      total: 499.99,
+      ...overrides,
+    };
+  }
+
+  /** Creates a new service instance after writing persisted data. */
+  function restoreService(): OrderService {
+    TestBed.resetTestingModule();
+
+    TestBed.configureTestingModule({
+      providers: [OrderService],
+    });
+
+    return TestBed.inject(OrderService);
+  }
+
   beforeEach(() => {
     localStorage.clear();
 
@@ -143,26 +169,11 @@ describe('OrderService', () => {
   });
 
   it('should restore persisted orders from local storage', () => {
-    const order = {
-      id: 'DMY-TEST-12345',
-      createdAt: '2026-12-21T00:00:00.000Z',
-      status: 'processing',
-      items: [createCartItem()],
-      address,
-      subtotal: 499.99,
-      shipping: 0,
-      total: 499.99,
-    };
+    const order = createPersistedOrder();
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify([order]));
 
-    TestBed.resetTestingModule();
-
-    TestBed.configureTestingModule({
-      providers: [OrderService],
-    });
-
-    const restoredService = TestBed.inject(OrderService);
+    const restoredService = restoreService();
 
     expect(restoredService.orders()).toEqual([order]);
     expect(restoredService.orderCount()).toBe(1);
@@ -171,45 +182,109 @@ describe('OrderService', () => {
   it('should ignore invalid persisted JSON', () => {
     localStorage.setItem(STORAGE_KEY, '{invalid-json');
 
-    TestBed.resetTestingModule();
-
-    TestBed.configureTestingModule({
-      providers: [OrderService],
-    });
-
-    const restoredService = TestBed.inject(OrderService);
+    const restoredService = restoreService();
 
     expect(restoredService.orders()).toEqual([]);
   });
 
   it('should ignore invalid persisted order entries', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([createPersistedOrder(), { invalid: true }]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toHaveLength(1);
+  });
+
+  it('should reject orders with invalid nested cart items', () => {
+    const invalidOrder = createPersistedOrder({
+      items: [{ product: { id: 1 }, quantity: 1 }],
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should reject orders with invalid item quantities', () => {
+    const invalidOrder = createPersistedOrder({
+      items: [createCartItem({}, 0)],
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should reject orders with incomplete shipping addresses', () => {
+    const invalidOrder = createPersistedOrder({
+      address: {
+        fullName: 'Alex Morgan',
+        street: '123 Demo Street',
+      },
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should reject orders with invalid dates', () => {
+    const invalidOrder = createPersistedOrder({
+      createdAt: 'not-a-date',
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should reject orders with unsupported statuses', () => {
+    const invalidOrder = createPersistedOrder({
+      status: 'cancelled',
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should reject orders with negative or non-finite amounts', () => {
+    const invalidOrder = createPersistedOrder({
+      total: -10,
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([invalidOrder]));
+
+    const restoredService = restoreService();
+
+    expect(restoredService.orders()).toEqual([]);
+  });
+
+  it('should ignore invalid orders while preserving valid entries', () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify([
-        {
-          id: 'DMY-VALID-12345',
-          createdAt: '2026-12-21T00:00:00.000Z',
-          status: 'processing',
-          items: [createCartItem()],
-          address,
-          subtotal: 499.99,
-          shipping: 0,
-          total: 499.99,
-        },
-        {
-          invalid: true,
-        },
+        createPersistedOrder(),
+        createPersistedOrder({ subtotal: -1 }),
+        createPersistedOrder({
+          items: [{ product: null, quantity: 1 }],
+        }),
       ]),
     );
 
-    TestBed.resetTestingModule();
-
-    TestBed.configureTestingModule({
-      providers: [OrderService],
-    });
-
-    const restoredService = TestBed.inject(OrderService);
+    const restoredService = restoreService();
 
     expect(restoredService.orders()).toHaveLength(1);
+    expect(restoredService.orders()[0].id).toBe('DMY-TEST-12345');
   });
 });
