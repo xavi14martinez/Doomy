@@ -1,6 +1,6 @@
-import { isPlatformBrowser } from '@angular/common';
-import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { BrowserStorageService } from '../../../shared/services/browser-storage.service';
 import type { Product } from '../../products/models/product';
 import type { CartItem } from '../models/cart-item';
 
@@ -15,8 +15,7 @@ const CART_STORAGE_KEY = 'techmarket-cart';
   providedIn: 'root',
 })
 export class CartService {
-  /** Identifies whether the application is running in a browser. */
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly storage = inject(BrowserStorageService);
 
   /** Internal reactive collection of cart items. */
   private readonly cartItems = signal<CartItem[]>(this.loadCart());
@@ -128,34 +127,20 @@ export class CartService {
    * Invalid or unavailable storage data results in an empty cart.
    */
   private loadCart(): CartItem[] {
-    if (!this.isBrowser) {
+    const parsedCart = this.storage.get<unknown>(CART_STORAGE_KEY);
+
+    if (!Array.isArray(parsedCart)) {
       return [];
     }
 
-    try {
-      const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-
-      if (!storedCart) {
-        return [];
-      }
-
-      const parsedCart: unknown = JSON.parse(storedCart);
-
-      if (!Array.isArray(parsedCart)) {
-        return [];
-      }
-
-      return parsedCart.filter((item): item is CartItem => this.isValidCartItem(item));
-    } catch {
-      return [];
-    }
+    return parsedCart.filter((item): item is CartItem => this.isValidCartItem(item));
   }
 
   /**
    * Checks whether persisted data has the minimum structure required
    * to represent a valid cart item.
    *
-   * @param value Unknown value retrieved from local storage.
+   * @param value Unknown value retrieved from browser storage.
    */
   private isValidCartItem(value: unknown): value is CartItem {
     if (typeof value !== 'object' || value === null) {
@@ -190,14 +175,6 @@ export class CartService {
 
   /** Saves the current cart state to browser storage. */
   private persistCart(): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(this.cartItems()));
-    } catch {
-      // Keep the in-memory cart available when browser storage is unavailable.
-    }
+    this.storage.set(CART_STORAGE_KEY, this.cartItems());
   }
 }

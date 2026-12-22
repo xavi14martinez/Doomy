@@ -1,8 +1,9 @@
-import { isPlatformBrowser } from '@angular/common';
-import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { BrowserStorageService } from '../../../shared/services/browser-storage.service';
+import type { ShippingAddress } from '../../../shared/models/shipping-address';
 import type { CartItem } from '../../cart/models/cart-item';
-import type { Order, ShippingAddress } from '../models/order';
+import type { Order } from '../models/order';
 
 /** Local storage key used to persist customer orders. */
 const ORDERS_STORAGE_KEY = 'doomy-orders';
@@ -18,8 +19,7 @@ const SHIPPING_COST = 0;
   providedIn: 'root',
 })
 export class OrderService {
-  /** Identifies whether the application is running in a browser. */
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly storage = inject(BrowserStorageService);
 
   /** Internal reactive collection of customer orders. */
   private readonly ordersState = signal<Order[]>(this.loadOrders());
@@ -91,33 +91,19 @@ export class OrderService {
    * Invalid or unavailable storage data results in an empty order history.
    */
   private loadOrders(): Order[] {
-    if (!this.isBrowser) {
+    const parsedOrders = this.storage.get<unknown>(ORDERS_STORAGE_KEY);
+
+    if (!Array.isArray(parsedOrders)) {
       return [];
     }
 
-    try {
-      const storedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
-
-      if (!storedOrders) {
-        return [];
-      }
-
-      const parsedOrders: unknown = JSON.parse(storedOrders);
-
-      if (!Array.isArray(parsedOrders)) {
-        return [];
-      }
-
-      return parsedOrders.filter((order): order is Order => this.isValidOrder(order));
-    } catch {
-      return [];
-    }
+    return parsedOrders.filter((order): order is Order => this.isValidOrder(order));
   }
 
   /**
    * Checks whether persisted data contains the minimum required order structure.
    *
-   * @param value Unknown value retrieved from local storage.
+   * @param value Unknown value retrieved from browser storage.
    */
   private isValidOrder(value: unknown): value is Order {
     if (typeof value !== 'object' || value === null) {
@@ -143,14 +129,6 @@ export class OrderService {
 
   /** Saves the current order history to browser storage. */
   private persistOrders(): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(this.ordersState()));
-    } catch {
-      // Keep the in-memory order history available when storage is unavailable.
-    }
+    this.storage.set(ORDERS_STORAGE_KEY, this.ordersState());
   }
 }
