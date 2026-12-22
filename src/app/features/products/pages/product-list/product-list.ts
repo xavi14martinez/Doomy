@@ -1,4 +1,3 @@
-import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,13 +5,13 @@ import {
   DestroyRef,
   inject,
   OnInit,
-  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map, Subject } from 'rxjs';
 
+import { BrowserStorageService } from '../../../../shared/services/browser-storage.service';
 import { Loader } from '../../../../shared/components/loader/loader';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { ProductCard } from '../../components/product-card/product-card';
@@ -46,10 +45,11 @@ const VIEW_MODE_STORAGE_KEY = 'product-list-view-mode';
 })
 export class ProductList implements OnInit {
   private readonly productService = inject(ProductService);
+  private readonly storage = inject(BrowserStorageService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly platformId = inject(PLATFORM_ID);
   private readonly searchInput$ = new Subject<string>();
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   protected readonly pageSize = PRODUCTS_PAGE_SIZE;
   protected readonly viewMode = signal<ProductViewMode>('list');
@@ -100,16 +100,24 @@ export class ProductList implements OnInit {
     () => this.skip() + this.products().length < this.total(),
   );
 
-  /** Initializes search handling and restores the saved catalogue preferences. */
+  /** Initializes search handling and restores saved catalogue preferences. */
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      const savedViewMode = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+    this.restoreViewMode();
+    this.initializeSearch();
+    this.initializeUrlSynchronization();
+  }
 
-      if (savedViewMode === 'list' || savedViewMode === 'grid') {
-        this.viewMode.set(savedViewMode);
-      }
+  /** Restores the saved catalogue view mode. */
+  private restoreViewMode(): void {
+    const savedViewMode = this.storage.get<unknown>(VIEW_MODE_STORAGE_KEY);
+
+    if (savedViewMode === 'list' || savedViewMode === 'grid') {
+      this.viewMode.set(savedViewMode);
     }
+  }
 
+  /** Configures debounced search processing. */
+  private initializeSearch(): void {
     this.searchInput$
       .pipe(
         debounceTime(SEARCH_DEBOUNCE_MS),
@@ -119,9 +127,12 @@ export class ProductList implements OnInit {
       .subscribe((term) => {
         this.debouncedSearchTerm.set(term);
         this.skip.set(0);
+        this.updateUrlFilters({ search: term });
       });
+  }
 
-    // Keep catalogue filters synchronized with category and search URL parameters.
+  /** Keeps catalogue filters synchronized with URL query parameters. */
+  private initializeUrlSynchronization(): void {
     this.route.queryParamMap
       .pipe(
         map((params) => ({
@@ -142,13 +153,23 @@ export class ProductList implements OnInit {
       });
   }
 
+  /** Updates URL query parameters without removing unrelated parameters. */
+  private updateUrlFilters(filters: { search?: string; category?: string }): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        ...(filters.search !== undefined && { search: filters.search || null }),
+        ...(filters.category !== undefined && { category: filters.category || null }),
+      },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
   /** Updates the catalogue view mode and persists the preference. */
   protected onViewModeChange(mode: ProductViewMode): void {
     this.viewMode.set(mode);
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
-    }
+    this.storage.set(VIEW_MODE_STORAGE_KEY, mode);
   }
 
   /** Updates the search term and emits it for debounced processing. */
@@ -161,6 +182,7 @@ export class ProductList implements OnInit {
   protected onCategoryChange(category: string): void {
     this.selectedCategory.set(category);
     this.skip.set(0);
+    this.updateUrlFilters({ category });
   }
 
   /** Updates the sorting option and returns to the first page. */
