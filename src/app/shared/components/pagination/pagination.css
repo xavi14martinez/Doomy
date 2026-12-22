@@ -27,7 +27,7 @@
 }
 
 .pagination__button:hover:not(:disabled) {
-  border-color: #b8c9e8;
+  border-color: var(--color-primary-border);
   background: var(--color-primary-soft);
   color: var(--color-primary-hover);
 }

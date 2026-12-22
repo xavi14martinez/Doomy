@@ -66,15 +66,15 @@
 .product-list__search-input:focus,
 .product-list__category-select:focus {
   outline: none;
-  border-color: #6595f5;
+  border-color: var(--color-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.12);
+  box-shadow: 0 0 0 3px rgb(118 84 216 / 12%);
 }
 
 /* Additional focus indicator for keyboard navigation. */
 .product-list__search-input:focus-visible,
 .product-list__category-select:focus-visible {
-  outline: 2px solid #6595f5;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

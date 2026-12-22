@@ -16,8 +16,8 @@
   place-items: center;
   margin-bottom: 1.25rem;
   border-radius: 1.25rem;
-  background: #eff4ff;
-  color: #477ce0;
+  background: #f1edfc;
+  color: #7654d8;
   font-size: 2rem;
 }
 
@@ -41,21 +41,25 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.8rem 1.2rem;
+  border: 1px solid #7654d8;
   border-radius: 0.7rem;
-  background: #477ce0;
+  background: #7654d8;
   color: white;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background 150ms ease;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
 }
 
 .cart-empty-state__catalogue-link:hover {
-  background: #2856a8;
+  border-color: #6240c4;
+  background: #6240c4;
 }
 
 .cart-empty-state__catalogue-link:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 2px solid #7654d8;
   outline-offset: 3px;
 }
 

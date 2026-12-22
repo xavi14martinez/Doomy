@@ -57,7 +57,7 @@
   padding: 0.85rem 1rem;
   border: 0;
   border-radius: 0.7rem;
-  background: #477ce0;
+  background: var(--color-primary);
   color: #fff;
   font: inherit;
   font-size: 0.85rem;
@@ -67,11 +67,11 @@
 }
 
 .order-summary__invoice-button:hover {
-  background: #2856a8;
+  background: var(--color-primary-hover);
 }
 
 .order-summary__invoice-button:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 

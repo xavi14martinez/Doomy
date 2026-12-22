@@ -20,7 +20,7 @@
 .profile-card__eyebrow {
   display: block;
   margin-bottom: 0.4rem;
-  color: #477ce0;
+  color: var(--color-primary);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -48,7 +48,7 @@
   border: 1px solid #e8ebf2;
   border-radius: 0.7rem;
   background: #fff;
-  color: #477ce0;
+  color: var(--color-primary);
   font-size: 0.82rem;
   font-weight: 750;
   text-decoration: none;
@@ -58,8 +58,8 @@
 }
 
 .profile-page__orders-link:hover {
-  border-color: #cbd9f5;
-  background: #f7f9ff;
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
 }
 
 .profile-page__overview {
@@ -93,7 +93,7 @@
   place-items: center;
   border-radius: 1.15rem;
   background: #eee8ff;
-  color: #7654d8;
+  color: var(--color-primary);
   font-size: 1.25rem;
   font-weight: 850;
   text-transform: uppercase;
@@ -134,8 +134,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.85rem;
-  background: #eef3ff;
-  color: #477ce0;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
   font-size: 1.2rem;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .profile-page__stat > a {
-  color: #477ce0;
+  color: var(--color-primary);
   font-size: 1.2rem;
   text-decoration: none;
 }
@@ -202,7 +202,7 @@
   place-items: center;
   border-radius: 0.85rem;
   background: #f1edfc;
-  color: #7654d8;
+  color: var(--color-primary);
   font-size: 1.2rem;
 }
 
@@ -244,12 +244,12 @@
 }
 
 .profile-field input:focus {
-  border-color: #477ce0;
-  box-shadow: 0 0 0 3px rgb(71 124 224 / 12%);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(118 84 216 / 12%);
 }
 
 .profile-field input.ng-invalid.ng-touched {
-  border-color: #c24141;
+  border-color: var(--color-danger);
 }
 
 .profile-page__actions {
@@ -265,7 +265,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #16834a;
+  color: var(--color-success);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -273,9 +273,9 @@
 .profile-page__save {
   min-width: 11rem;
   padding: 0.9rem 1.25rem;
-  border: 1px solid #477ce0;
+  border: 1px solid var(--color-primary);
   border-radius: 0.7rem;
-  background: #477ce0;
+  background: var(--color-primary);
   color: #fff;
   font: inherit;
   font-size: 0.85rem;
@@ -287,7 +287,8 @@
 }
 
 .profile-page__save:hover:not(:disabled) {
-  background: #2856a8;
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .profile-page__save:disabled {

@@ -7,8 +7,8 @@
   margin: 0 0 0.75rem;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: #eff4ff;
-  color: #4569ad;
+  background: var(--color-primary-soft);
+  color: #6240a8;
   font-size: 0.75rem;
   font-weight: 650;
   text-transform: capitalize;
@@ -47,8 +47,8 @@
 .product-information__discount {
   padding: 0.3rem 0.55rem;
   border-radius: 0.5rem;
-  background: #eaf8f1;
-  color: #11734f;
+  background: var(--color-success-soft);
+  color: var(--color-success);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -67,12 +67,12 @@
 }
 
 .product-information__stock {
-  color: #11734f;
+  color: var(--color-success);
   font-weight: 650;
 }
 
 .product-information__stock--out {
-  color: #c24141;
+  color: var(--color-danger);
 }
 
 .product-information__purchase {
@@ -105,12 +105,14 @@
 }
 
 .product-information__add-button {
-  background: #2860c4;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
   color: white;
 }
 
 .product-information__add-button:hover:not(:disabled) {
-  background: #204fa5;
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .product-information__add-button:disabled {
@@ -122,12 +124,13 @@
   gap: 0.5rem;
   border-color: #d6deed;
   background: #fff;
-  color: #315b9f;
+  color: #344054;
 }
 
 .product-information__compare-button:hover {
-  border-color: #9bb4e1;
-  background: #eff4ff;
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
 }
 
 .product-information__compare-button span {
@@ -140,7 +143,7 @@
 
 .product-information__add-button:focus-visible,
 .product-information__compare-button:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 

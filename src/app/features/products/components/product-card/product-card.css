@@ -26,12 +26,12 @@
 
 .product-card:hover {
   transform: translateY(-2px);
-  border-color: #cbd8f2;
+  border-color: #d9cdf8;
   box-shadow: 0 8px 22px rgb(15 23 42 / 0.07);
 }
 
 .product-card:focus-visible {
-  outline: 3px solid rgb(59 130 246 / 0.45);
+  outline: 3px solid rgb(118 84 216 / 45%);
   outline-offset: 3px;
 }
 
@@ -55,8 +55,8 @@
   margin: 0 0 0.45rem;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: #eff4ff;
-  color: #4569ad;
+  background: #f1edfc;
+  color: #6240a8;
   font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.025em;

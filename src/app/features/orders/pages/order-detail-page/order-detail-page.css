@@ -11,13 +11,14 @@
 .order-detail__back {
   display: inline-flex;
   margin-bottom: 1.5rem;
-  color: #3563b5;
+  color: #7041c5;
   font-size: 0.85rem;
   font-weight: 650;
   text-decoration: none;
 }
 
 .order-detail__back:hover {
+  color: #5930a5;
   text-decoration: underline;
 }
 
@@ -31,7 +32,7 @@
 
 .order-detail__eyebrow {
   margin: 0 0 0.4rem;
-  color: #477ce0;
+  color: #7041c5;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -95,14 +96,19 @@
 }
 
 .order-detail__not-found a {
-  color: #3563b5;
+  color: #7041c5;
   font-weight: 700;
   text-decoration: none;
 }
 
+.order-detail__not-found a:hover {
+  color: #5930a5;
+  text-decoration: underline;
+}
+
 .order-detail__not-found a:focus-visible,
 .order-detail__back:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 2px solid #7041c5;
   outline-offset: 3px;
 }
 

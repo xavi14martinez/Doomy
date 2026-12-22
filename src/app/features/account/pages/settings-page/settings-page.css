@@ -20,7 +20,7 @@
 .settings-card__eyebrow {
   display: block;
   margin-bottom: 0.4rem;
-  color: #477ce0;
+  color: #7654d8;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -48,7 +48,7 @@
   border: 1px solid #e8ebf2;
   border-radius: 0.7rem;
   background: #fff;
-  color: #477ce0;
+  color: #7654d8;
   font-size: 0.82rem;
   font-weight: 750;
   text-decoration: none;
@@ -58,11 +58,10 @@
 }
 
 .settings-page__profile-link:hover {
-  border-color: #cbd9f5;
-  background: #f7f9ff;
+  border-color: #d9cdf8;
+  background: #f1edfc;
 }
 
-/* Keep settings sections aligned with the full-width profile layout. */
 .settings-page__content {
   display: grid;
   width: 100%;
@@ -92,8 +91,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.85rem;
-  background: #eef3ff;
-  color: #477ce0;
+  background: #f1edfc;
+  color: #7654d8;
   font-size: 1.25rem;
 }
 
@@ -192,7 +191,7 @@
 }
 
 .settings-option input:checked + .settings-option__switch {
-  background: #477ce0;
+  background: #7654d8;
 }
 
 .settings-option input:checked + .settings-option__switch::after {
@@ -247,7 +246,7 @@
   gap: 1rem;
   padding: 1.1rem 0;
   border-bottom: 1px solid #f0f1f5;
-  color: #477ce0;
+  color: #7654d8;
   text-decoration: none;
 }
 
@@ -266,7 +265,7 @@
 }
 
 .settings-card__link:hover strong {
-  color: #477ce0;
+  color: #6240c4;
 }
 
 .settings-information {
@@ -280,7 +279,7 @@
 }
 
 .settings-information__icon {
-  color: #477ce0;
+  color: #1e40af;
   font-size: 1.2rem;
 }
 
@@ -350,7 +349,6 @@
   }
 }
 
-/* Keeps the shared informational alert consistent with the settings layout. */
 .settings-page__content app-alert-message {
   width: 100%;
 }

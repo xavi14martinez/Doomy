@@ -44,7 +44,7 @@
     box-shadow 0.15s ease;
 }
 
-/* Selector personalizado: misma flecha que el filtro de categoría. */
+/* Custom selector arrow. */
 .order-history-filters__select {
   appearance: none;
   -webkit-appearance: none;
@@ -59,14 +59,14 @@
 .order-history-filters__field input:focus,
 .order-history-filters__select:focus {
   outline: none;
-  border-color: #6595f5;
+  border-color: var(--color-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.12);
+  box-shadow: 0 0 0 3px rgb(118 84 216 / 12%);
 }
 
 .order-history-filters__field input:focus-visible,
 .order-history-filters__select:focus-visible {
-  outline: 2px solid #6595f5;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -76,19 +76,25 @@
   border: 1px solid #dfe4ec;
   border-radius: 0.625rem;
   background: #fff;
-  color: #3563b5;
+  color: #475569;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
 }
 
 .order-history-filters__reset:hover {
-  background: #f4f7fc;
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
 }
 
 .order-history-filters__reset:focus-visible {
-  outline: 2px solid #6595f5;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

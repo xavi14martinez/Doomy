@@ -19,18 +19,18 @@ A frontend e-commerce demo built with **Angular 22**, **TypeScript 6** and **Dum
 
 ## Technology stack
 
-| Area | Technologies |
-|---|---|
-| Frontend | Angular 22, TypeScript 6 |
-| Reactivity | Angular Signals, RxJS, `httpResource` |
-| Data | DummyJSON, browser local storage |
-| PDF generation | jsPDF |
-| Unit testing | Vitest |
-| E2E testing | Playwright |
-| Accessibility | axe-core |
-| Code quality | ESLint, Prettier |
-| CI/CD | GitHub Actions |
-| Deployment | Cloudflare Workers, Wrangler |
+| Area           | Technologies                          |
+| -------------- | ------------------------------------- |
+| Frontend       | Angular 22, TypeScript 6              |
+| Reactivity     | Angular Signals, RxJS, `httpResource` |
+| Data           | DummyJSON, browser local storage      |
+| PDF generation | jsPDF                                 |
+| Unit testing   | Vitest                                |
+| E2E testing    | Playwright                            |
+| Accessibility  | axe-core                              |
+| Code quality   | ESLint, Prettier                      |
+| CI/CD          | GitHub Actions                        |
+| Deployment     | Cloudflare Workers, Wrangler          |
 
 ## Architecture
 

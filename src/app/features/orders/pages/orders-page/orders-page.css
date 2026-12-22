@@ -20,7 +20,7 @@
 .orders-page__eyebrow {
   display: block;
   margin: 0 0 0.4rem;
-  color: #477ce0;
+  color: #7654d8;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -86,25 +86,29 @@
   display: inline-flex;
   justify-content: center;
   padding: 0.8rem 1.2rem;
-  border: 0;
+  border: 1px solid #7654d8;
   border-radius: 0.7rem;
-  background: #477ce0;
+  background: #7654d8;
   color: #fff;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
 }
 
 .orders-page__empty a:hover,
 .orders-page__filtered-empty button:hover {
-  background: #2856a8;
+  border-color: #6240c4;
+  background: #6240c4;
 }
 
 .orders-page__empty a:focus-visible,
 .orders-page__filtered-empty button:focus-visible {
-  outline: 2px solid #477ce0;
+  outline: 2px solid #7654d8;
   outline-offset: 3px;
 }
 
