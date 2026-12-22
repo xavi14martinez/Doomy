@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { CartService } from '../../../cart/services/cart.service';
 import { ProductDetail } from './product-detail';
@@ -91,12 +92,11 @@ describe('ProductDetail', () => {
   async function createComponent(): Promise<HTMLElement> {
     harness = await RouterTestingHarness.create('/products/1');
 
-    const request = httpTesting.expectOne(`${API}/1`);
-    request.flush(mockProduct);
+    const productRequest = httpTesting.expectOne(`${API}/1`);
+    productRequest.flush(mockProduct);
 
-    harness.detectChanges();
-
-    // Process the product resource update so the category signal is propagated.
+    // Allow the product resource response to propagate to its dependent signals.
+    await Promise.resolve();
     TestBed.tick();
     harness.detectChanges();
 
