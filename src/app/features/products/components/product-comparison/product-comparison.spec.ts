@@ -186,7 +186,7 @@ describe('ProductComparison', () => {
     const fixture = createComponent();
     const close = vi.fn();
 
-    fixture.componentInstance.close.subscribe(close);
+    fixture.componentInstance.comparisonClosed.subscribe(close);
 
     await flushCategoryRequest([], 0);
     await fixture.whenStable();
