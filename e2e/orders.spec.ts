@@ -102,7 +102,10 @@ test('should show an empty state when no orders match the filters', async ({ pag
   await expect(page.getByRole('heading', { name: 'No se han encontrado pedidos' })).toBeVisible();
   await expect(page.locator('.order-card')).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Limpiar filtros' }).click();
+  await page
+    .locator('.orders-page__filtered-empty')
+    .getByRole('button', { name: 'Limpiar filtros' })
+    .click();
 
   await expect(page.locator('.order-card')).toHaveCount(6);
 });

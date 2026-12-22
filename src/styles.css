@@ -2,13 +2,13 @@
 :root {
   color-scheme: light;
 
-  --color-primary: #477ce0;
+  --color-primary: #3263b8;
   --color-primary-hover: #2856a8;
   --color-primary-soft: #eff4ff;
 
   --color-text: #172033;
-  --color-text-secondary: #667085;
-  --color-text-muted: #8a94a6;
+  --color-text-secondary: #626d80;
+  --color-text-muted: #626d80;
 
   --color-background: #f7f8fc;
   --color-surface: #fff;
@@ -85,4 +85,77 @@ img {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Accessible contrast overrides for account and shopping interfaces. */
+body .profile-page__eyebrow,
+body .profile-card__eyebrow,
+body .profile-page__orders-link,
+body .profile-page__stat-icon,
+body .profile-page__stat > a,
+body .settings-page__eyebrow,
+body .settings-card__eyebrow,
+body .settings-page__profile-link,
+body .settings-card__icon,
+body .orders-page__eyebrow,
+body .shopping-cart__eyebrow,
+body .checkout__eyebrow,
+body .order-detail__eyebrow {
+  color: #3263b8;
+}
+
+body .profile-page__header p,
+body .profile-page__welcome p,
+body .profile-page__stat > div span,
+body .profile-card__header p,
+body .profile-page__saved,
+body .settings-page__header p,
+body .settings-card__header p,
+body .settings-option__content small,
+body .settings-account > div span,
+body .settings-card__link small,
+body .settings-card__notice,
+body .settings-information p,
+body .settings-information > div > span,
+body .orders-page__header p,
+body .orders-page__empty p,
+body .orders-page__filtered-empty p,
+body .orders-page__results,
+body .order-card__label,
+body .order-card__details span,
+body .order-card__product span,
+body .order-card__footer,
+body .order-history-summary__description,
+body .order-detail__header p:last-child,
+body .order-detail__not-found p,
+body .shopping-cart__count,
+body .checkout__header > p:last-child {
+  color: #626d80;
+}
+
+body .profile-page__welcome-label {
+  color: #6846b8;
+}
+
+body .settings-account__badge {
+  color: #137342;
+}
+
+body .profile-page__save {
+  border-color: #3263b8;
+  background-color: #3263b8;
+}
+
+body .profile-page__save:hover:not(:disabled) {
+  background-color: #2856a8;
+}
+
+body .orders-page__empty a,
+body .orders-page__filtered-empty button {
+  background-color: #3263b8;
+}
+
+body .orders-page__empty a:hover,
+body .orders-page__filtered-empty button:hover {
+  background-color: #2856a8;
 }

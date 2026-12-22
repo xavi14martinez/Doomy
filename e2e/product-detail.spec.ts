@@ -55,7 +55,7 @@ test('should prevent adding a product without stock to the cart', async ({ page 
 
   await page.goto('/products/1');
 
-  await expect(page.getByText('Sin stock', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Producto sin stock')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sin stock' })).toBeDisabled();
 
   await expect
