@@ -26,6 +26,6 @@
 
   <!-- Comparison is only instantiated when the user requests it. -->
   @if (comparisonOpen()) {
-  <app-product-comparison [product]="item" (close)="closeComparison()" />
+  <app-product-comparison [product]="item" (comparisonClosed)="closeComparison()" />
   } }
 </section>

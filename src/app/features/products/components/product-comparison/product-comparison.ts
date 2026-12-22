@@ -30,7 +30,7 @@ export class ProductComparison {
   readonly product = input.required<ProductDetail>();
 
   /** Notifies the parent when the comparison window must be closed. */
-  readonly close = output<void>();
+  readonly comparisonClosed = output<void>();
 
   private readonly productService = inject(ProductService);
   private readonly document = inject(DOCUMENT);
@@ -120,11 +120,11 @@ export class ProductComparison {
   /** Closes the comparison when the Escape key is pressed. */
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
-    this.close.emit();
+    this.comparisonClosed.emit();
   }
 
   /** Closes the comparison window. */
   protected closeComparison(): void {
-    this.close.emit();
+    this.comparisonClosed.emit();
   }
 }
