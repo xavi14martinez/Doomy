@@ -76,12 +76,21 @@ describe('AddressFields', () => {
   });
 
   it('should preserve prefixed control names in the profile variant', () => {
+    fixture.destroy();
+
+    fixture = TestBed.createComponent(TestHostComponent);
+
     fixture.componentInstance.variant = 'profile';
     fixture.componentInstance.namePrefix = 'address';
 
     fixture.detectChanges();
 
+    const inputs: NodeListOf<HTMLInputElement> = fixture.nativeElement.querySelectorAll('input');
+
+    expect(inputs).toHaveLength(6);
+
     expect(fixture.nativeElement.querySelector('[name="addressFullName"]')).toBeTruthy();
+
     expect(fixture.nativeElement.querySelector('[name="addressPhone"]')).toBeTruthy();
   });
 

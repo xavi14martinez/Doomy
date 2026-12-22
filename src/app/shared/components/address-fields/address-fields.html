@@ -8,6 +8,7 @@
     <input
       type="text"
       [name]="controlName('fullName')"
+      [attr.name]="controlName('fullName')"
       [(ngModel)]="address.fullName"
       (ngModelChange)="addressChange.emit()"
       autocomplete="name"
@@ -22,6 +23,7 @@
     <input
       type="text"
       [name]="controlName('street')"
+      [attr.name]="controlName('street')"
       [(ngModel)]="address.street"
       (ngModelChange)="addressChange.emit()"
       autocomplete="address-line1"
@@ -35,6 +37,7 @@
     <input
       type="text"
       [name]="controlName('city')"
+      [attr.name]="controlName('city')"
       [(ngModel)]="address.city"
       (ngModelChange)="addressChange.emit()"
       autocomplete="address-level2"
@@ -48,6 +51,7 @@
     <input
       type="text"
       [name]="controlName('postalCode')"
+      [attr.name]="controlName('postalCode')"
       [(ngModel)]="address.postalCode"
       (ngModelChange)="addressChange.emit()"
       autocomplete="postal-code"
@@ -63,6 +67,7 @@
     <input
       type="text"
       [name]="controlName('province')"
+      [attr.name]="controlName('province')"
       [(ngModel)]="address.province"
       (ngModelChange)="addressChange.emit()"
       autocomplete="address-level1"
@@ -76,6 +81,7 @@
     <input
       type="tel"
       [name]="controlName('phone')"
+      [attr.name]="controlName('phone')"
       [(ngModel)]="address.phone"
       (ngModelChange)="addressChange.emit()"
       autocomplete="tel"

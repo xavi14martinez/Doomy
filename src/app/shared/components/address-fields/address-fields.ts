@@ -38,11 +38,13 @@ export class AddressFields {
 
   /**
    * Builds the Angular Forms control name.
-   * Profile uses addressFullName, addressStreet, etc.
-   * Checkout keeps the original unprefixed names.
+   * Only fullName and phone need a prefix to avoid collisions
+   * with the personal information fields in the profile form.
    */
   protected controlName(field: string): string {
-    return this.namePrefix
+    const requiresPrefix = field === 'fullName' || field === 'phone';
+
+    return this.namePrefix && requiresPrefix
       ? `${this.namePrefix}${field.charAt(0).toUpperCase()}${field.slice(1)}`
       : field;
   }
